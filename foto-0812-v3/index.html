@@ -84,12 +84,12 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 .h-brand svg{height:clamp(64px,6.4cqi,100px);width:auto;display:block}
 .h-top{align-items:flex-start}
 .h-top>.h-nav,.h-top>.h-acts{margin-top:clamp(12px,1.3cqi,20px)}
-.h-nav{display:flex;align-items:center;gap:clamp(18px,2.5cqi,56px);font:500 clamp(11px,.8cqi,14px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.h-nav{display:flex;align-items:center;gap:clamp(18px,2.5cqi,56px);font:500 clamp(12.5px,.88cqi,15px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
 .h-nav a{padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1px no-repeat;transition:background-size .35s}
 .h-nav a:hover{background-size:100% 1px}
 .h-acts{display:flex;align-items:center;gap:clamp(8px,.8cqi,14px)}
 .h-tel{font:500 clamp(12px,.86cqi,15px)/1 var(--sans);letter-spacing:.11em;white-space:nowrap;margin-right:clamp(4px,.6cqi,12px)}
-.h-cta{display:inline-flex;align-items:center;height:clamp(40px,3.1cqi,58px);padding:0 clamp(18px,1.9cqi,36px);border-radius:999px;background:var(--paper-hi);color:var(--ink);font:500 clamp(11px,.8cqi,14px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:background .3s}
+.h-cta{display:inline-flex;align-items:center;height:clamp(40px,3.1cqi,58px);padding:0 clamp(18px,1.9cqi,36px);border-radius:999px;background:var(--paper-hi);color:var(--ink);font:500 clamp(12.5px,.88cqi,15px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:background .3s}
 .h-cta:hover{background:var(--tint)}
 .mk .h-tg{width:clamp(48px,3.9cqi,74px);height:clamp(40px,3.1cqi,58px);aspect-ratio:auto;border-radius:999px;background:rgba(235,224,208,.26);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .mk .h-tg .ic,.mk .h-only-m .ic{width:clamp(15px,1.2cqi,21px);height:clamp(15px,1.2cqi,21px)}
@@ -1436,7 +1436,11 @@ renderMenu();renderU();renderR();
 
   /* Плавающие кнопки появляются после первого экрана */
   var up=$('#fl-up'), tg=$('#fl-tg'), ticking=false;
-  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8;up.classList.toggle('show',past);tg.classList.toggle('show',past)}
+  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8;up.classList.toggle('show',past);tg.classList.toggle('show',past&&!under())}
+  /* Кнопка звонка прячется, пока под ней стрелка карусели, «+» вопроса или другая кнопка */
+  function under(){var r=tg.getBoundingClientRect();if(!r.width)return false;var pts=[[.5,.5],[.15,.5],[.85,.5],[.5,.12],[.5,.88]];
+    for(var i=0;i<pts.length;i++){var es=d.elementsFromPoint(r.left+r.width*pts[i][0],r.top+r.height*pts[i][1]);
+      for(var j=0;j<es.length;j++){var e=es[j];if(e===tg||tg.contains(e))continue;var c=e.closest('button,summary,[role=button],input,select,textarea,.faq-q');if(c&&!c.closest('#fl-tg'))return true;break}}return false}
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
   onScroll();
 
