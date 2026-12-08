@@ -318,12 +318,13 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 .mk .c4a .pill i{width:clamp(40px,3.2cqi,50px)}
 @container mk (max-width:700px){
   .c4a{display:block;min-height:0}
-  .c4a-ph{position:relative;width:100%;aspect-ratio:4/5;margin-bottom:-78px}
+  .c4a-ph{position:relative;width:100%;aspect-ratio:4/5;margin-bottom:0}
   .c4a-ph img{object-position:50% 12%}
-  .c4a-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(53,43,37,.96) 0,rgba(53,43,37,.6) 20%,rgba(53,43,37,0) 44%);pointer-events:none}
+  .c4a-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(42,33,28,.92) 0,rgba(42,33,28,.62) 24%,rgba(42,33,28,0) 48%);pointer-events:none}
   .c4a-name{position:relative;mix-blend-mode:normal;color:var(--on)}
-  .c4a-name{font-size:clamp(50px,15cqi,66px);padding:0 clamp(16px,5cqi,22px)}
-  .c4a-role{max-width:none;font-size:21px;margin-top:22px}
+  .c4a-name{font-size:clamp(50px,15cqi,66px);padding:0 clamp(16px,5cqi,22px);margin-top:calc(-1.72em - 18px)}
+  .c4a-name span+span{padding-left:.5em}
+  .c4a-role{max-width:none;font-size:21px;margin-top:40px}
   .mk .c4a-b{max-width:none;font-size:16px;line-height:1.55}
   .c4a-dir{max-width:none;font-size:15px;line-height:1.7}
   .mk .c4a .pill{height:56px;font-size:15.5px;min-width:0}
@@ -1441,7 +1442,9 @@ renderMenu();renderU();renderR();
 
   /* Плавающие кнопки появляются после первого экрана */
   var up=$('#fl-up'), tg=$('#fl-tg'), ticking=false;
-  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8;up.classList.toggle('show',past);tg.classList.toggle('show',past&&!under())}
+  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8;up.classList.toggle('show',past);tg.classList.toggle('show',past&&!callSeen()&&!under())}
+  /* Шапка со звонком на экране — круглая кнопка не нужна */
+  function callSeen(){var b=$('#m-bar');if(b&&b.classList.contains('show')&&getComputedStyle(b).display!='none')return true;var h=$('#hdr');if(!h)return false;var r=h.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight}
   /* Кнопка звонка прячется, пока под ней стрелка карусели, «+» вопроса или другая кнопка */
   function under(){var r=tg.getBoundingClientRect();if(!r.width)return false;var pts=[[.5,.5],[0,.5],[1,.5],[.5,0],[.5,1],[.12,.12],[.88,.12],[.12,.88],[.88,.88]];
     for(var i=0;i<pts.length;i++){var es=d.elementsFromPoint(r.left-6+(r.width+12)*pts[i][0],r.top-6+(r.height+12)*pts[i][1]);
@@ -1450,8 +1453,12 @@ renderMenu();renderU();renderR();
   onScroll();
 
   /* Кнопка меню остаётся на экране, когда шапка ушла */
-  var fix=$('#menu-fix'), mbar=$('#m-bar');
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){var out=!es[0].isIntersecting;fix.classList.toggle('show',out);mbar.classList.toggle('show',out)}).observe($('#hdr'))}
+  var fix=$('#menu-fix'), mbar=$('#m-bar'), hdrOut=false, lastY=window.scrollY, goingUp=true, mq=window.matchMedia('(max-width:820px)');
+  /* Телефон: шапка со звонком видна, когда листают вверх; листают вниз — шапка уходит, остаётся круглая кнопка звонка. Две кнопки звонка разом не видны */
+  function barUpd(){var y=window.scrollY;if(Math.abs(y-lastY)>6){goingUp=y<lastY;lastY=y}
+    mbar.classList.toggle('show',hdrOut&&(goingUp||!mq.matches||d.documentElement.classList.contains('mn-open')));onScroll()}
+  window.addEventListener('scroll',function(){requestAnimationFrame(barUpd)},{passive:true});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){hdrOut=!es[0].isIntersecting;fix.classList.toggle('show',hdrOut);barUpd()}).observe($('#hdr'))}
 
   /* Меню */
   var menu=$('#menu'), last=null;
