@@ -84,12 +84,12 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 .h-brand svg{height:clamp(64px,6.4cqi,100px);width:auto;display:block}
 .h-top{align-items:flex-start}
 .h-top>.h-nav,.h-top>.h-acts{margin-top:clamp(12px,1.3cqi,20px)}
-.h-nav{display:flex;align-items:center;gap:clamp(18px,2.5cqi,56px);font:500 clamp(11px,.8cqi,14px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.h-nav{display:flex;align-items:center;gap:clamp(18px,2.5cqi,56px);font:500 clamp(12.5px,.88cqi,15px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
 .h-nav a{padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1px no-repeat;transition:background-size .35s}
 .h-nav a:hover{background-size:100% 1px}
 .h-acts{display:flex;align-items:center;gap:clamp(8px,.8cqi,14px)}
 .h-tel{font:500 clamp(12px,.86cqi,15px)/1 var(--sans);letter-spacing:.11em;white-space:nowrap;margin-right:clamp(4px,.6cqi,12px)}
-.h-cta{display:inline-flex;align-items:center;height:clamp(40px,3.1cqi,58px);padding:0 clamp(18px,1.9cqi,36px);border-radius:999px;background:var(--paper-hi);color:var(--ink);font:500 clamp(11px,.8cqi,14px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:background .3s}
+.h-cta{display:inline-flex;align-items:center;height:clamp(40px,3.1cqi,58px);padding:0 clamp(18px,1.9cqi,36px);border-radius:999px;background:var(--paper-hi);color:var(--ink);font:500 clamp(12.5px,.88cqi,15px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:background .3s}
 .h-cta:hover{background:var(--tint)}
 .mk .h-tg{width:clamp(48px,3.9cqi,74px);height:clamp(40px,3.1cqi,58px);aspect-ratio:auto;border-radius:999px;background:rgba(235,224,208,.26);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .mk .h-tg .ic,.mk .h-only-m .ic{width:clamp(15px,1.2cqi,21px);height:clamp(15px,1.2cqi,21px)}
@@ -108,7 +108,7 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
   .mk .h-only-m,.mk .h-tg{width:40px}
   .mk .h-tg{height:auto;aspect-ratio:1;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(235,224,208,.16)}
   .hero-vid{object-position:66% 30%}
-  .hero::after{background:linear-gradient(180deg,rgba(29,21,17,.5),transparent 18%),linear-gradient(0deg,rgba(29,21,17,.9),rgba(29,21,17,.5) 34%,transparent 60%)}
+  .hero::after{background:linear-gradient(180deg,rgba(29,21,17,.5),transparent 18%),linear-gradient(0deg,rgba(29,21,17,.92),rgba(29,21,17,.62) 40%,rgba(29,21,17,.2) 58%,transparent 70%)}
   .hero-row{flex-direction:column;align-items:stretch;justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
   .hero h1{font-size:clamp(27px,8cqi,34px)}
   .hero-copy p{font-size:15px}
@@ -253,7 +253,6 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 }
 @media (prefers-reduced-motion:reduce){.f1k-hand{animation:none}}
 /* 02 О бренде */
-.mk.pin:has(>.bs){padding-block:0}
 .bs{height:270vh}
 .bs-pin{position:sticky;top:max(70px,calc(50vh - clamp(190px,31vh,290px)))}
 .bs-panel{position:relative;height:clamp(380px,62vh,580px);border-radius:var(--r);overflow:hidden}
@@ -281,13 +280,13 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
      и она привязана к прокрутке напрямую, без задержек и анимаций по времени.
      Сначала один логотип, затем по очереди подпись, текст и два фото; короткая смена на вторую композицию,
      которая так же собирается по элементам, и только потом панель уезжает вверх */
-  .mk.pin:has(>.bs){padding-block:12px}
-  .bs{height:auto}.bs::after{content:"";display:block;height:1820px}
+  .mk.pin:has(>.bs){padding-block:26px}
+  .bs{height:auto}.bs::after{content:"";display:block;height:1560px}
   .bs-pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px)}
   .bs-panel{height:calc(100vh - 90px);height:calc(100svh - 84px - env(safe-area-inset-top,0px));min-height:440px;max-height:780px;padding:0;contain:paint}
   .bs-ph,.bs-state{display:none!important}
   .bsm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(18px,4svh,34px) 0}
-  .bsm-s{position:relative;flex:none;width:62%;aspect-ratio:1.75;max-height:20svh}
+  .bsm-s{position:relative;flex:none;width:74%;aspect-ratio:1.6;max-height:24svh}
   .bsm-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px}
   .bsm-c{display:grid;place-items:center;flex:1 1 auto;width:100%;padding:12px 26px;text-align:center}
   .bsm-c>div{grid-area:1/1;display:flex;flex-direction:column;align-items:center}
@@ -461,7 +460,7 @@ html.uv-E .u0-pv.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4d
 .tE::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 40%),linear-gradient(0deg,rgba(110,94,84,.18),transparent 40%);pointer-events:none}
 .tE-h{text-align:center;display:grid;justify-items:center;gap:clamp(10px,1cqi,16px)}
 .mk .tE-h .txt{max-width:34em;font-size:clamp(16px,1.3cqi,20px);color:var(--ink-soft)}
-.tE-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4.6cqi,96px);align-items:start;max-width:1500px;margin:clamp(90px,10cqi,180px) auto 0;padding-inline:clamp(0px,3cqi,70px)}
+.tE-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3.4cqi,72px);align-items:start;max-width:1500px;margin:clamp(90px,10cqi,180px) auto 0;padding-inline:clamp(0px,3cqi,70px)}
 .tE-row>article{position:relative;min-width:0;margin-top:var(--y);transform:rotate(var(--a));transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .tE-row>article:hover{transform:rotate(calc(var(--a) * .3)) translateY(-10px) scale(1.025);z-index:3}
 .tE-row>article .tE-b{box-shadow:0 2px 3px rgba(56,45,39,.2),0 14px 24px -12px rgba(56,45,39,.45);transition:box-shadow .5s}
@@ -703,6 +702,10 @@ html.uv-E .u0-pv.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4d
 .n19b{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3cqi,56px);align-items:center}
 .n19b-t p{max-width:24em;margin:14px 0 clamp(16px,2cqi,32px)}
 .n19b-t div{display:grid;gap:10px;justify-items:start}
+.n19b-ph{list-style:none;margin:0 0 clamp(18px,2cqi,30px);padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}
+.n14d-src{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--on-soft)}.n14d-src a{white-space:nowrap;color:var(--on);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.n19b-ph li{margin:0}.n19b-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.n19b-ph span{display:block;margin-top:7px;font-size:12.5px;line-height:1.35;color:var(--on-soft,rgba(235,224,208,.72))}
 .n19b-s{position:relative;aspect-ratio:1.42;container-type:inline-size}
 .n19b-s>*{position:absolute;width:66%;aspect-ratio:1.72;border-radius:clamp(6px,1.4cqi,12px);box-shadow:0 30px 60px -28px rgba(0,0,0,.85);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
 .n19b-f{left:0;top:1%;display:grid;place-items:center;background:var(--dark) var(--grain);border:1px solid var(--line);transform:rotate(-7deg)}
@@ -727,6 +730,7 @@ html.uv-E .u0-pv.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4d
   .n19b-k span{font-size:max(11.5px,3.3cqi);margin-top:2cqi}
   .n19b-k small{font-size:max(11px,2.6cqi);margin-bottom:4.5cqi}
   .n19b-t div{justify-items:stretch}
+.n19b-ph{max-width:none}.n19b-ph img{aspect-ratio:1}
 }
 @container mk (min-width:701px){
   .n19b{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(18px,2.4cqi,48px)}
@@ -852,7 +856,7 @@ img.hero-vid{object-fit:cover}
 <div class="m-bar" id="m-bar"><a class="m-brand" href="#top" aria-label="ÉSTÉ, к началу страницы"><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg></a><a class="m-rnd" href="tel:+79060758938" aria-label="Позвонить в клинику"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3c.5 0 .9.3 1 .8l.9 3.3c.1.4 0 .8-.3 1.1L8.3 10.2a11 11 0 0 0 5.5 5.5l1.5-1.5c.3-.3.7-.4 1.1-.3l3.3.9c.5.1.8.5.8 1v3c0 .9-.8 1.7-1.7 1.7C10.6 20.5 3.5 13.4 3.5 5.2c0-.9.8-1.7 1.7-1.7Z"/></svg></a><button class="btn-menu js-menu" type="button" aria-haspopup="dialog">Меню</button></div>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
   <div class="menu-card">
-    <div class="menu-photo"><img src="assets/reception-tall.jpg" alt=""><p>Там, где медицина становится искусством</p></div>
+    <div class="menu-photo"><img src="assets/r-resepshen.jpg" alt=""><p>Там, где медицина становится искусством</p></div>
     <div class="menu-body">
       <div class="menu-top"><p><span>Москва, Хорошёвское шоссе, 25А, к. 1 / м. Полежаевская</span><span>Приём по записи</span></p><button class="menu-x" type="button" aria-label="Закрыть меню"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button></div>
       <nav class="menu-nav" aria-label="Разделы страницы">
@@ -890,12 +894,12 @@ img.hero-vid{object-fit:cover}
 <section class="fr" id="osobennosti" aria-label="Особенности клиники"><div class="mk">
 <div class="head f1k-h"><h2 class="h2">Особенности клиники</h2><svg class="f1k-hand" viewBox="0 0 28 41" aria-hidden="true"><path d="M9 21V5.5a2 2 0 0 1 4 0V18M13 14.5a2 2 0 0 1 4 0V19M17 16a2 2 0 0 1 4 0V20M21 18a2 2 0 0 1 4 0v8c0 4-2.5 7-6 7h-6c-2.5 0-4-1.2-5.2-3L3.3 24.5a1.8 1.8 0 0 1 2.8-2.2L9 25M10.5 35.5h12v4h-12z"/></svg><p class="txt f1k-hint">Наведите на карту, чтобы прочитать подробнее</p></div>
 <div class="f1k msw t" data-msw>
-  <article tabindex="0" style="--a:-3.4deg;--y:16px"><div><h3>Цифровой план</h3><p>Будущую улыбку видно на 3D-модели до начала лечения</p></div><img loading="lazy" decoding="async" src="assets/f-plan.jpg" alt=""></article>
-  <article tabindex="0" style="--a:-2deg;--y:7px"><div><h3>Лечение под микроскопом</h3><p>Увеличение помогает сохранить зуб и точно пролечить каналы</p></div><img loading="lazy" decoding="async" src="assets/f-micro.jpg" alt=""></article>
-  <article tabindex="0" style="--a:-.7deg;--y:1px"><div><h3>Диагностика на месте</h3><p>Томограф и 3D-сканер стоят в клинике, снимки делаем в день визита</p></div><img loading="lazy" decoding="async" src="assets/f-ct.jpg" alt=""></article>
-  <article tabindex="0" style="--a:.7deg;--y:1px"><div><h3>Улыбка по чертам лица</h3><p>Форму и длину зубов врач рассчитывает по пропорциям лица, как художник, который пишет портрет</p></div><img loading="lazy" decoding="async" src="assets/f-face.jpg" alt=""></article>
-  <article tabindex="0" style="--a:2deg;--y:7px"><div><h3>Примерка новой формы</h3><p>Новую форму зубов примеряем во рту, пока керамика не изготовлена</p></div><img loading="lazy" decoding="async" src="assets/f-tryin.jpg" alt=""></article>
-  <article tabindex="0" style="--a:3.4deg;--y:16px"><div><h3>Реставрация как искусство</h3><p>Форму, оттенок и рельеф зуба врач доводит вручную, чтобы его было не отличить от своего</p></div><img loading="lazy" decoding="async" src="assets/f-art.jpg" alt=""></article>
+  <article tabindex="0" style="--a:-3.4deg;--y:16px"><div><h3>Цифровой план</h3><p>Будущую улыбку видно на 3D-модели до начала лечения</p></div><img loading="lazy" decoding="async" src="assets/r-mosesova-snimok.jpg" alt="Галина Мосесова показывает снимок ОПТГ" style="object-position:62% 40%"></article>
+  <article tabindex="0" style="--a:-2deg;--y:7px"><div><h3>Лечение под микроскопом</h3><p>Увеличение помогает сохранить зуб и точно пролечить каналы</p></div><img loading="lazy" decoding="async" src="assets/r-saitgareeva-mikroskop.jpg" alt="Алия Саитгареева работает с микроскопом" style="object-position:78% 30%"></article>
+  <article tabindex="0" style="--a:-.7deg;--y:1px"><div><h3>Диагностика на месте</h3><p>Томограф и 3D-сканер стоят в клинике, снимки делаем в день визита</p></div><img loading="lazy" decoding="async" src="assets/r-kurya-kt.jpg" alt="Ольга Куря разбирает КТ на мониторе" style="object-position:38% 40%"></article>
+  <article tabindex="0" style="--a:.7deg;--y:1px"><div><h3>Улыбка по чертам лица</h3><p>Форму и длину зубов врач рассчитывает по пропорциям лица, как художник, который пишет портрет</p></div><img loading="lazy" decoding="async" src="assets/r-tiunova-elajner.jpg" alt="Валерия Тиунова держит элайнер" style="object-position:88% 30%"></article>
+  <article tabindex="0" style="--a:2deg;--y:7px"><div><h3>Примерка новой формы</h3><p>Новую форму зубов примеряем во рту, пока керамика не изготовлена</p></div><img loading="lazy" decoding="async" src="assets/g-primerka.jpg" alt=""></article>
+  <article tabindex="0" style="--a:3.4deg;--y:16px"><div><h3>Реставрация как искусство</h3><p>Форму, оттенок и рельеф зуба врач доводит вручную, чтобы его было не отличить от своего</p></div><img loading="lazy" decoding="async" src="assets/g-restavraciya.jpg" alt="" style="object-position:50% 40%"></article>
 </div>
 </div></section>
 
@@ -903,34 +907,34 @@ img.hero-vid{object-fit:cover}
 <div class="bs" aria-label="О бренде ÉSTÉ">
   <div class="bs-pin">
     <div class="bs-panel paper" data-s="1">
-      <img loading="lazy" decoding="async" class="bs-ph a" src="assets/cabinet-reeded.jpg" alt="Кабинет ÉSTÉ">
-      <img loading="lazy" decoding="async" class="bs-ph b" src="assets/cabinet-wide.jpg" alt="Кабинет ÉSTÉ">
+      <img loading="lazy" decoding="async" class="bs-ph a" src="assets/r-komanda.jpg" alt="Кабинет ÉSTÉ">
+      <img loading="lazy" decoding="async" class="bs-ph b" src="assets/r-resepshen.jpg" alt="Кабинет ÉSTÉ">
       <div class="bsm">
-        <div class="bsm-s"><img loading="lazy" decoding="async" data-f="560,760,900,1080" src="assets/cabinet-reeded.jpg" alt="Кабинет ÉSTÉ"><img loading="lazy" decoding="async" data-f="1480,1680" src="assets/reception-wide.jpg" alt="Ресепшен ÉSTÉ" loading="lazy"></div>
+        <div class="bsm-s"><img loading="lazy" decoding="async" data-f="560,760,880,1040" src="assets/r-komanda.jpg" alt="Кабинет ÉSTÉ"><img loading="lazy" decoding="async" data-f="1200,1380" src="assets/cabinet-wide-w.jpg" alt="Ресепшен ÉSTÉ" loading="lazy"></div>
         <div class="bsm-c">
-          <div><p class="cap" data-f="140,340,900,1080">Стоматология эстетики в Москве</p><svg class="logo w" viewBox="13 -192 657 197" role="img" aria-label="ÉSTÉ"><use href="#este-word"/></svg><p class="txt" data-f="300,500,900,1080">Мы относимся к эстетике как к искусству. Оттенок, форму и игру света на эмали врач подбирает под ваше лицо, а здоровье зубов остаётся основой, на которой держится красота</p></div>
-          <div><p class="cap" data-f="1040,1240">ÉSTÉ</p><p class="slogan" data-f="1180,1380">Там, где медицина становится искусством</p><p class="txt" data-f="1320,1520">Мы врачи, художники и реставраторы, которые подходят к делу с улыбкой</p></div>
+          <div><p class="cap" data-f="140,340,880,1040">Стоматология эстетики в Москве</p><svg class="logo w" viewBox="13 -192 657 197" role="img" aria-label="ÉSTÉ"><use href="#este-word"/></svg><p class="txt" data-f="300,500,880,1040">Мы относимся к эстетике как к искусству. Оттенок, форму и игру света на эмали врач подбирает под ваше лицо, а здоровье зубов остаётся основой, на которой держится красота</p></div>
+          <div><p class="cap" data-f="960,1140">ÉSTÉ</p><p class="slogan" data-f="1020,1200">Там, где медицина становится искусством</p><p class="txt" data-f="1120,1300">Мы врачи, художники и реставраторы, которые подходят к делу с улыбкой</p></div>
         </div>
-        <div class="bsm-s"><img loading="lazy" decoding="async" data-f="560,760,900,1080" src="assets/cabinet-wide.jpg" alt="Кабинет ÉSTÉ"><img loading="lazy" decoding="async" data-f="1480,1680" src="assets/cabinet-marble.jpg" alt="Кабинет ÉSTÉ" loading="lazy"></div>
+        <div class="bsm-s"><img loading="lazy" decoding="async" data-f="560,760,880,1040" src="assets/r-resepshen.jpg" alt="Кабинет ÉSTÉ"><img loading="lazy" decoding="async" data-f="1200,1380" src="assets/cabinet-marble-w.jpg" alt="Кабинет ÉSTÉ" loading="lazy"></div>
       </div>
       <div class="bs-state s1" aria-hidden="true"><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg></div>
       <div class="bs-state s2">
-        <img loading="lazy" decoding="async" class="bs-mph t" src="assets/cabinet-reeded.jpg" alt="" aria-hidden="true">
+        <img loading="lazy" decoding="async" class="bs-mph t" src="assets/r-komanda.jpg" alt="" aria-hidden="true">
         <div class="bs-mid">
         <p class="cap">Стоматология эстетики в Москве</p>
         <svg class="logo" viewBox="13 -192 657 197" role="img" aria-label="ÉSTÉ"><use href="#este-word"/></svg>
         <p class="txt">Мы относимся к эстетике как к искусству. Оттенок, форму и игру света на эмали врач подбирает под ваше лицо, а здоровье зубов остаётся основой, на которой держится красота</p>
         </div>
-        <img loading="lazy" decoding="async" class="bs-mph b" src="assets/cabinet-wide.jpg" alt="" aria-hidden="true">
+        <img loading="lazy" decoding="async" class="bs-mph b" src="assets/r-resepshen.jpg" alt="" aria-hidden="true">
       </div>
       <div class="bs-state s3">
-        <img loading="lazy" decoding="async" class="bs-mph t" src="assets/reception-wide.jpg" alt="Ресепшен ÉSTÉ" loading="lazy">
+        <img loading="lazy" decoding="async" class="bs-mph t" src="assets/cabinet-wide-w.jpg" alt="Ресепшен ÉSTÉ" loading="lazy">
         <div class="bs-mid">
         <p class="cap">ÉSTÉ</p>
         <p class="slogan">Там, где медицина становится искусством</p>
         <p class="txt">Мы врачи, художники и реставраторы, которые подходят к делу с улыбкой</p>
         </div>
-        <img loading="lazy" decoding="async" class="bs-mph b" src="assets/cabinet-marble.jpg" alt="Кабинет ÉSTÉ" loading="lazy">
+        <img loading="lazy" decoding="async" class="bs-mph b" src="assets/cabinet-marble-w.jpg" alt="Кабинет ÉSTÉ" loading="lazy">
       </div>
     </div>
   </div>
@@ -939,7 +943,7 @@ img.hero-vid{object-fit:cover}
 
 <section class="fr" id="vrach" aria-label="Главный врач"><div class="mk">
 <div class="c4a">
-  <figure class="c4a-ph" data-ph="Портрет сгенерирован по фото врача. До запуска заменить съёмкой в клинике"><img loading="lazy" decoding="async" src="assets/kurya-coat.jpg" alt="Ольга Аркадьевна Куря, главный врач ÉSTÉ"></figure>
+  <figure class="c4a-ph" data-ph="Портрет сгенерирован по фотосессии врачей 06.12 (Codex)"><img loading="lazy" decoding="async" src="assets/g-kurya-glav5.jpg" alt="Ольга Аркадьевна Куря, главный врач ÉSTÉ"></figure>
   <div class="c4a-t">
     <h2 class="c4a-name"><span>Ольга</span><span>Куря</span></h2>
     <p class="c4a-role">главный врач и основатель ÉSTÉ, стоматолог-ортопед с&nbsp;2014&nbsp;года</p>
@@ -976,9 +980,10 @@ img.hero-vid{object-fit:cover}
 <div class="tE">
   <div class="tE-h"><h2 class="h2">Команда ÉSTÉ</h2></div>
   <div class="tE-row" data-stack>
-    <article style="--i:0;--a:-4.5deg;--y:clamp(10px,2cqi,40px);--sx:-50%;--sr:-4deg"><svg class="tE-s" viewBox="0 0 300 160" aria-hidden="true"><path class="o" d="M150 156 C 146 120, 96 118, 58 98 C 14 76, 30 26, 82 32 C 130 38, 150 96, 150 156"/><path class="i" d="M150 156 C 146 120, 96 118, 58 98 C 14 76, 30 26, 82 32 C 130 38, 150 96, 150 156"/></svg><i class="tE-clip"></i><div class="tE-b paper"><header><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><span>врач</span></header><figure data-ph="Портрет сгенерирован по фото врача. До запуска заменить съёмкой"><img loading="lazy" decoding="async" src="assets/tiunova-coat.jpg" alt="Тиунова Валерия Андреевна"></figure><h3>Валерия<br>Тиунова<small>Валерия Андреевна</small></h3><footer><em>ортодонт</em><span class="tag o">с 2019 года</span></footer></div></article>
-    <article class="c" style="--i:2;--a:3deg;--y:0px;--sx:-50%;--sr:5deg"><svg class="tE-s" viewBox="0 0 300 160" aria-hidden="true"><path class="o" d="M150 156 C 154 116, 206 112, 244 90 C 288 64, 268 18, 218 26 C 172 34, 150 98, 150 156"/><path class="i" d="M150 156 C 154 116, 206 112, 244 90 C 288 64, 268 18, 218 26 C 172 34, 150 98, 150 156"/></svg><i class="tE-clip"></i><div class="tE-b tint"><header><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><span>врач</span></header><figure data-ph="Портрет сгенерирован по фото врача. До запуска заменить съёмкой"><img loading="lazy" decoding="async" src="assets/kurya-coat.jpg" alt="Куря Ольга Аркадьевна"></figure><h3>Ольга<br>Куря<small>Ольга Аркадьевна, главный врач</small></h3><footer><em>ортопед</em><span class="tag o">с 2014 года</span></footer></div></article>
-    <article style="--i:1;--a:-2deg;--y:clamp(18px,3.2cqi,60px);--sx:-50%;--sr:-2deg"><svg class="tE-s" viewBox="0 0 300 160" aria-hidden="true"><path class="o" d="M150 156 C 150 128, 190 132, 236 118 C 290 100, 290 52, 246 50 C 196 48, 152 100, 150 156"/><path class="i" d="M150 156 C 150 128, 190 132, 236 118 C 290 100, 290 52, 246 50 C 196 48, 152 100, 150 156"/></svg><i class="tE-clip"></i><div class="tE-b paper"><header><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><span>врач</span></header><figure data-ph="Портрет сгенерирован по фото врача. До запуска заменить съёмкой"><img loading="lazy" decoding="async" src="assets/saitgareeva-coat.jpg" alt="Саитгареева Алия Зуфаровна"></figure><h3>Алия<br>Саитгареева<small>Алия Зуфаровна</small></h3><footer><em>терапевт</em><span class="tag o">с 2019 года</span></footer></div></article>
+    <article style="--i:0;--a:-4.5deg;--y:clamp(10px,2cqi,40px);--sx:-50%;--sr:-4deg"><svg class="tE-s" viewBox="0 0 300 160" aria-hidden="true"><path class="o" d="M150 156 C 146 120, 96 118, 58 98 C 14 76, 30 26, 82 32 C 130 38, 150 96, 150 156"/><path class="i" d="M150 156 C 146 120, 96 118, 58 98 C 14 76, 30 26, 82 32 C 130 38, 150 96, 150 156"/></svg><i class="tE-clip"></i><div class="tE-b paper"><header><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><span>врач</span></header><figure data-ph="Портрет сгенерирован по фотосессии врачей 06.12 (Codex)"><img loading="lazy" decoding="async" src="assets/g-tiunova-badge6.jpg" alt="Тиунова Валерия Андреевна"></figure><h3>Валерия<br>Тиунова<small>Валерия Андреевна</small></h3><footer><em>ортодонт</em><span class="tag o">с 2019 года</span></footer></div></article>
+    <article class="c" style="--i:3;--a:3deg;--y:0px;--sx:-50%;--sr:5deg"><svg class="tE-s" viewBox="0 0 300 160" aria-hidden="true"><path class="o" d="M150 156 C 154 116, 206 112, 244 90 C 288 64, 268 18, 218 26 C 172 34, 150 98, 150 156"/><path class="i" d="M150 156 C 154 116, 206 112, 244 90 C 288 64, 268 18, 218 26 C 172 34, 150 98, 150 156"/></svg><i class="tE-clip"></i><div class="tE-b tint"><header><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><span>врач</span></header><figure data-ph="Портрет сгенерирован по фотосессии врачей 06.12 (Codex)"><img loading="lazy" decoding="async" src="assets/g-kurya-badge5.jpg" alt="Куря Ольга Аркадьевна"></figure><h3>Ольга<br>Куря<small>Ольга Аркадьевна, главный врач</small></h3><footer><em>ортопед</em><span class="tag o">с 2014 года</span></footer></div></article>
+    <article style="--i:1;--a:-2deg;--y:clamp(18px,3.2cqi,60px);--sx:-50%;--sr:-2deg"><svg class="tE-s" viewBox="0 0 300 160" aria-hidden="true"><path class="o" d="M150 156 C 150 128, 190 132, 236 118 C 290 100, 290 52, 246 50 C 196 48, 152 100, 150 156"/><path class="i" d="M150 156 C 150 128, 190 132, 236 118 C 290 100, 290 52, 246 50 C 196 48, 152 100, 150 156"/></svg><i class="tE-clip"></i><div class="tE-b paper"><header><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><span>врач</span></header><figure data-ph="Портрет сгенерирован по фотосессии врачей 06.12 (Codex)"><img loading="lazy" decoding="async" src="assets/g-saitgareeva-badge5.jpg" alt="Саитгареева Алия Зуфаровна"></figure><h3>Алия<br>Саитгареева<small>Алия Зуфаровна</small></h3><footer><em>терапевт</em><span class="tag o">с 2019 года</span></footer></div></article>
+    <article style="--i:2;--a:2.6deg;--y:clamp(6px,1.2cqi,24px);--sx:-50%;--sr:3deg"><svg class="tE-s" viewBox="0 0 300 160" aria-hidden="true"><path class="o" d="M150 156 C 150 128, 190 132, 236 118 C 290 100, 290 52, 246 50 C 196 48, 152 100, 150 156"/><path class="i" d="M150 156 C 150 128, 190 132, 236 118 C 290 100, 290 52, 246 50 C 196 48, 152 100, 150 156"/></svg><i class="tE-clip"></i><div class="tE-b tint"><header><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><span>врач</span></header><figure data-ph="Портрет сгенерирован по фотосессии врачей 06.12 (Codex)"><img loading="lazy" decoding="async" src="assets/g-mosesova-badge5.jpg" alt="Мосесова Галина Дмитриевна"></figure><h3>Галина<br>Мосесова<small>Галина Дмитриевна</small></h3><footer><em>имплантолог</em><span class="tag o">стаж 10 лет</span></footer></div></article>
   </div>
 </div>
 </div></section>
@@ -987,13 +992,13 @@ img.hero-vid{object-fit:cover}
 <div class="k13d k13" data-ph="Фото из портфолио врачей. Перед публикацией нужны согласия пациентов">
   <h2 class="h2">Работы наших врачей</h2>
   <div class="k13d-g msw" data-msw>
-    <div class="k13d-c"><div class="k13d-w"><span><img loading="lazy" decoding="async" src="assets/kurya-coat.jpg" alt=""></span><div><b>Куря О. А.</b><small>ортопед</small></div></div>
+    <div class="k13d-c"><div class="k13d-w"><span><img loading="lazy" decoding="async" src="assets/g-kurya-badge5.jpg" alt=""></span><div><b>Куря О. А.</b><small>ортопед</small></div></div>
       <div class="k13d-p"><div><figure><img loading="lazy" decoding="async" src="assets/case-k18-do.jpg" alt="До лечения"><span class="tg l">До</span></figure><figure><img loading="lazy" decoding="async" src="assets/case-k18-posle.jpg" alt="После лечения"><span class="tg r">После</span></figure></div><p>Керамические виниры: новая форма и цвет</p></div>
       <div class="k13d-p"><div><figure><img loading="lazy" decoding="async" src="assets/case-k16-do.jpg" alt="До лечения"><span class="tg l">До</span></figure><figure><img loading="lazy" decoding="async" src="assets/case-k16-posle.jpg" alt="После лечения"><span class="tg r">После</span></figure></div><p>Виниры на верхние и нижние зубы</p></div></div>
-    <div class="k13d-c"><div class="k13d-w"><span><img loading="lazy" decoding="async" src="assets/tiunova-coat.jpg" alt=""></span><div><b>Тиунова В. А.</b><small>ортодонт</small></div></div>
+    <div class="k13d-c"><div class="k13d-w"><span><img loading="lazy" decoding="async" src="assets/g-tiunova-badge6.jpg" alt=""></span><div><b>Тиунова В. А.</b><small>ортодонт</small></div></div>
       <div class="k13d-p"><div><figure><img loading="lazy" decoding="async" src="assets/case-t2-do.jpg" alt="До лечения"><span class="tg l">До</span></figure><figure><img loading="lazy" decoding="async" src="assets/case-t2-posle.jpg" alt="После лечения"><span class="tg r">После</span></figure></div><p>Выравнивание зубов брекетами</p></div>
       <div class="k13d-p"><div><figure><img loading="lazy" decoding="async" src="assets/case-t4-do.jpg" alt="До лечения"><span class="tg l">До</span></figure><figure><img loading="lazy" decoding="async" src="assets/case-t4-posle.jpg" alt="После лечения"><span class="tg r">После</span></figure></div><p>Исправление положения передних зубов</p></div></div>
-    <div class="k13d-c"><div class="k13d-w"><span><img loading="lazy" decoding="async" src="assets/saitgareeva-coat.jpg" alt=""></span><div><b>Саитгареева А. З.</b><small>терапевт</small></div></div>
+    <div class="k13d-c"><div class="k13d-w"><span><img loading="lazy" decoding="async" src="assets/g-saitgareeva-badge5.jpg" alt=""></span><div><b>Саитгареева А. З.</b><small>терапевт</small></div></div>
       <div class="k13d-p"><div><figure><img loading="lazy" decoding="async" src="assets/case-a11-do.jpg" alt="До лечения"><span class="tg l">До</span></figure><figure><img loading="lazy" decoding="async" src="assets/case-a11-posle.jpg" alt="После лечения"><span class="tg r">После</span></figure></div><p>Реставрация жевательных зубов</p></div>
       <div class="k13d-p"><div><figure><img loading="lazy" decoding="async" src="assets/case-a12-do.jpg" alt="До лечения"><span class="tg l">До</span></figure><figure><img loading="lazy" decoding="async" src="assets/case-a12-posle.jpg" alt="После лечения"><span class="tg r">После</span></figure></div><p>Реставрация у десны без коронки</p></div></div>
   </div>
@@ -1002,7 +1007,7 @@ img.hero-vid{object-fit:cover}
 
 <section class="fr" id="otzyvy" aria-label="Отзывы"><div class="mk flush">
 <div class="n14d" data-ph="Отзывы настоящие, но пересказаны своими словами. Перед запуском поставить дословные тексты или виджет ПроДокторов">
-  <div class="n14d-h"><h2 class="h2">Пациенты о врачах ÉSTÉ</h2></div>
+  <div class="n14d-h"><h2 class="h2">Пациенты о врачах ÉSTÉ</h2><p class="n14d-src">Все отзывы на ПроДокторов: <a href="https://prodoctorov.ru/moskva/vrach/1010656-kurya/" target="_blank" rel="noopener">Куря О. А.</a> · <a href="https://prodoctorov.ru/moskva/vrach/974340-saidgareeva/" target="_blank" rel="noopener">Саитгареева А. З.</a></p></div>
   <div class="n14m" aria-label="Отзывы пациентов"></div>
   <div class="n14d-marq"><div>
     <article class="paper" data-hl="Теперь идёт на приём с радостью"><header><b>5,0</b><span>ПроДокторов</span></header><p>Всю жизнь боялась стоматологов и откладывала визиты. Теперь идёт на приём с радостью</p><footer>о враче Куря О. А. · март 2026</footer></article>
@@ -1035,14 +1040,14 @@ img.hero-vid{object-fit:cover}
 <div class="v15b">
   <div class="v15b-h"><h2 class="h2">Визит в ÉSTÉ</h2><div class="arrows"><button class="rnd" type="button" data-prev aria-label="Назад"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg></button><button class="rnd" type="button" data-next aria-label="Вперёд"><svg class="ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg></button></div></div>
   <div class="v15b-vp"><div class="v15b-tr">
-    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/st-desk.jpg" alt="Врач за рабочим столом" style="object-position:50% 40%"><p><small>врач</small>Здесь готовят план лечения</p></div>
-    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/reception-tall.jpg" alt="Ресепшен ÉSTÉ" style="object-position:50% 40%"><p><small>встреча</small>Здесь вас встречают по имени</p></div>
-    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/st-plan.jpg" alt="Врач разбирает с пациентом снимок на экране"><p><small>консультация</small>Разбираем снимок вместе с вами</p></div>
-    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/st-lupa.jpg" alt="Куря Ольга Аркадьевна лечит пациента в бинокулярах" style="object-position:50% 30%"><p><small>врач за работой</small>Лечение под увеличением</p></div>
-    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/ct.jpg" alt="Томограф" style="object-position:20% 50%"><p><small>диагностика</small>Снимок в день визита</p></div>
-    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/cabinet-marble.jpg" alt="Лечебный кабинет"><p><small>кабинет</small>Всё под рукой, ничего лишнего</p></div>
+    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/r-tiunova-stol.jpg" alt="Ортодонт Валерия Тиунова за рабочим столом" style="object-position:62% 30%"><p><small>врач</small>Здесь готовят план лечения</p></div>
+    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/r-komanda-resepshen.jpg" alt="Врачи ÉSTÉ у ресепшена" style="object-position:50% 40%"><p><small>встреча</small>Здесь вас встречают по имени</p></div>
+    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/r-saitgareeva-kt.jpg" alt="Алия Саитгареева у монитора с КТ" style="object-position:70% 30%"><p><small>консультация</small>Разбираем снимок вместе с вами</p></div>
+    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/r-saitgareeva-kabinet.jpg" alt="Алия Саитгареева у микроскопа" style="object-position:55% 40%"><p><small>врач за работой</small>Лечение под увеличением</p></div>
+    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/ct-w.jpg" alt="Томограф" style="object-position:20% 50%"><p><small>диагностика</small>Снимок в день визита</p></div>
+    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/cabinet-marble-w.jpg" alt="Лечебный кабинет"><p><small>кабинет</small>Всё под рукой, ничего лишнего</p></div>
     <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/reception-wide.jpg" alt="Холл клиники" style="object-position:30% 50%"><p><small>холл</small>Светло, просторно и тихо</p></div>
-    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/cabinet-wide.jpg" alt="Кабинет ортопеда"><p><small>кабинет</small>Здесь примеряют новую улыбку</p></div>
+    <div class="v15b-c"><img loading="lazy" decoding="async" src="assets/cabinet-wide-w.jpg" alt="Кабинет ортопеда"><p><small>кабинет</small>Здесь примеряют новую улыбку</p></div>
   </div></div>
 </div>
 </div></section>
@@ -1053,7 +1058,7 @@ img.hero-vid{object-fit:cover}
     <a class="pill cream" href="#kontakty"><span>Записаться на консультацию</span></a></div>
   <div class="r10c-rc" data-ph="0 ₽ за консультацию взято с Яндекс Карт, подтвердить у клиники"><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><p class="c">Первый визит</p><hr>
     <p class="r"><span>Консультация врача</span><span>0 ₽</span></p><p class="r"><span>Осмотр и разбор снимков</span><span>0 ₽</span></p><p class="r"><span>План: этапы, сроки, цены</span><span>0 ₽</span></p><hr>
-    <p class="t"><span>Итого</span><span>0 ₽</span></p><p class="f">Там, где медицина становится искусством</p></div>
+    <p class="t"><span>Итого</span><span>0 ₽</span></p><p class="f">Решение о лечении остаётся за вами</p></div>
   <div class="r10c-r"><h3>может понадобиться</h3><ul><li><span>Компьютерная томография</span><span>7 000 ₽</span></li><li><span>3D-сканирование</span><span>10 000 ₽</span></li><li><span>Профессиональная гигиена</span><span>от 15 000 ₽</span></li></ul>
     <p>Стоимость лечения врач называет в плане, по этапам, до начала работы.</p>
     <a class="pill cream" href="#kontakty"><span>Записаться на консультацию</span></a></div>
@@ -1063,9 +1068,9 @@ img.hero-vid{object-fit:cover}
 <section class="fr" id="o-klinike" aria-label="О клинике"><div class="mk">
 <div class="head ok-h"><div><h2 class="h2">ÉSTÉ</h2></div><p class="txt">Три роли одного врача. Каждую видно в результате</p></div>
 <div class="ok">
-  <div class="ok-r"><p class="ok-w" style="--img:url(assets/sv-micro.jpg)">Там, где медицина</p><p class="txt"><b>Мы врачи</b>Здоровье прежде эффекта. Снимки, диагноз и план по этапам готовы раньше, чем врач коснётся зуба.</p></div>
-  <div class="ok-r"><p class="ok-w" style="--img:url(assets/sv-shade.jpg)">становится</p><p class="txt"><b>Мы художники</b>Форму, оттенок и пропорции улыбки рисуем под ваше лицо. Результат вы видите на модели до начала лечения.</p></div>
-  <div class="ok-r"><p class="ok-w" style="--img:url(assets/sv-veneers.jpg)">искусством.</p><p class="txt"><b>Мы реставраторы</b>Бережём каждый миллиметр своего зуба и восстанавливаем так, что границу между природой и работой врача не найти.</p></div>
+  <div class="ok-r"><p class="ok-w" style="--img:url(assets/r-mikroskop.jpg)">Там, где медицина</p><p class="txt"><b>Мы врачи</b>Здоровье прежде эффекта. Снимки, диагноз и план по этапам готовы раньше, чем врач коснётся зуба.</p></div>
+  <div class="ok-r"><p class="ok-w" style="--img:url(assets/r-tiunova-portret.jpg)">становится</p><p class="txt"><b>Мы художники</b>Форму, оттенок и пропорции улыбки рисуем под ваше лицо. Результат вы видите на модели до начала лечения.</p></div>
+  <div class="ok-r"><p class="ok-w" style="--img:url(assets/r-komanda-2.jpg)">искусством.</p><p class="txt"><b>Мы реставраторы</b>Бережём каждый миллиметр своего зуба и восстанавливаем так, что границу между природой и работой врача не найти.</p></div>
 </div>
 </div></section>
 
@@ -1088,6 +1093,7 @@ img.hero-vid{object-fit:cover}
   <div class="n19b-t">
     <h2 class="h2">Как нас найти</h2>
     <p class="txt"><span class="d-only">Наведите камеру телефона на код, откроется карточка клиники в Яндекс Картах с маршрутом</span><span class="m-only">Нажмите на визитку, откроется карточка клиники в Яндекс Картах с маршрутом</span></p>
+    <ul class="n19b-ph"><li><img loading="lazy" decoding="async" src="assets/r-zdanie.jpg" alt="Здание клиники на Хорошёвском шоссе" style="object-position:50% 70%"><span>Здание на Хорошёвском шоссе</span></li><li><img loading="lazy" decoding="async" src="assets/r-lestnica.jpg" alt="Лестница на второй этаж с логотипом ÉSTÉ" style="object-position:50% 45%"><span>Второй этаж, вход в ÉSTÉ</span></li></ul>
     <div><a class="pill cream" href="tel:+79060758938"><span>Позвонить</span><i><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3c.5 0 .9.3 1 .8l.9 3.3c.1.4 0 .8-.3 1.1L8.3 10.2a11 11 0 0 0 5.5 5.5l1.5-1.5c.3-.3.7-.4 1.1-.3l3.3.9c.5.1.8.5.8 1v3c0 .9-.8 1.7-1.7 1.7C10.6 20.5 3.5 13.4 3.5 5.2c0-.9.8-1.7 1.7-1.7Z"/></svg></i></a><a class="pill" href="#kontakty" data-ph="Ссылку на Telegram дать после сверки с клиникой"><span>Написать в Telegram</span><i><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 4.2 2.9 11.4c-1 .4-1 1.1-.1 1.4l4.7 1.5 1.8 5.5c.2.7.7.8 1.2.3l2.6-2.4 4.6 3.4c.8.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5ZM9 14.1l8.4-5.3c.4-.2.7 0 .4.3l-6.9 6.3-.3 3-1.6-4.3Z"/></svg></i></a></div>
   </div>
   <div class="n19b-s">
@@ -1290,7 +1296,7 @@ html.mn-open .vsw,html.demo .vsw{display:none}
 var d=document,root=d.documentElement,mn=d.getElementById('mn');
 var WM=(d.querySelector('.m-brand')||{}).innerHTML||'ÉSTÉ';
 var SV=[['Виниры','u-viniry'],['Коронки и вкладки','u-koronki'],['Брекеты и элайнеры','u-orto'],['Лечение каналов под микроскопом','u-kanaly'],['Художественная реставрация','u-restavr'],['Профессиональная гигиена','u-gigiena'],['Отбеливание','u-otbel'],['Диагностика: КТ и 3D-скан','u-diagn'],['Гнатология и ВНЧС','u-vnchs'],['Детская стоматология','u-deti']];
-var SEC=[['О клинике','o-nas','reception-tall'],['Врачи','komanda','st-desk'],['Услуги','uslugi','u-restavr'],['Наши работы','kejsy','st-lupa'],['Отзывы','otzyvy','st-plan'],['Визит в ÉSTÉ','video','cabinet-marble'],['Цены','ceny','ct'],['Вопросы','voprosy','reception-wide'],['Контакты','kontakty','reception-sign']];
+var SEC=[['О клинике','o-nas','r-resepshen'],['Врачи','komanda','r-komanda'],['Услуги','uslugi','u-restavr'],['Наши работы','kejsy','r-saitgareeva-mikroskop'],['Отзывы','otzyvy','r-kurya-kt'],['Визит в ÉSTÉ','video','cabinet-marble'],['Цены','ceny','ct'],['Вопросы','voprosy','reception-wide'],['Контакты','kontakty','reception-sign']];
 var TEL='+7 906 075 89 38',ADR='Москва, Хорошёвское шоссе, 25А, к. 1<br>м. Полежаевская · приём по записи',CTA='<a class="cta" href="#kontakty"><span>Записаться на консультацию</span></a>';
 function svList(img){return SV.map(function(s){return '<li><a href="#uslugi">'+(img?'<img src="assets/'+s[1]+'.jpg" alt="" loading="lazy">':'')+'<span>'+s[0]+'</span></a></li>'}).join('')}
 var X='<button class="x js-mx" type="button" aria-label="Закрыть меню">×</button>';
@@ -1436,7 +1442,11 @@ renderMenu();renderU();renderR();
 
   /* Плавающие кнопки появляются после первого экрана */
   var up=$('#fl-up'), tg=$('#fl-tg'), ticking=false;
-  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8;up.classList.toggle('show',past);tg.classList.toggle('show',past)}
+  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8;up.classList.toggle('show',past);tg.classList.toggle('show',past&&!under())}
+  /* Кнопка звонка прячется, пока под ней стрелка карусели, «+» вопроса или другая кнопка */
+  function under(){var r=tg.getBoundingClientRect();if(!r.width)return false;var pts=[[.5,.5],[0,.5],[1,.5],[.5,0],[.5,1],[.12,.12],[.88,.12],[.12,.88],[.88,.88]];
+    for(var i=0;i<pts.length;i++){var es=d.elementsFromPoint(r.left-6+(r.width+12)*pts[i][0],r.top-6+(r.height+12)*pts[i][1]);
+      for(var j=0;j<es.length;j++){var e=es[j];if(e===tg||tg.contains(e))continue;var c=e.closest('button,summary,[role=button],input,select,textarea,.faq-q');if(c&&!c.closest('#fl-tg'))return true;break}}return false}
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
   onScroll();
 
@@ -1484,7 +1494,7 @@ function loop(){tk=false;S.forEach(function(o){
   if(!ph){var p=prog(o.sec);o.pn.setAttribute('data-s',p<.3?1:p<.7?2:3);return}
   var t=(parseFloat(getComputedStyle(o.pin).top)||0)-o.sec.getBoundingClientRect().top;
   o.F.forEach(function(f){var a=Math.round(op(t,f.v)*1000)/1000;if(a!==f.o){f.o=a;f.e.style.opacity=a}});
-  if(o.w){var sc=1+.08*sm(t/160);sc=Math.round(sc*1000)/1000;var a=Math.round((1-sm((t-900)/180))*1000)/1000;if(sc!==o.ws||a!==o.wa){o.ws=sc;o.wa=a;o.w.style.transform='scale('+sc+')';o.w.style.opacity=a}}})}
+  if(o.w){var sc=1+.08*sm(t/160);sc=Math.round(sc*1000)/1000;var a=Math.round((1-sm((t-880)/160))*1000)/1000;if(sc!==o.ws||a!==o.wa){o.ws=sc;o.wa=a;o.w.style.transform='scale('+sc+')';o.w.style.opacity=a}}})}
 function req(){if(!tk){tk=true;requestAnimationFrame(loop)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('orientationchange',req);req();})();
 (function(){document.querySelectorAll('.u0-l').forEach(function(l){var pv=l.querySelector('.u0-pv');if(!pv)return;var ims=pv.querySelectorAll('img');
@@ -1510,7 +1520,7 @@ m.forEach(function(x){var t=x.firstElementChild,c=t.cloneNode(true),tm=0;c.setAt
 });
 /* телефонные варианты: данные берём из карточек десктопа, ключевая фраза в data-hl */
 var M=document.querySelector('.n14m');if(!M)return;
-var AV={'Куря':['assets/kurya-coat.jpg','Куря О. А.','Ортопед, главный врач'],'Саитгареева':['assets/saitgareeva-coat.jpg','Саитгареева А. З.','Терапевт, эндодонтист'],'Тиунова':['assets/tiunova-coat.jpg','Тиунова В. А.','Ортодонт']};
+var AV={'Куря':['assets/g-kurya-av5.jpg','Куря О. А.','Ортопед, главный врач'],'Саитгареева':['assets/g-saitgareeva-av5.jpg','Саитгареева А. З.','Терапевт, эндодонтист'],'Тиунова':['assets/g-tiunova-av6.jpg','Тиунова В. А.','Ортодонт']};
 var META={'Куря':'<b>5,0</b> на ПроДокторов, 24 отзыва','Саитгареева':'<b>5,0</b> на ПроДокторов, 19 отзывов','Тиунова':'Отзывы с ГлавВрач, DOCTU и сайтов прежних клиник'};
 function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var rows=[].slice.call(document.querySelectorAll('.n14d-marq>div:not([aria-hidden])')).map(function(d){return [].slice.call(d.children)});
