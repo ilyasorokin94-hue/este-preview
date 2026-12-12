@@ -17,7 +17,7 @@ footer{text-align:center;padding:8px;color:#dacbbd;font-size:13px}
 <main><iframe title="Страница клиники" allow="autoplay"></iframe></main><footer></footer>
 <script>
 const el=s=>document.querySelector(s), frame=el('iframe'), sizes=el('#sizes'), sec=el('#sec'), a=el('#a'), b=el('#b');
-const dims=[[320,568],[360,740],[375,667],[390,844],[430,932],[600,800],[700,900],[720,900],[768,1024],[820,1180],[844,390],[1024,768],[1101,760],[1180,820],[1280,800],[1366,768],[1440,900],[1920,1080]];
+const dims=[[320,568],[360,740],[375,667],[390,844],[430,932],[600,800],[700,900],[701,900],[720,900],[768,1024],[820,1180],[844,390],[1001,800],[1024,768],[1041,760],[1101,760],[1121,780],[1180,820],[1211,800],[1280,800],[1366,768],[1440,900],[1920,1080]];
 const parts={top:'Первый экран',osobennosti:'Особенности','o-nas':'О нас',vrach:'Главный врач',uslugi:'Услуги',komanda:'Команда',kejsy:'Работы',otzyvy:'Отзывы',video:'Визит',ceny:'Цены','o-klinike':'О клинике',voprosy:'Вопросы',kontakty:'Контакты',podval:'Подвал'};
 dims.forEach(([w,h])=>sizes.add(new Option(w+' × '+h,w)));
 Object.entries(parts).forEach(([key,name])=>sec.add(new Option(name,key)));
@@ -28,7 +28,7 @@ function fit(){
  el('footer').textContent=w+' × '+h+' px · '+Math.round(scale*100)+'%';
 }
 let original=false;
-function url(){return (original?'../':'./')+'#'+sec.value}
+function url(){return (original?'../':'./?v=ff28a5f')+'#'+sec.value}
 function load(before){
  original=before;a.setAttribute('aria-pressed',before);b.setAttribute('aria-pressed',!before);
  el('#full').href=frame.src=url();
