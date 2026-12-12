@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>ÉSTÉ · Сравнение версий</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5eee2;font:15px/1.35 Arial,sans-serif;background:#241e1b}
+header{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px}
+button,select,a{border-radius:24px;padding:10px 15px;font:inherit;border:1px solid #756559;color:inherit;background:#382d26;cursor:pointer;text-decoration:none}
+button[aria-pressed=true]{color:#382d26;background:#f6ebdb}
+main{margin:auto;position:relative;overflow:hidden;background:#352b25;box-shadow:0 10px 40px #0005}
+iframe{position:absolute;top:0;left:0;transform-origin:top left;border:0;background:#352b25}
+footer{text-align:center;padding:8px;color:#dacbbd;font-size:13px}
+@media(max-width:620px){header{font-size:13px;padding:7px;gap:5px}button,select,a{padding:7px 10px}}
+</style>
+<header><button id="a">Оригинал</button><button id="b">Codex Plus</button>
+<select aria-label="Размер экрана" id="sizes"></select>
+<select aria-label="Раздел" id="sec"></select><a target="_blank" rel="noopener" id="full">Открыть ↗</a></header>
+<main><iframe title="Страница клиники" allow="autoplay"></iframe></main><footer></footer>
+<script>
+const el=s=>document.querySelector(s), frame=el('iframe'), sizes=el('#sizes'), sec=el('#sec'), a=el('#a'), b=el('#b');
+const dims=[[320,568],[360,740],[375,667],[390,844],[430,932],[600,800],[700,900],[720,900],[768,1024],[820,1180],[844,390],[1024,768],[1101,760],[1180,820],[1280,800],[1366,768],[1440,900],[1920,1080]];
+const parts={top:'Первый экран',osobennosti:'Особенности','o-nas':'О нас',vrach:'Главный врач',uslugi:'Услуги',komanda:'Команда',kejsy:'Работы',otzyvy:'Отзывы',video:'Визит',ceny:'Цены','o-klinike':'О клинике',voprosy:'Вопросы',kontakty:'Контакты',podval:'Подвал'};
+dims.forEach(([w,h])=>sizes.add(new Option(w+' × '+h,w)));
+Object.entries(parts).forEach(([key,name])=>sec.add(new Option(name,key)));
+sizes.value='390';
+function fit(){
+ const [w,h]=dims[sizes.selectedIndex], scale=Math.min(1,innerWidth/w,(innerHeight-el('header').offsetHeight-38)/h);
+ frame.width=w;frame.height=h;frame.style.transform='scale('+scale+')';el('main').style.width=w*scale+'px';el('main').style.height=h*scale+'px';
+ el('footer').textContent=w+' × '+h+' px · '+Math.round(scale*100)+'%';
+}
+let original=false;
+function url(){return (original?'../':'./')+'#'+sec.value}
+function load(before){
+ original=before;a.setAttribute('aria-pressed',before);b.setAttribute('aria-pressed',!before);
+ el('#full').href=frame.src=url();
+}
+function jump(){el('#full').href=url();frame.contentDocument?.getElementById(sec.value)?.scrollIntoView({behavior:'instant'})}
+a.onclick=()=>load(true);b.onclick=()=>load(false);sec.onchange=jump;
+sizes.onchange=()=>{fit();requestAnimationFrame(jump)};window.onresize=fit;frame.onload=jump;fit();load(location.hash==='#original')
+</script></html>
