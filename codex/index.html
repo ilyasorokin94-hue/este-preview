@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#342b24">
+<title>ÉSTÉ Glow — стоматология эстетики в Москве</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--ink:#372c26;--paper:#fbf8f2;--muted:#735e4e;--tint:#eee7dd;--line:#cfc4b7;--gold:#e4cba7;--serif:'Cormorant Garamond','Times New Roman',serif;--pad:clamp(22px,6.1vw,120px);--gap:clamp(15px,1.8vw,32px);--bar:94px;scroll-padding-top:var(--bar);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dialog{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.48 'Jost',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img,svg,video{display:block}img,video{width:100%;height:100%;object-fit:cover}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;background:none;font:inherit;padding:0}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+::selection{background:#e8cdb2;color:#33251f}
+.wrap{width:min(100% - var(--pad)*2,1540px);margin-inline:auto}
+.space{padding-block:clamp(74px,8.5vw,154px)}
+.arr{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .35s}
+.spark{width:21px;height:21px}.label{display:flex;align-items:center;gap:12px;letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:500;line-height:1.35;color:var(--muted)}
+.label span{height:1px;width:42px;background:currentColor;opacity:.63}
+.logo{width:100%;fill:currentColor}
+.brand{width:139px;display:block;flex:none}
+#bar{position:fixed;inset:0 0 auto;z-index:10;color:var(--paper);transition:background .3s,color .3s}
+.bar,.foot,.actions,nav,.tel,.mini,.btn,.line,.address,.lower,.controls,.heading,.up,.source a{display:flex;align-items:center}
+.bar{height:var(--bar);gap:clamp(16px,2.4vw,48px);border-bottom:1px solid #fff5e050;transition:height .25s}
+nav{gap:clamp(14px,2vw,40px);font-size:15px}
+.bar nav{margin-inline:auto}
+nav a,.tel,.address,.up,.source a{transition:opacity .2s}
+.tel{font-size:16px;gap:9px;font-variant-numeric:tabular-nums;white-space:nowrap}.tel svg{width:16px}
+.mini,.btn{border-radius:100px;justify-content:center;gap:24px;width:fit-content;transition:background .3s,color .3s}
+.mini{border:1px solid #fff9;padding:12px 21px;font-size:15px;gap:18px}
+.mini svg,.line svg{width:17px}
+#bar.fixed{background:#fbf8f2fa;color:var(--ink);box-shadow:0 1px 0 #382d2721}
+.fixed .bar{height:73px;border:none}.fixed .mini{border-color:var(--line)}.fixed .brand{width:114px}
+#burger{display:none;width:40px;height:44px}
+#burger i{display:block;width:26px;height:1.5px;background:currentColor;margin:6px 0 6px auto}
+#top{isolation:isolate;position:relative;background:#4b3b32;color:var(--paper)}
+#top video,#top:after{position:absolute;inset:0;z-index:-2}
+#top:after{content:'';z-index:-1;background:linear-gradient(90deg,rgba(33,22,17,.64),rgba(47,30,17,.34) 38%,transparent 73%),linear-gradient(180deg,#27180f77,transparent 28%,transparent 60%,#26191082)}
+.cover{min-height:max(690px,100svh);display:flex;flex-direction:column;padding-top:var(--bar)}
+.intro{margin-block:auto;padding-block:64px}
+.intro .label,.dark .label{color:#f3dec2}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.043em}
+h1{font-size:clamp(68px,7.85vw,148px);font-weight:400;line-height:.91;margin:30px 0 32px -.038em}
+h1 em{font-size:1.12em;color:#f8dfc0}
+.intro p{font-size:clamp(17px,1.4vw,23px);line-height:1.44;max-width:22em;text-wrap:pretty;font-weight:400}
+.btn{background:var(--paper);color:var(--ink);padding:19px 29px;gap:36px;font-size:16px;font-weight:500;line-height:1.4}
+.intro .btn{margin-top:36px}
+.lower{border-top:1px solid #fff5e052;height:86px;position:relative;font-size:15px;gap:24px}
+.address{gap:9px}.hours{border-left:1px solid #fff6;padding-left:24px}
+.down{position:absolute;left:50%;transform:translateX(-50%);padding:12px}.down svg{transform:rotate(90deg);height:26px;width:26px}
+#playback,.controls button,.close,.team figure span{border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid #fffa;width:46px;height:46px;transition:background .25s,color .25s}
+#playback{margin-left:auto}
+#playback span{width:10px;height:13px;border-inline:3px solid}
+#playback.paused span{width:0;height:0;border:7px solid transparent;border-left:11px solid;border-right:0;margin-left:3px}
+h2{font-size:clamp(52px,5.25vw,97px);margin:22px 0 32px;text-wrap:balance;line-height:1}
+h2 em{color:var(--muted)}h3{font-size:clamp(27px,2.2vw,40px);letter-spacing:-.028em;line-height:1.06}
+.split{display:grid;grid-template-columns: .87fr 1.13fr;gap:7vw;align-items:start}
+.split>*,.team>*{min-width:0}
+.split>div>p,dialog p{max-width:31em;font-size:clamp(17px,1.32vw,22px);line-height:1.56;margin-top:16px}
+.line{width:fit-content;gap:22px;border-bottom:1px solid;padding-block:7px;font-size:16px}
+.split .line,.split .btn,dialog .btn{margin-top:32px}
+.about{grid-template-columns:1.13fr .87fr;align-items:center}
+.about h2{font-size:clamp(50px,4.8vw,88px)}
+.about figure{position:relative;padding-left:12%}
+.about img:first-child{aspect-ratio:4/5;height:auto;object-position:center 55%;border-radius:48% 48% 0 0/38% 38% 0 0}
+.about img+img{position:absolute;width:43%;height:43%;bottom:6%;left:-8%;border:8px solid var(--paper)}
+.rail{display:flex;gap:var(--gap);overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}.rail>*{flex:0 0 100%;scroll-snap-align:start}
+.features{margin-top:7vw;padding-top:38px;border-top:1px solid var(--line)}
+.features article,#otzyvy article{flex-basis:calc((100% - 2 * var(--gap))/3)}
+.features small,.team small{color:var(--muted);font-size:14px}
+.features h3{margin:12px 0}.features p{max-width:31ch;color:var(--muted)}
+.controls{gap:9px;justify-content:end;white-space:nowrap}
+.features .controls{margin-top:24px}
+.controls span{font-size:14px;letter-spacing:.08em;margin-right:12px;font-variant-numeric:tabular-nums}
+.controls button{border-color:var(--line)}
+.controls button[data-step="-1"]{transform:rotate(180deg)}
+.tint{background:var(--tint)}.sticky{position:sticky;top:106px}
+#service-photo{height:clamp(230px,24vw,420px);object-position:center}
+.list{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:18px;cursor:pointer;list-style:none;padding:22px 0;font-size:clamp(18px,1.53vw,28px);line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary span{flex:1}
+summary b,.bill b{font-weight:400;font-size:16px;white-space:nowrap}
+summary i{position:relative;width:19px;height:19px;flex:none}
+summary i:before,summary i:after{content:'';position:absolute;inset:9px 0 auto;height:1.5px;background:currentColor}
+summary i:after{transform:rotate(90deg);transition:transform .2s}details[open] i:after{transform:none}
+.expanded{display:flex;gap:20px;align-items:center;padding-bottom:24px}
+.expanded img{width:108px;height:103px}
+.expanded p,details>p,.source,.team p,figcaption{color:var(--muted)}
+.expanded .line{margin:5px 0 0;font-size:15px}
+details>p{margin:0 30px 24px 0}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.team figure,.chief figure,.route,.rail figure{overflow:hidden;position:relative}
+.team figure{aspect-ratio:4/5.15;background:var(--tint)}
+.team img,.chief img{object-position:center 24%;transition:transform .6s}
+.team figure span{position:absolute;right:14px;bottom:14px;background:var(--paper);border:0}
+.team h3{margin:21px 0 7px}.team p{margin-bottom:3px}
+.chief{margin-top:8vw;align-items:center;padding:5vw;background:#eee6db;gap:6vw}
+.chief figure{aspect-ratio:4/5;width:100%}
+.solid{background:var(--ink);color:var(--paper)}
+.dark{background:var(--ink);color:var(--paper);--line:#ffffff50}
+.dark h2 em{color:var(--gold)}
+.heading{justify-content:space-between;margin:20px 0 38px;gap:20px}
+.heading h2{margin:0}
+.pair,.route{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair figure{height:clamp(200px,28vw,510px);background:#201916}
+.pair img{object-fit:contain}
+.pair span{position:absolute;bottom:14px;left:14px;padding:5px 16px;border-radius:20px;background:#281a15bb;font-size:14px}
+.by{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-top:22px}.by p{color:var(--gold)}
+#otzyvy{padding-bottom:0}
+#otzyvy article{display:flex;flex-direction:column;background:#efe8de;padding:clamp(23px,2.45vw,45px);gap:25px;min-height:290px}
+#otzyvy article header,#otzyvy article footer{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+#otzyvy article b:before{content:'★ ';color:#997048}
+#otzyvy article p{font:500 clamp(23px,1.82vw,34px)/1.16 var(--serif);letter-spacing:-.015em}
+#otzyvy article footer{margin-top:auto}
+.source{display:flex;gap:8px 18px;font-size:14px;flex-wrap:wrap;margin-top:22px}.source a{gap:5px;text-decoration:underline}
+#video figure{flex-basis:calc((100% - var(--gap))/2)}
+#video img{height:clamp(320px,36vw,640px);object-position:center 35%}
+figcaption{margin-top:12px}
+.bill{background:var(--paper);padding:clamp(26px,3.8vw,78px)}
+.bill h3,.bill div{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.bill h3 b{font-size:1.3em}.split .bill p{font-size:15px;color:var(--muted);margin:32px 0 12px}
+.bill div{padding:14px 0;border-top:1px solid var(--line)}
+#kontakty .split{align-items:center;grid-template-columns:1fr 1fr}
+.number{display:block;font-size:clamp(25px,2.3vw,42px);letter-spacing:.01em}.actions{gap:28px;flex-wrap:wrap}
+.route{height:clamp(360px,34vw,630px)}.route img{min-height:0;min-width:0}
+.foot,.legal{padding-block:34px;border-top:1px solid var(--line);justify-content:space-between}
+.up{gap:12px}.up svg{transform:rotate(-90deg)}
+.legal{display:flex;gap:16px;font-size:13px;color:#dfd3c4;padding-bottom:52px}
+dialog{background:var(--paper);color:var(--ink);border:0;margin:auto;padding:clamp(28px,4vw,58px);width:min(530px,92vw);max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#1e150e99;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;right:15px;top:15px;border-color:var(--line);font-size:28px;font-weight:300}
+dialog h2{font-size:clamp(39px,4vw,56px);margin-bottom:16px}
+dialog .line{margin-top:20px}dialog nav{display:grid;gap:0;margin-block:30px}
+dialog nav a{padding:9px 0;border-top:1px solid var(--line);font-size:20px}
+#menu .brand{width:110px}
+@media(hover:hover){
+nav a:hover,.address:hover,.up:hover,.source a:hover,.tel:hover{opacity:.7}
+.btn:hover,.mini:hover,.controls button:hover,.close:hover,#playback:hover,.team a:hover span{background:var(--gold);color:var(--ink)}
+.btn:hover svg,.line:hover svg{transform:translate(3px,-3px)}
+.team a:hover img{transform:scale(1.035)}
+summary:hover{color:var(--muted)}
+}
+@media(max-width:1260px){
+.bar nav{gap:16px;font-size:14px}.bar{gap:20px}.brand{width:112px}.tel{font-size:15px}.tel svg{display:none}
+}
+@media(max-width:1120px){
+.bar nav,.foot nav{display:none}#burger{display:block}.bar .tel{margin-left:auto}
+.split{gap:5vw}.chief{padding:4vw}.team h3{font-size:25px}.team p{font-size:15px}
+#otzyvy article,.features article{flex-basis:calc((100% - var(--gap))/2)}
+}
+@media(max-width:880px){
+:root{--bar:77px;--pad:5vw}.split{grid-template-columns:1fr;gap:40px}
+.about{grid-template-columns:1fr .8fr}.about h2{font-size:43px}.about figure{padding-left:0}
+.sticky{position:static}#service-photo{display:none}.sticky .line{margin:0}
+.sticky h2{margin-bottom:12px}.team{grid-template-columns:1fr 1fr;row-gap:32px}
+.chief{grid-template-columns: .8fr 1fr}.chief h2{font-size:42px}
+.chief figure{aspect-ratio:auto;height:100%}.chief .btn{font-size:14px;gap:12px;padding:17px}
+#kontakty .split{grid-template-columns:1fr}.route{height:56vw}
+.down{display:none}h1{font-size:8.7vw}.intro p{max-width:20em}
+#top video{object-position:58% center}.legal{flex-wrap:wrap}
+}
+@media(max-width:700px){
+:root{--bar:72px;--pad:max(20px,5.6vw);--gap:12px}
+body{font-size:16px}.brand,.fixed .brand{width:98px}
+#bar .bar{gap:16px;height:var(--bar)}.bar .tel{margin-left:auto;font-size:0;gap:0;justify-content:center;width:40px;height:40px;border:1px solid #fff8;border-radius:50%}.bar .tel svg{display:block;width:18px}
+.fixed .tel{border-color:var(--line)}
+.bar .mini{display:none}.fixed .mini{display:flex;padding:10px 15px;font-size:14px}.fixed .mini svg{display:none}
+#burger{width:29px}#top video{object-position:56% 35%}
+#top:after{background:linear-gradient(180deg,#27180f80,transparent 28%,#22160e19 37%,#24170f99 65%,#24170fd1)}
+.cover{min-height:max(665px,100svh)}
+.intro{margin:auto 0 0;padding:170px 0 clamp(32px,6svh,70px)}
+.label{font-size:10.5px;gap:10px}.spark{width:18px;height:18px}
+h1{font-size:13.9vw;line-height:.96;margin:18px 0 21px;letter-spacing:-.05em}
+.intro p{font-size:16px;max-width:21em}.btn{padding:17px 23px;font-size:15px;gap:28px}.intro .btn{margin-top:24px}
+.lower{height:auto;min-height:77px;padding-block:12px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 42px;gap:1px 5px;font-size:13px}
+.hours{padding:0 0 0 24px;border:0;color:#eadac9}.address{gap:7px}.address svg{width:17px}
+#playback{grid-column:2;grid-row:1/3;width:42px;height:42px}
+.space{padding-block:64px}.about,.chief{grid-template-columns:100%}
+h2,.about h2,.chief h2{font-size:clamp(39px,11.4vw,63px);margin:16px 0 23px}
+.about figure{padding-left:17%}.about img+img{left:0;border-width:5px;width:44%}
+.features{margin-top:46px;padding-top:26px}.features article,#otzyvy article{flex-basis:100%}
+.features h3{font-size:29px}.features .controls{justify-content:start}
+.controls button{width:41px;height:41px}.controls span{font-size:13px}
+.heading{display:block;margin:16px 0 24px}.heading .controls{margin-top:22px;justify-content:start}
+summary{gap:12px;font-size:17px;padding:20px 0}summary i{width:16px}
+summary b,.bill b{font-size:14px}.expanded img{width:80px;height:84px}.expanded{font-size:15px;gap:14px}
+.team h3{font-size:clamp(23px,6.1vw,36px);margin:14px 0 4px;line-height:1.04}
+.team p,.team small{font-size:14px;line-height:1.3}
+.team figure span{width:34px;height:34px;right:9px;bottom:9px}.team .arr{width:16px}
+.chief{margin-top:48px;gap:26px;padding:20px 20px 32px}.chief figure{aspect-ratio:4/4.4}
+.chief .btn{margin-top:24px}.chief .label{letter-spacing:.1em}
+.pair{gap:5px}.pair figure{height:32vw}.pair span{font-size:12px;bottom:5px;left:5px;padding:2px 8px}
+.by{display:block;margin-top:18px}.by p{margin-top:6px}
+#video figure{flex-basis:100%}#video img{height:91vw}
+.split .bill p{font-size:14px}.bill{padding:21px}.bill div{font-size:15px}
+.route{height:62vw}.foot{padding:25px 0}.legal{display:grid;font-size:12px;padding:24px 0 40px}
+.actions{gap:21px}.line{gap:14px;font-size:15px}
+}
+@media(max-width:385px){
+.fixed .tel{display:none}.fixed .mini{margin-left:auto}.lower{font-size:12px}.address{gap:3px}.hours{padding-left:20px}
+.btn,.chief .btn{gap:15px;padding:16px 18px;font-size:14px}.chief .btn{padding:14px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="este-word"><path d="M21.741064453125002 0.0H90.77294921875V-8.68212890625H21.741064453125002ZM21.741064453125002 -131.31787109375H90.77294921875V-140.0H21.741064453125002ZM21.741064453125002 -72.5998046875H86.77294921875V-81.28193359375001H21.741064453125002ZM17.04541015625 -140.0V0.0H26.309375000000003V-140.0Z M214.60927734375002 -39.891015625 206.968115234375 -35.186279296875Q210.0 -25.359033203125 215.88869628906252 -16.8931396484375Q221.77739257812502 -8.42724609375 230.85014648437502 -3.3181640625Q239.92290039062502 1.79091796875 252.15922851562502 1.79091796875Q260.87285156250005 1.79091796875 268.1546875 -0.9568115234375001Q275.4365234375 -3.7045410156250003 280.80473632812505 -8.695458984375Q286.17294921875003 -13.686376953125 289.15024414062503 -20.615942382812502Q292.12753906250003 -27.545507812500002 292.12753906250003 -35.9091796875Q292.12753906250003 -45.091015625000004 288.9888916015625 -51.7296630859375Q285.850244140625 -58.368310546875 280.75932617187505 -63.1114990234375Q275.668408203125 -67.8546875 269.52067871093755 -71.0546875Q263.37294921875 -74.2546875 257.45932617187503 -76.46376953125001Q246.51381835937502 -80.4546875 238.786572265625 -84.96376953125001Q231.059326171875 -89.47285156250001 227.013916015625 -95.36599121093751Q222.968505859375 -101.259130859375 222.968505859375 -109.46357421875001Q222.968505859375 -119.81796875 229.9979736328125 -126.31110839843751Q237.02744140625 -132.80424804687502 249.577392578125 -132.80424804687502Q258.92734375000003 -132.80424804687502 265.30686035156253 -129.290625Q271.68637695312503 -125.77700195312501 275.79091796875 -120.46337890625Q279.895458984375 -115.149755859375 282.077294921875 -109.74067382812501L290.195751953125 -114.16811523437501Q287.632080078125 -120.731787109375 282.3638671875 -127.0658935546875Q277.095654296875 -133.4 269.118359375 -137.595458984375Q261.141064453125 -141.79091796875 250.0546875 -141.79091796875Q239.404638671875 -141.79091796875 231.0932373046875 -137.613623046875Q222.7818359375 -133.43632812500002 218.05227050781252 -125.91584472656251Q213.322705078125 -118.395361328125 213.322705078125 -108.41352539062501Q213.322705078125 -99.64985351562501 216.70908203125 -93.31120605468752Q220.095458984375 -86.97255859375001 225.6341064453125 -82.47255859375001Q231.17275390625002 -77.97255859375001 237.7295654296875 -74.75893554687501Q244.286376953125 -71.54531250000001 250.53178710937502 -69.222607421875Q258.53178710937505 -66.31806640625 265.89313964843757 -62.2430908203125Q273.25449218750003 -58.168115234375 277.91584472656257 -51.731787109375006Q282.57719726562505 -45.295458984375 282.57719726562505 -34.95458984375Q282.57719726562505 -22.84560546875 274.5749755859375 -14.920678710937501Q266.57275390625 -6.9957519531250005 252.44560546875002 -6.9957519531250005Q241.745703125 -6.9957519531250005 234.3616455078125 -11.4843505859375Q226.97758789062502 -15.972949218750001 222.2525634765625 -23.470629882812503Q217.5275390625 -30.968310546875003 214.60927734375002 -39.891015625Z M396.24541015625005 -131.213330078125H433.29082031250005V0.0H442.55478515625003V-131.213330078125H479.60019531250003V-140.0H396.24541015625005Z M596.341064453125 0.0H665.37294921875V-8.68212890625H596.341064453125ZM596.341064453125 -131.31787109375H665.37294921875V-140.0H596.341064453125ZM596.341064453125 -72.5998046875H661.37294921875V-81.28193359375001H596.341064453125ZM591.64541015625 -140.0V0.0H600.9093750000001V-140.0Z"/><line x1="48.2" y1="-150" x2="67" y2="-185.3" stroke="currentColor" stroke-width="8"/><line x1="622.8" y1="-150" x2="641.6" y2="-185.3" stroke="currentColor" stroke-width="8"/></g><g id="este-full"><path d="M21.741064453125002 0.0H90.77294921875V-8.68212890625H21.741064453125002ZM21.741064453125002 -131.31787109375H90.77294921875V-140.0H21.741064453125002ZM21.741064453125002 -72.5998046875H86.77294921875V-81.28193359375001H21.741064453125002ZM17.04541015625 -140.0V0.0H26.309375000000003V-140.0Z M214.60927734375002 -39.891015625 206.968115234375 -35.186279296875Q210.0 -25.359033203125 215.88869628906252 -16.8931396484375Q221.77739257812502 -8.42724609375 230.85014648437502 -3.3181640625Q239.92290039062502 1.79091796875 252.15922851562502 1.79091796875Q260.87285156250005 1.79091796875 268.1546875 -0.9568115234375001Q275.4365234375 -3.7045410156250003 280.80473632812505 -8.695458984375Q286.17294921875003 -13.686376953125 289.15024414062503 -20.615942382812502Q292.12753906250003 -27.545507812500002 292.12753906250003 -35.9091796875Q292.12753906250003 -45.091015625000004 288.9888916015625 -51.7296630859375Q285.850244140625 -58.368310546875 280.75932617187505 -63.1114990234375Q275.668408203125 -67.8546875 269.52067871093755 -71.0546875Q263.37294921875 -74.2546875 257.45932617187503 -76.46376953125001Q246.51381835937502 -80.4546875 238.786572265625 -84.96376953125001Q231.059326171875 -89.47285156250001 227.013916015625 -95.36599121093751Q222.968505859375 -101.259130859375 222.968505859375 -109.46357421875001Q222.968505859375 -119.81796875 229.9979736328125 -126.31110839843751Q237.02744140625 -132.80424804687502 249.577392578125 -132.80424804687502Q258.92734375000003 -132.80424804687502 265.30686035156253 -129.290625Q271.68637695312503 -125.77700195312501 275.79091796875 -120.46337890625Q279.895458984375 -115.149755859375 282.077294921875 -109.74067382812501L290.195751953125 -114.16811523437501Q287.632080078125 -120.731787109375 282.3638671875 -127.0658935546875Q277.095654296875 -133.4 269.118359375 -137.595458984375Q261.141064453125 -141.79091796875 250.0546875 -141.79091796875Q239.404638671875 -141.79091796875 231.0932373046875 -137.613623046875Q222.7818359375 -133.43632812500002 218.05227050781252 -125.91584472656251Q213.322705078125 -118.395361328125 213.322705078125 -108.41352539062501Q213.322705078125 -99.64985351562501 216.70908203125 -93.31120605468752Q220.095458984375 -86.97255859375001 225.6341064453125 -82.47255859375001Q231.17275390625002 -77.97255859375001 237.7295654296875 -74.75893554687501Q244.286376953125 -71.54531250000001 250.53178710937502 -69.222607421875Q258.53178710937505 -66.31806640625 265.89313964843757 -62.2430908203125Q273.25449218750003 -58.168115234375 277.91584472656257 -51.731787109375006Q282.57719726562505 -45.295458984375 282.57719726562505 -34.95458984375Q282.57719726562505 -22.84560546875 274.5749755859375 -14.920678710937501Q266.57275390625 -6.9957519531250005 252.44560546875002 -6.9957519531250005Q241.745703125 -6.9957519531250005 234.3616455078125 -11.4843505859375Q226.97758789062502 -15.972949218750001 222.2525634765625 -23.470629882812503Q217.5275390625 -30.968310546875003 214.60927734375002 -39.891015625Z M396.24541015625005 -131.213330078125H433.29082031250005V0.0H442.55478515625003V-131.213330078125H479.60019531250003V-140.0H396.24541015625005Z M596.341064453125 0.0H665.37294921875V-8.68212890625H596.341064453125ZM596.341064453125 -131.31787109375H665.37294921875V-140.0H596.341064453125ZM596.341064453125 -72.5998046875H661.37294921875V-81.28193359375001H596.341064453125ZM591.64541015625 -140.0V0.0H600.9093750000001V-140.0Z"/><path d="M2.9899999999999998 51.95Q2.9899999999999998 50.064 3.8294999999999995 48.6495Q4.669 47.235 6.026 46.43Q7.383 45.625 8.97 45.625Q10.12 45.625 11.0745 45.924Q12.029 46.223 12.811 46.7635Q13.593 47.304 14.145 48.016999999999996V45.441Q13.133 44.544 11.937 44.107Q10.741 43.67 8.97 43.67Q7.2909999999999995 43.67 5.8305 44.2795Q4.37 44.889 3.266 46.00450000000001Q2.162 47.120000000000005 1.541 48.638000000000005Q0.9199999999999999 50.156 0.9199999999999999 51.95Q0.9199999999999999 53.744 1.541 55.262Q2.162 56.78 3.266 57.8955Q4.37 59.011 5.8305 59.6205Q7.2909999999999995 60.23 8.97 60.23Q10.741 60.23 11.937 59.793Q13.133 59.356 14.145 58.459V55.883Q13.593 56.596000000000004 12.811 57.1365Q12.029 57.677 11.0745 57.976Q10.12 58.275 8.97 58.275Q7.383 58.275 6.026 57.47Q4.669 56.665 3.8294999999999995 55.239000000000004Q2.9899999999999998 53.813 2.9899999999999998 51.95Z M34.884800000000006 45.74H39.024800000000006V60.0H40.97980000000001V45.74H45.11980000000001V43.9H34.884800000000006Z M67.23960000000001 51.95Q67.23960000000001 50.133 68.03310000000002 48.707Q68.82660000000001 47.281 70.20660000000001 46.453Q71.58660000000002 45.625 73.33460000000001 45.625Q75.10560000000001 45.625 76.47410000000002 46.453Q77.84260000000002 47.281 78.63610000000003 48.707Q79.42960000000002 50.133 79.42960000000002 51.95Q79.42960000000002 53.767 78.63610000000003 55.193Q77.84260000000002 56.619 76.47410000000002 57.447Q75.10560000000001 58.275 73.33460000000001 58.275Q71.58660000000002 58.275 70.20660000000001 57.447Q68.82660000000001 56.619 68.03310000000002 55.193Q67.23960000000001 53.767 67.23960000000001 51.95ZM65.16960000000002 51.95Q65.16960000000002 53.698 65.77910000000001 55.216Q66.38860000000001 56.734 67.49260000000001 57.849500000000006Q68.59660000000001 58.965 70.09160000000001 59.5975Q71.58660000000002 60.23 73.33460000000001 60.23Q75.10560000000001 60.23 76.58910000000002 59.5975Q78.07260000000002 58.965 79.17660000000002 57.849500000000006Q80.28060000000002 56.734 80.89010000000002 55.216Q81.49960000000002 53.698 81.49960000000002 51.95Q81.49960000000002 50.179 80.89010000000002 48.6725Q80.28060000000002 47.166 79.17660000000002 46.0505Q78.07260000000002 44.935 76.58910000000002 44.3025Q75.10560000000001 43.67 73.33460000000001 43.67Q71.58660000000002 43.67 70.09160000000001 44.3025Q68.59660000000001 44.935 67.49260000000001 46.0505Q66.38860000000001 47.166 65.77910000000001 48.6725Q65.16960000000002 50.179 65.16960000000002 51.95Z M105.39040000000001 49.121 110.63440000000001 58.505 115.87840000000001 49.121 117.07440000000001 60.0H119.02940000000001L117.07440000000001 43.095L110.63440000000001 54.756L104.19440000000002 43.095L102.23940000000002 60.0H104.19440000000002Z M142.23020000000002 55.17H150.74020000000002L150.05020000000002 53.33H142.92020000000002ZM146.43920000000003 47.534 149.19920000000002 54.02 149.38320000000002 54.480000000000004 151.72920000000002 60.0H153.91420000000002L146.43920000000003 43.095L138.96420000000003 60.0H141.14920000000004L143.54120000000003 54.342L143.72520000000003 53.928Z M173.15900000000002 45.74H177.29900000000004V60.0H179.25400000000002V45.74H183.39400000000003V43.9H173.15900000000002Z M205.51380000000006 51.95Q205.51380000000006 50.133 206.30730000000005 48.707Q207.10080000000005 47.281 208.48080000000004 46.453Q209.86080000000004 45.625 211.60880000000006 45.625Q213.37980000000005 45.625 214.74830000000003 46.453Q216.11680000000004 47.281 216.91030000000006 48.707Q217.70380000000006 50.133 217.70380000000006 51.95Q217.70380000000006 53.767 216.91030000000006 55.193Q216.11680000000004 56.619 214.74830000000003 57.447Q213.37980000000005 58.275 211.60880000000006 58.275Q209.86080000000004 58.275 208.48080000000004 57.447Q207.10080000000005 56.619 206.30730000000005 55.193Q205.51380000000006 53.767 205.51380000000006 51.95ZM203.44380000000004 51.95Q203.44380000000004 53.698 204.05330000000004 55.216Q204.66280000000006 56.734 205.76680000000005 57.849500000000006Q206.87080000000006 58.965 208.36580000000004 59.5975Q209.86080000000004 60.23 211.60880000000006 60.23Q213.37980000000005 60.23 214.86330000000004 59.5975Q216.34680000000006 58.965 217.45080000000007 57.849500000000006Q218.55480000000006 56.734 219.16430000000005 55.216Q219.77380000000005 53.698 219.77380000000005 51.95Q219.77380000000005 50.179 219.16430000000005 48.6725Q218.55480000000006 47.166 217.45080000000007 46.0505Q216.34680000000006 44.935 214.86330000000004 44.3025Q213.37980000000005 43.67 211.60880000000006 43.67Q209.86080000000004 43.67 208.36580000000004 44.3025Q206.87080000000006 44.935 205.76680000000005 46.0505Q204.66280000000006 47.166 204.05330000000004 48.6725Q203.44380000000004 50.179 203.44380000000004 51.95Z M252.88760000000005 43.9H241.96260000000004V54.02Q241.96260000000004 54.94 241.82460000000003 55.721999999999994Q241.68660000000003 56.504 241.41060000000004 57.0905Q241.13460000000003 57.677 240.74360000000001 57.998999999999995Q240.35260000000002 58.321 239.82360000000003 58.321V60.0Q241.13460000000003 60.0 242.02010000000004 59.241Q242.90560000000005 58.482 243.35410000000005 57.217Q243.80260000000004 55.952 243.80260000000004 54.480000000000004V45.74H250.93260000000004V60.0H252.88760000000005Z M276.61740000000003 51.95Q276.61740000000003 50.133 277.4109 48.707Q278.2044 47.281 279.5844 46.453Q280.9644 45.625 282.7124 45.625Q284.4834 45.625 285.8519 46.453Q287.22040000000004 47.281 288.01390000000004 48.707Q288.80740000000003 50.133 288.80740000000003 51.95Q288.80740000000003 53.767 288.01390000000004 55.193Q287.22040000000004 56.619 285.8519 57.447Q284.4834 58.275 282.7124 58.275Q280.9644 58.275 279.5844 57.447Q278.2044 56.619 277.4109 55.193Q276.61740000000003 53.767 276.61740000000003 51.95ZM274.54740000000004 51.95Q274.54740000000004 53.698 275.15690000000006 55.216Q275.76640000000003 56.734 276.8704 57.849500000000006Q277.9744 58.965 279.4694 59.5975Q280.9644 60.23 282.7124 60.23Q284.4834 60.23 285.9669 59.5975Q287.4504 58.965 288.5544 57.849500000000006Q289.65840000000003 56.734 290.26790000000005 55.216Q290.8774 53.698 290.8774 51.95Q290.8774 50.179 290.26790000000005 48.6725Q289.65840000000003 47.166 288.5544 46.0505Q287.4504 44.935 285.9669 44.3025Q284.4834 43.67 282.7124 43.67Q280.9644 43.67 279.4694 44.3025Q277.9744 44.935 276.8704 46.0505Q275.76640000000003 47.166 275.15690000000006 48.6725Q274.54740000000004 50.179 274.54740000000004 51.95Z M312.5372 43.9V60.0H314.4922V45.74H320.4722V43.9Z M355.47200000000004 46.085 355.58700000000005 43.095 341.557 57.815 341.442 60.805ZM343.39700000000005 43.9H341.442V60.805L343.39700000000005 58.275ZM355.58700000000005 43.095 353.632 45.625V60.0H355.58700000000005Z M384.49180000000007 52.065H382.30680000000007L376.55680000000007 60.0H378.97180000000003ZM387.36680000000007 43.9H385.4118V60.0H387.36680000000007ZM386.28580000000005 45.625V43.9H382.99680000000006Q381.45580000000007 43.9 380.21380000000005 44.4865Q378.97180000000003 45.073 378.24730000000005 46.153999999999996Q377.5228000000001 47.235 377.5228000000001 48.730000000000004Q377.5228000000001 50.202 378.24730000000005 51.2945Q378.97180000000003 52.387 380.21380000000005 52.9735Q381.45580000000007 53.56 382.99680000000006 53.56H386.28580000000005V51.835H382.99680000000006Q381.96180000000004 51.835 381.16830000000004 51.467Q380.37480000000005 51.099000000000004 379.9263000000001 50.409000000000006Q379.47780000000006 49.719 379.47780000000006 48.730000000000004Q379.47780000000006 47.741 379.9263000000001 47.051Q380.37480000000005 46.361000000000004 381.16830000000004 45.993Q381.96180000000004 45.625 382.99680000000006 45.625Z M436.9424000000001 52.87H446.67140000000006V51.03H436.9424000000001ZM446.67140000000006 51.95Q446.67140000000006 53.813 445.8434000000001 55.239000000000004Q445.01540000000006 56.665 443.6469000000001 57.47Q442.2784000000001 58.275 440.6914000000001 58.275Q439.5644000000001 58.275 438.5984000000001 57.976Q437.6324000000001 57.677 436.8619000000001 57.1365Q436.0914000000001 56.596000000000004 435.5164000000001 55.883V58.459Q436.5284000000001 59.356 437.7359000000001 59.793Q438.94340000000005 60.23 440.6914000000001 60.23Q442.3704000000001 60.23 443.83090000000004 59.6205Q445.29140000000007 59.011 446.3954000000001 57.8955Q447.4994000000001 56.78 448.1204000000001 55.262Q448.74140000000006 53.744 448.74140000000006 51.95Q448.74140000000006 50.156 448.1204000000001 48.638000000000005Q447.4994000000001 47.120000000000005 446.3954000000001 46.00450000000001Q445.29140000000007 44.889 443.83090000000004 44.2795Q442.3704000000001 43.67 440.6914000000001 43.67Q438.94340000000005 43.67 437.7359000000001 44.107Q436.5284000000001 44.544 435.5164000000001 45.441V48.016999999999996Q436.0914000000001 47.304 436.8619000000001 46.7635Q437.6324000000001 46.223 438.5984000000001 45.924Q439.5644000000001 45.625 440.6914000000001 45.625Q442.2784000000001 45.625 443.6469000000001 46.43Q445.01540000000006 47.235 445.8434000000001 48.6495Q446.67140000000006 50.064 446.67140000000006 51.95Z M471.5512000000001 51.95Q471.5512000000001 50.064 472.3907000000001 48.6495Q473.2302000000001 47.235 474.58720000000005 46.43Q475.9442000000001 45.625 477.5312000000001 45.625Q478.6812000000001 45.625 479.6357000000001 45.924Q480.5902000000001 46.223 481.37220000000013 46.7635Q482.1542000000001 47.304 482.7062000000001 48.016999999999996V45.441Q481.6942000000001 44.544 480.4982000000001 44.107Q479.3022000000001 43.67 477.5312000000001 43.67Q475.8522000000001 43.67 474.3917000000001 44.2795Q472.9312000000001 44.889 471.82720000000006 46.00450000000001Q470.7232000000001 47.120000000000005 470.1022000000001 48.638000000000005Q469.4812000000001 50.156 469.4812000000001 51.95Q469.4812000000001 53.744 470.1022000000001 55.262Q470.7232000000001 56.78 471.82720000000006 57.8955Q472.9312000000001 59.011 474.3917000000001 59.6205Q475.8522000000001 60.23 477.5312000000001 60.23Q479.3022000000001 60.23 480.4982000000001 59.793Q481.6942000000001 59.356 482.7062000000001 58.459V55.883Q482.1542000000001 56.596000000000004 481.37220000000013 57.1365Q480.5902000000001 57.677 479.6357000000001 57.976Q478.6812000000001 58.275 477.5312000000001 58.275Q475.9442000000001 58.275 474.58720000000005 57.47Q473.2302000000001 56.665 472.3907000000001 55.239000000000004Q471.5512000000001 53.813 471.5512000000001 51.95Z M503.44600000000014 45.74H507.5860000000001V60.0H509.5410000000001V45.74H513.6810000000002V43.9H503.44600000000014Z M535.7318000000001 60.0H543.8508V58.16H535.7318000000001ZM535.7318000000001 45.74H543.8508V43.9H535.7318000000001ZM535.7318000000001 52.18H543.3908000000001V50.34H535.7318000000001ZM534.6508000000001 43.9V60.0H536.6058V43.9Z M564.5906000000001 45.74H568.7306000000001V60.0H570.6856000000001V45.74H574.8256000000001V43.9H564.5906000000001Z M609.8254000000001 46.085 609.9404000000001 43.095 595.9104000000001 57.815 595.7954000000001 60.805ZM597.7504 43.9H595.7954000000001V60.805L597.7504 58.275ZM609.9404000000001 43.095 607.9854 45.625V60.0H609.9404000000001Z M632.5202 43.9V60.0H634.4752V43.9ZM640.8002 43.9 633.8772 51.49 641.1452 60.0H643.5602L636.2462 51.444L643.2152 43.9Z M678.445 46.085 678.5600000000001 43.095 664.5300000000001 57.815 664.4150000000001 60.805ZM666.37 43.9H664.4150000000001V60.805L666.37 58.275ZM678.5600000000001 43.095 676.605 45.625V60.0H678.5600000000001Z"/><line x1="48.2" y1="-150" x2="67" y2="-185.3" stroke="currentColor" stroke-width="8"/><line x1="622.8" y1="-150" x2="641.6" y2="-185.3" stroke="currentColor" stroke-width="8"/></g></defs></svg>
+<header id="bar"><div class="wrap bar">
+<a class="brand" href="#top" aria-label="ÉSTÉ, на главную"><svg class="logo" viewBox="0 -192 680 256" aria-hidden="true"><use href="#este-full"/></svg></a>
+<nav aria-label="Основное меню"><a href="#o-nas">Клиника</a><a href="#uslugi">Услуги и цены</a><a href="#komanda">Врачи</a><a href="#kejsy">До и после</a><a href="#otzyvy">Отзывы</a><a href="#kontakty">Контакты</a></nav>
+<a class="tel" href="tel:+79060758938"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H4Q2 3 3 8Q6 19 17 21Q21 22 21 19V16L16 14L13 16Q9 14 8 10L10 8L8 3Z"/></svg>+7 906 075-89-38</a>
+<a class="mini" href="#kontakty" data-book="">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<button id="burger" aria-label="Открыть меню" aria-controls="menu"><i></i><i></i></button>
+</div></header>
+<dialog id="menu"><button class="close" aria-label="Закрыть меню">×</button><a href="#top" class="brand" aria-label="ÉSTÉ"><svg class="logo" viewBox="0 -192 680 256" aria-hidden="true"><use href="#este-full"/></svg></a><nav><a href="#o-nas">Клиника</a><a href="#uslugi">Услуги и цены</a><a href="#komanda">Врачи</a><a href="#kejsy">До и после</a><a href="#otzyvy">Отзывы</a><a href="#kontakty">Контакты</a><a href="#video">Фотогалерея</a><a href="#voprosy">Вопросы и ответы</a></nav><a href="tel:+79060758938">+7 906 075-89-38</a></dialog>
+<main>
+<section id="top">
+<video muted autoplay loop playsinline poster="../assets/hero-poster.jpg" aria-label="Девушка с брекетами улыбается"><source src="../assets/hero-m.mp4" media="(max-width: 700px) and (orientation: portrait)" type="video/mp4"><source src="../assets/hero-1080.mp4" type="video/mp4"></video>
+<div class="wrap cover">
+<div class="intro">
+<div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> ÉSTÉ Glow <span></span> Москва</div>
+<h1>Стоматология<br><em>эстетики</em></h1>
+<p>Покажем вашу будущую улыбку на&nbsp;цифровой модели ещё до начала лечения.</p>
+<a class="btn" href="#kontakty" data-book="">Записаться на приём <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</div>
+<div class="lower">
+<a class="address" href="https://yandex.ru/maps/org/este_stomatologiya_estetiki/117661738936/" target="_blank" rel="noopener"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10Z"/><circle cx="12" cy="10" r="2.6"/></svg>Хорошёвское шоссе, 25А, корп. 1</a>
+<span class="hours">9:00 – 21:00</span>
+<a class="down" href="#o-nas" aria-label="О клинике"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></a>
+<button id="playback" aria-label="Приостановить видео"><span></span></button>
+</div></div>
+</section>
+<section class="wrap space" id="o-nas">
+<div class="split about">
+<div><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> О клинике</div>
+<h2>Там, где медицина<br>становится <em>искусством</em></h2>
+<p>В ÉSTÉ мы начинаем с диагностики и разговора о том, что вы хотите изменить. Врач подбирает форму, длину и оттенок зубов с учётом черт лица и прикуса.</p>
+<p>Новую улыбку можно примерить до изготовления керамики и вместе с врачом уточнить детали.</p>
+<a href="#video" class="line">Посмотреть клинику <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<figure><img src="../assets/r-resepshen.jpg" alt="Ресепшен ÉSTÉ"><img src="../assets/r-model-3d.jpg" alt="Модель зубного ряда в руках врача"></figure>
+</div>
+<div class="features" id="osobennosti" data-slider><div class="rail"><article><small>01</small><h3>Цифровой план</h3><p>Будущую улыбку видно на 3D-модели до начала лечения</p></article>
+<article><small>02</small><h3>Лечение под микроскопом</h3><p>Увеличение помогает сохранить зуб и точно пролечить каналы</p></article>
+<article><small>03</small><h3>Диагностика на месте</h3><p>Томограф и 3D-сканер стоят в клинике, снимки делаем в день визита</p></article>
+<article><small>04</small><h3>Улыбка по чертам лица</h3><p>Форму и длину зубов врач рассчитывает по пропорциям лица, как художник, который пишет портрет</p></article>
+<article><small>05</small><h3>Примерка новой формы</h3><p>Новую форму зубов примеряем во рту, пока керамика не изготовлена</p></article>
+<article><small>06</small><h3>Реставрация как искусство</h3><p>Форму, оттенок и рельеф зуба врач доводит вручную, чтобы его было не отличить от своего</p></article>
+</div><div class="controls"><span aria-live="polite"></span><button aria-label="Назад" data-step="-1"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button><button aria-label="Вперёд" data-step="1"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button></div></div>
+</section>
+<section id="uslugi" class="tint"><div class="wrap space split"><div class="sticky"><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> Направления</div><h2>Услуги <em>и цены</em></h2>
+<img id="service-photo" loading="lazy" src="../assets/sv-shade.jpg" alt="Подбор оттенка эмали">
+<a href="#ceny" class="line">Что входит в первый визит <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<div class="list"><details name="care" open><summary><span>Виниры</span><b>от 72 000 ₽</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-viniry.jpg" alt=""><div><p>Керамика E.max, форма и цвет по цифровому плану</p><a class="line" href="#kontakty" data-book="Виниры">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+<details name="care" ><summary><span>Коронки и вкладки</span><b>от 58 000 ₽</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-koronki.jpg" alt=""><div><p>Цирконий и E.max на зуб и на имплант</p><a class="line" href="#kontakty" data-book="Коронки и вкладки">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+<details name="care" ><summary><span>Брекеты и элайнеры</span><b>по плану</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-orto.jpg" alt=""><div><p>Выравнивание зубов и ретейнеры после лечения</p><a class="line" href="#kontakty" data-book="Брекеты и элайнеры">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+<details name="care" ><summary><span>Лечение каналов под микроскопом</span><b>от 20 000 ₽</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-kanaly.jpg" alt=""><div><p>Пульпит и перелечивание, чтобы сохранить свой зуб</p><a class="line" href="#kontakty" data-book="Лечение каналов под микроскопом">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+<details name="care" ><summary><span>Художественная реставрация</span><b>от 12 000 ₽</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-restavr.jpg" alt=""><div><p>Лечение кариеса и восстановление формы зуба</p><a class="line" href="#kontakty" data-book="Художественная реставрация">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+<details name="care" ><summary><span>Профессиональная гигиена</span><b>от 15 000 ₽</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-gigiena.jpg" alt=""><div><p>Чистка от налёта и камня, полировка, советы по уходу</p><a class="line" href="#kontakty" data-book="Профессиональная гигиена">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+<details name="care" ><summary><span>Отбеливание</span><b>от 33 000 ₽</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-otbel.jpg" alt=""><div><p>Philips Zoom 4, Dr. White и домашние каппы</p><a class="line" href="#kontakty" data-book="Отбеливание">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+<details name="care" ><summary><span>Диагностика: КТ и 3D-скан</span><b>от 750 ₽</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-diagn.jpg" alt=""><div><p>Снимки, томография и цифровой слепок в день визита</p><a class="line" href="#kontakty" data-book="Диагностика: КТ и 3D-скан">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+<details name="care" ><summary><span>Гнатология и ВНЧС</span><b>от 110 000 ₽</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-vnchs.jpg" alt=""><div><p>Сплинт-терапия при щелчках, боли и стирании зубов</p><a class="line" href="#kontakty" data-book="Гнатология и ВНЧС">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+<details name="care" ><summary><span>Детская стоматология</span><b>от 7 000 ₽</b><i></i></summary>
+    <div class="expanded"><img loading="lazy" src="../assets/u-deti.jpg" alt=""><div><p>Лечение молочных зубов и герметизация фиссур</p><a class="line" href="#kontakty" data-book="Детская стоматология">Записаться <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></details>
+</div></div></section>
+<section id="komanda" class="wrap space"><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> Команда</div><h2>Врачи <em>ÉSTÉ</em></h2>
+<div class="team"><a href="#kontakty" data-book="Ольга Куря"><figure><img loading="lazy" src="../assets/g-kurya-badge5.jpg" alt="Ольга Куря"><span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></figure><h3>Ольга Куря</h3><p>Главный врач, ортопед</p><small>с 2014 года</small></a>
+<a href="#kontakty" data-book="Валерия Тиунова"><figure><img loading="lazy" src="../assets/g-tiunova-badge6.jpg" alt="Валерия Тиунова"><span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></figure><h3>Валерия Тиунова</h3><p>Ортодонт, детский приём</p><small>с 2019 года</small></a>
+<a href="#kontakty" data-book="Алия Саитгареева"><figure><img loading="lazy" src="../assets/g-saitgareeva-badge5.jpg" alt="Алия Саитгареева"><span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></figure><h3>Алия Саитгареева</h3><p>Терапевт, эндодонтист</p><small>с 2019 года</small></a>
+<a href="#kontakty" data-book="Галина Мосесова"><figure><img loading="lazy" src="../assets/g-mosesova-badge5.jpg" alt="Галина Мосесова"><span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></figure><h3>Галина Мосесова</h3><p>Имплантолог</p><small>стаж 12 лет</small></a>
+</div>
+<div id="vrach" class="chief split"><figure><img loading="lazy" src="../assets/g-kurya-glav5.jpg" alt="Ольга Аркадьевна Куря"></figure><div><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> Главный врач и основатель</div><h2>Ольга <em>Куря</em></h2>
+<p>Стоматолог-ортопед с 2014 года. Ведёт пациентов и проверяет каждый план лечения в ÉSTÉ.</p><p>Специализация Ольги Аркадьевны — виниры, коронки и накладки, цифровое моделирование и восстановление улыбки.</p><a class="btn solid" href="#kontakty" data-book="Ольга Куря">Записаться к главному врачу <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div></section>
+<section id="kejsy" class="dark" data-slider><div class="wrap space"><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> Работы врачей</div><div class="heading"><h2>До <em>и после</em></h2><div class="controls"><span aria-live="polite"></span><button aria-label="Назад" data-step="-1"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button><button aria-label="Вперёд" data-step="1"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button></div></div><div class="rail"><article><div class="pair"><figure><img loading="lazy" src="../assets/case-k18-do.jpg" alt="До лечения"><span>До</span></figure><figure><img loading="lazy" src="../assets/case-k18-posle.jpg" alt="После лечения"><span>После</span></figure></div><div class="by"><h3>Керамические виниры: новая форма и цвет</h3><p>Ольга Куря</p></div></article>
+<article><div class="pair"><figure><img loading="lazy" src="../assets/case-k16-do.jpg" alt="До лечения"><span>До</span></figure><figure><img loading="lazy" src="../assets/case-k16-posle.jpg" alt="После лечения"><span>После</span></figure></div><div class="by"><h3>Виниры на верхние и нижние зубы</h3><p>Ольга Куря</p></div></article>
+<article><div class="pair"><figure><img loading="lazy" src="../assets/case-t5-do.jpg" alt="До лечения"><span>До</span></figure><figure><img loading="lazy" src="../assets/case-t5-posle.jpg" alt="После лечения"><span>После</span></figure></div><div class="by"><h3>Ровный ряд вместо скученности</h3><p>Валерия Тиунова</p></div></article>
+<article><div class="pair"><figure><img loading="lazy" src="../assets/case-t6-do.jpg" alt="До лечения"><span>До</span></figure><figure><img loading="lazy" src="../assets/case-t6-posle.jpg" alt="После лечения"><span>После</span></figure></div><div class="by"><h3>Выравнивание зубного ряда</h3><p>Валерия Тиунова</p></div></article>
+<article><div class="pair"><figure><img loading="lazy" src="../assets/case-a11-do.jpg" alt="До лечения"><span>До</span></figure><figure><img loading="lazy" src="../assets/case-a11-posle.jpg" alt="После лечения"><span>После</span></figure></div><div class="by"><h3>Реставрация жевательных зубов</h3><p>Алия Саитгареева</p></div></article>
+<article><div class="pair"><figure><img loading="lazy" src="../assets/case-a12-do.jpg" alt="До лечения"><span>До</span></figure><figure><img loading="lazy" src="../assets/case-a12-posle.jpg" alt="После лечения"><span>После</span></figure></div><div class="by"><h3>Реставрация у десны без коронки</h3><p>Алия Саитгареева</p></div></article>
+</div></div></section>
+<section id="otzyvy" class="wrap space" data-slider><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> Отзывы</div><div class="heading"><h2>Пациенты <em>о врачах</em></h2><div class="controls"><span aria-live="polite"></span><button aria-label="Назад" data-step="-1"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button><button aria-label="Вперёд" data-step="1"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button></div></div><div class="rail"><article><header><b>5,0</b><span>ПроДокторов</span></header><p>Всю жизнь боялась стоматологов и откладывала визиты. Теперь идёт на приём с радостью</p><footer>о враче Куря О. А. · март 2026</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Сделала художественную реставрацию и пишет, что зубы невозможно отличить от натуральных</p><footer>о враче Куря О. А. · сентябрь 2025</footer></article>
+<article><header><span>ГлавВрач</span></header><p>Врач не торопилась с осмотром, понятно объяснила лечение и ответила на все вопросы. Пациентка довольна результатом и вернётся к ней</p><footer>о враче Тиунова В. А. · апрель 2025</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Получила коронки, о которых мечтала: выглядят естественно и подходят к лицу. Всё прошло без боли</p><footer>о враче Куря О. А. · июль 2025</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Меняла старые пломбы на керамические накладки. Врач проверяла результат на каждом этапе и делала паузы, когда было нужно</p><footer>о враче Куря О. А. · май 2024</footer></article>
+<article><header><span>Прежняя клиника</span></header><p>После 35 лет зубы начали стачиваться. Врач нашла причину в прикусе, хотя улыбка выглядела ровной</p><footer>о враче Тиунова В. А. · декабрь 2024</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Два года исправлял прикус и стёртые зубы, а закончил лечение у этого врача. Результат его восхитил</p><footer>о враче Куря О. А. · декабрь 2023</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Эрозия эмали на одиннадцати зубах. Реставрация вышла незаметной, а лечение разбили на этапы, чтобы было удобнее платить</p><footer>о враче Куря О. А. · апрель 2023</footer></article>
+<article><header><span>Прежняя клиника</span></header><p>Ему говорили, что помогут только металлические брекеты. Врач предложила элайнеры, и чуть больше чем за год зубы выровнялись</p><footer>о враче Тиунова В. А. · март 2021</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Боялась любых вмешательств. Благодарит, что ей не навязывали лишних процедур и всё сделали без боли</p><footer>о враче Куря О. А. · октябрь 2023</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Пять лет не ходила к стоматологу и боялась осуждения. Врач ни разу не упрекнула и вылечила восемь зубов</p><footer>о враче Саитгареева А. З. · май 2025</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Врач разобрала с ним томографию, составила план и прямо сказала о рисках. Укол он не почувствовал</p><footer>о враче Саитгареева А. З. · январь 2026</footer></article>
+<article><header><span>ГлавВрач</span></header><p>Пришёл с несколькими проблемами. Врач сразу всё нашла, подробно объяснила лечение, а результат его полностью устроил</p><footer>о враче Тиунова В. А. · январь 2024</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Врач понятно объяснила картину и план, а потом без боли вылечила кариес на пяти зубах</p><footer>о враче Саитгареева А. З. · ноябрь 2026</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Новую пломбу не отличить от зуба ни по форме, ни по цвету. После этого переделала у врача все старые</p><footer>о враче Саитгареева А. З. · март 2025</footer></article>
+<article><header><span>DOCTU</span></header><p>Поставили брекеты, и результат превзошёл ожидания. Пациент отмечает уважительное и честное отношение врача</p><footer>о враче Тиунова В. А. · май 2023</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Скол переднего зуба после падения на тренировке. Восстановленный зуб не отличить от прежнего</p><footer>о враче Саитгареева А. З. · январь 2025</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Привела к врачу дочь, потом сына. Дети выходили с улыбкой, страх ушёл в первые минуты</p><footer>о враче Саитгареева А. З. · февраль 2025</footer></article>
+<article><header><span>Прежняя клиника</span></header><p>Благодарит за подробную консультацию: врач ответила на все вопросы и развеяла сомнения</p><footer>о враче Тиунова В. А. · май 2021</footer></article>
+<article><header><b>5,0</b><span>ПроДокторов</span></header><p>Сложное перелечивание каналов. Врач работала тщательно и рассказывала о каждом шаге</p><footer>о враче Саитгареева А. З. · май 2025</footer></article></div>
+<div class="source">Отзывы приведены в пересказе. Оригиналы на ПроДокторов <a href="https://prodoctorov.ru/moskva/vrach/1010656-kurya/" target="_blank" rel="noopener">О. А. Куря <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a> <a href="https://prodoctorov.ru/moskva/vrach/974340-saidgareeva/" target="_blank" rel="noopener">А. З. Саитгареева <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+</section>
+<section id="video" class="wrap space" data-slider><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> Фотогалерея</div><div class="heading"><h2>Внутри <em>ÉSTÉ</em></h2><div class="controls"><span aria-live="polite"></span><button aria-label="Назад" data-step="-1"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button><button aria-label="Вперёд" data-step="1"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button></div></div><div class="rail"><figure><img loading="lazy" src="../assets/reception-wide.jpg" alt="Холл клиники"><figcaption>Холл клиники</figcaption></figure>
+<figure><img loading="lazy" src="../assets/r-komanda-resepshen.jpg" alt="Команда ÉSTÉ"><figcaption>Команда ÉSTÉ</figcaption></figure>
+<figure><img loading="lazy" src="../assets/r-tiunova-stol.jpg" alt="Кабинет ортодонта"><figcaption>Кабинет ортодонта</figcaption></figure>
+<figure><img loading="lazy" src="../assets/r-saitgareeva-kt.jpg" alt="Разбор снимков"><figcaption>Разбор снимков</figcaption></figure>
+<figure><img loading="lazy" src="../assets/r-saitgareeva-kabinet.jpg" alt="Лечение под микроскопом"><figcaption>Лечение под микроскопом</figcaption></figure>
+<figure><img loading="lazy" src="../assets/ct-w.jpg" alt="Компьютерный томограф"><figcaption>Компьютерный томограф</figcaption></figure>
+<figure><img loading="lazy" src="../assets/cabinet-marble-w.jpg" alt="Лечебный кабинет"><figcaption>Лечебный кабинет</figcaption></figure>
+<figure><img loading="lazy" src="../assets/cabinet-wide-w.jpg" alt="Кабинет ортопеда"><figcaption>Кабинет ортопеда</figcaption></figure>
+</div></section>
+<section id="ceny" class="tint"><div class="wrap space split"><div><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> Знакомство с клиникой</div><h2>Первый <em>визит</em></h2><p>Врач проведёт осмотр, разберёт ваши снимки и составит план лечения с этапами, сроками и ценами. Если нужны дополнительные снимки, их стоимость обсудим заранее.</p><a class="btn solid" href="#kontakty" data-book="Первая консультация">Записаться на консультацию <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+<div class="bill"><h3>Консультация и план лечения <b>0 ₽</b></h3><p>Дополнительно, если понадобится</p><div>Компьютерная томография <b>7 000 ₽</b></div><div>3D-сканирование <b>10 000 ₽</b></div><div>Профессиональная гигиена <b>от 15 000 ₽</b></div></div></div></section>
+<section id="voprosy" class="wrap space split"><div><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> Перед приёмом</div><h2>Вопросы<br><em>и ответы</em></h2><a class="line" href="tel:+79060758938">Спросить по телефону <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="list"><details><summary><span>Нужно ли обтачивать зубы под виниры?</span><i class="pm"></i></summary><p>Зависит от исходной формы и положения зубов. Сначала мы делаем цифровую модель будущей улыбки и примеряем её на зубах, а объём обработки врач показывает до начала работы.</p></details>
+<details><summary><span>Что выбрать: элайнеры или брекеты?</span><i class="pm"></i></summary><p>Обе системы выравнивают зубы, различаются показания и образ жизни с ними. Ортодонт смотрит снимки и скан, после этого называет подходящий вариант, срок и стоимость.</p></details>
+<details><summary><span>Зачем лечить каналы под микроскопом?</span><i class="pm"></i></summary><p>Микроскоп показывает то, чего не видно глазом: дополнительные каналы, трещины, остатки старой пломбы. Врач работает точнее и чаще сохраняет зуб, который иначе пришлось бы удалять.</p></details>
+<details><summary><span>Сколько стоит консультация?</span><i class="pm"></i></summary><p>Первая консультация с планом лечения бесплатная. Врач осматривает, при необходимости направляет на снимок и составляет план с ценами по этапам.</p></details>
+<details><summary><span>Больно ли лечиться?</span><i class="pm"></i></summary><p>Лечение проходит под местным обезболиванием. Врач заранее рассказывает, что будет делать, и останавливается по вашему сигналу.</p></details>
+<details><summary><span>Можно ли прийти только на гигиену?</span><i class="pm"></i></summary><p>Да. Профессиональная гигиена не требует плана лечения, а заодно врач скажет, есть ли то, за чем стоит понаблюдать.</p></details></div></section>
+<section class="dark" id="kontakty"><div class="wrap space split"><div><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> Контакты</div><h2>Ждём вас <em>в ÉSTÉ</em></h2><a href="tel:+79060758938" class="number">+7 906 075-89-38</a><p>Москва, Хорошёвское шоссе, 25А, корп. 1<br>2-й этаж, м. Полежаевская</p><p>Часы работы &nbsp; 9:00 – 21:00</p>
+<div class="actions"><a class="btn" href="tel:+79060758938">Позвонить <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="line" href="https://yandex.ru/maps/org/este_stomatologiya_estetiki/117661738936/" target="_blank" rel="noopener">На карте <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
+<div class="route"><img loading="lazy" src="../assets/r-zdanie.jpg" alt="Здание клиники"><img loading="lazy" src="../assets/r-lestnica.jpg" alt="Вход на втором этаже"></div></div></section>
+</main>
+<footer class="dark"><div class="wrap"><div class="foot"><a class="brand" href="#top" aria-label="ÉSTÉ, наверх"><svg class="logo" viewBox="0 -192 680 256" aria-hidden="true"><use href="#este-full"/></svg></a><nav><a href="#o-nas">Клиника</a><a href="#uslugi">Услуги и цены</a><a href="#komanda">Врачи</a><a href="#kejsy">До и после</a><a href="#otzyvy">Отзывы</a><a href="#kontakty">Контакты</a></nav><a href="#top" class="up">Наверх <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></a></div>
+<div class="legal"><span>© 2026 ООО «ЭСТЕ-СТОМАТОЛОГИЯ ЭСТЕТИКИ»<br>ИНН 9714093744 · ОГРН 1267700224274</span><span>Лицензия № Л041-01137-77/08173943</span><span>Имеются противопоказания.<br>Необходима консультация специалиста.</span></div></div></footer>
+<dialog id="booking" aria-labelledby="book-title"><button class="close" aria-label="Закрыть">×</button><div class="label"><svg viewBox="0 0 32 32" class="spark" aria-hidden="true"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0" fill="currentColor"/></svg> ÉSTÉ Glow</div><h2 id="book-title">Запись <em>на приём</em></h2><strong id="topic"></strong><p>Позвоните в клинику с 9:00 до 21:00. Администратор поможет выбрать врача и время приёма.</p><a class="btn solid" href="tel:+79060758938">+7 906 075-89-38 <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="line" href="#kontakty">Адрес и маршрут <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const bar = $('#bar');
+function updateHeader(){ bar.classList.toggle('fixed',scrollY > 50); }
+updateHeader();
+addEventListener('scroll',updateHeader,{passive:true});
+const movie = $('video'), playback = $('#playback');
+function showPlayback(){
+  playback.classList.toggle('paused',movie.paused);
+  playback.setAttribute('aria-label',movie.paused?'Воспроизвести видео':'Приостановить видео');
+}
+movie.addEventListener('play',showPlayback);
+movie.addEventListener('pause',showPlayback);
+if(reduced.matches){movie.autoplay=false;movie.pause()}
+showPlayback();
+playback.onclick=()=>movie.paused?movie.play().catch(()=>playback.hidden=true):movie.pause();
+$('#burger').onclick=()=>$('#menu').showModal();
+document.querySelectorAll('dialog').forEach(dialog=>{
+  dialog.onclick=e=>{
+    if(e.target.closest('.close,a')||e.target===dialog &&
+      (e.clientX<dialog.offsetLeft||e.clientX>dialog.offsetLeft+dialog.offsetWidth||e.clientY<dialog.offsetTop||e.clientY>dialog.offsetTop+dialog.offsetHeight))dialog.close();
+  };
+});
+document.querySelectorAll('[data-book]').forEach(a=>a.onclick=e=>{
+  e.preventDefault();
+  $('#topic').textContent=a.dataset.book;
+  $('#booking').showModal();
+});
+document.querySelectorAll('[data-slider]').forEach(group=>{
+  const rail=group.querySelector('.rail'), items=[...rail.children], status=group.querySelector('.controls span');
+  let active=0, step=0, max=0;
+  const num=n=>String(n).padStart(2,'0');
+  function sync(){
+    step=items[1].offsetLeft-items[0].offsetLeft;
+    max=Math.round((rail.scrollWidth-rail.clientWidth)/step);
+    active=Math.min(max,Math.max(0,Math.round(rail.scrollLeft/step)));
+    const last=active+items.length-max;
+    status.textContent=num(active+1)+(last>active+1?'–'+num(last):'')+' / '+num(items.length);
+  }
+  sync();
+  new ResizeObserver(sync).observe(rail);
+  rail.addEventListener('scroll',sync,{passive:true});
+  group.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>{
+    active=(active+Number(btn.dataset.step)+max+1)%(max+1);
+    rail.scrollTo({left:step*active,behavior:reduced.matches?'instant':'smooth'});
+  });
+});
+
+</script>
+</body>
+</html>
