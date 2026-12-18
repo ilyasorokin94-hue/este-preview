@@ -302,7 +302,7 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 /* 03 Главный врач */
 .c4a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:var(--gap);align-items:end;min-height:clamp(460px,50cqi,760px)}
 .c4a-ph{position:absolute;right:0;top:0;bottom:0;width:46%;border-radius:var(--r);overflow:hidden;background:#2a211c}
-.c4a-ph img{width:100%;height:100%;object-position:50% 16%}
+.c4a-ph img{width:100%;height:100%;object-position:50% 0%}
 .c4a-t{position:relative;z-index:1;grid-column:1/-1;padding-bottom:clamp(4px,.8cqi,14px)}
 .c4a-name{font:200 clamp(48px,13.6cqi,215px)/.86 var(--sans);letter-spacing:-.01em;text-transform:uppercase;mix-blend-mode:difference;color:#e9dccb}
 .c4a-name span{display:block}
@@ -316,7 +316,7 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 @container mk (max-width:700px){
   .c4a{display:block;min-height:0}
   .c4a-ph{position:relative;width:100%;aspect-ratio:4/5;margin-bottom:0}
-  .c4a-ph img{object-position:50% 12%}
+  .c4a-ph img{object-position:50% 0%}
   .c4a-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(42,33,28,.92) 0,rgba(42,33,28,.62) 24%,rgba(42,33,28,0) 48%);pointer-events:none}
   .c4a-name{position:relative;mix-blend-mode:normal;color:var(--on)}
   .c4a-name{font-size:clamp(50px,15cqi,66px);padding:0 clamp(16px,5cqi,22px);margin-top:calc(-1.72em - 18px)}
@@ -975,7 +975,7 @@ img.hero-vid{object-fit:cover}
 
 <section class="fr" id="vrach" aria-label="Главный врач"><div class="mk">
 <div class="c4a">
-  <figure class="c4a-ph"><img loading="lazy" decoding="async" src="assets/r-kurya-lupy.jpg" alt="Ольга Аркадьевна Куря, главный врач ÉSTÉ"></figure>
+  <figure class="c4a-ph"><img loading="lazy" decoding="async" src="assets/g-kurya-glav5.jpg" alt="Ольга Аркадьевна Куря, главный врач ÉSTÉ"></figure>
   <div class="c4a-t">
     <h2 class="c4a-name"><span>Ольга</span><span>Куря</span></h2>
     <p class="c4a-role">главный врач ÉSTÉ, <span class="nw">врач-стоматолог-ортопед</span> с&nbsp;2014&nbsp;года</p>

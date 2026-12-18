@@ -194,7 +194,10 @@ def doctor_page(k):
         body += sec('Отзывы', f'<ul class="pr"><li><span>ПроДокторов</span><span>{E(d["rating"])}</span></li></ul><p class="pr-note"><a href="{d["prodoctorov"]}" target="_blank" rel="noopener">Читать отзывы о враче на ПроДокторов</a></p>')
     elif d['rating']:
         body += sec('Отзывы', f'<p class="pr-note">{E(d["rating"])}</p>')
-    body += f'<section class="sec"><div class="wrap"><figure class="full ph-img" style="aspect-ratio:16/9"><img src="{P}assets/{d["wide"]}" alt="{E(d["name"])} за работой" loading="lazy" style="object-position:50% 35%"></figure></div></section>'
+    if d.get('wide_title'):  # вертикальный портрет: отдельный блок 4:5, лицо и плечи целиком
+        body += sec(E(d['wide_title']), f'<figure class="ph-img dp"><img src="{P}assets/{d["wide"]}" alt="{E(d["wide_alt"])}" loading="lazy" style="object-position:50% 0%"></figure>')
+    else:
+        body += f'<section class="sec"><div class="wrap"><figure class="full ph-img" style="aspect-ratio:16/9"><img src="{P}assets/{d["wide"]}" alt="{E(d["name"])} за работой" loading="lazy" style="object-position:50% 35%"></figure></div></section>'
     body += cta(P, f'Запись к врачу', f'Позвоните или напишите, администратор подберёт время приёма. Первая консультация с планом лечения бесплатная.')
     title = f'{d["full"]}, {d["short"]} — ÉSTÉ Glow'
     desc = f'{d["full"]}, {d["short"]} в ÉSTÉ Glow, Москва, м. Полежаевская. Стаж с {d["since"]} года.'
