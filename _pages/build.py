@@ -32,6 +32,25 @@ ALT = {
 }
 
 
+import json as _json, os as _os
+IMG = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'img_map.json'), encoding='utf-8'))
+
+
+def pic(P, f, alt, sizes, eager=False, style=''):
+    """<img> в WebP с srcset по ширинам из img_map.json; width/height против прыжков вёрстки."""
+    b = f.rsplit('.', 1)[0]
+    m = IMG.get(b)
+    st = f' style="{style}"' if style else ''
+    if not m:
+        return f'<img src="{P}assets/{f}" alt="{alt}"{st}' + ('' if eager else ' loading="lazy"') + ' decoding="async">'
+    ws = m['ws']
+    srcset = ', '.join(f'{P}assets/w/{b}-{w}.webp {w}w' for w in ws)
+    mid = min(ws, key=lambda w: abs(w - 800))
+    lazy = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return (f'<img src="{P}assets/w/{b}-{mid}.webp" srcset="{srcset}" sizes="{sizes}" width="{m["w"]}" height="{m["h"]}" '
+            f'alt="{alt}"{st}{lazy} decoding="async">')
+
+
 def svg(path, cls=''):
     c = f' class="{cls}"' if cls else ''
     return f'<svg{c} viewBox="0 0 24 24" aria-hidden="true">{path}</svg>'
@@ -76,9 +95,12 @@ def page(path, title, desc, body, crumbs, on=''):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap">
+<link rel="preload" href="{P}assets/fonts/jost-n200-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{P}assets/fonts/cormorant-n400-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{P}assets/fonts/fonts.css">
+<link rel="icon" href="{P}favicon.ico" sizes="any">
+<link rel="icon" href="{P}favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{P}apple-touch-icon.png">
 <link rel="stylesheet" href="{P}assets/inner.css">
 </head>
 <body>
@@ -151,7 +173,7 @@ def faq(items):
 
 def doc_card(P, k):
     d = DOCTORS[k]
-    return (f'<a class="dc" href="{P}vrachi/{k}/"><img src="{P}assets/{d["av"]}" alt="" loading="lazy">'
+    return (f'<a class="dc" href="{P}vrachi/{k}/">{pic(P, d["av"], "", "96px")}'
             f'<div><b>{E(d["name"])}</b><small>{E(d["short"])}, с {d["since"]} года</small><em>О враче</em></div></a>')
 
 
@@ -160,7 +182,7 @@ def hero(P, h1, lead, img, pos, alt, price=None, sub='', acts=None, price_label=
     sb = f'<p class="sub">{E(sub)}</p>' if sub else ''
     a = acts if acts is not None else (btn('Записаться', P + 'kontakty/', I_CAL, 'btn js-zapis') + btn('Позвонить', 'tel:' + TEL, I_TEL, 'btn o'))
     return (f'<section class="wrap ph"><div><h1>{E(h1)}</h1>{sb}<p class="lead">{E(lead)}</p>{pr}<div class="acts">{a}</div></div>'
-            f'<figure class="ph-img"><img src="{P}assets/{img}" alt="{E(alt)}" style="object-position:{pos}"></figure></section>')
+            f'<figure class="ph-img">{pic(P, img, E(alt), "(max-width: 900px) 100vw, 46vw", eager=True, style="object-position:" + pos)}</figure></section>')
 
 
 def service_page(s):
@@ -195,9 +217,9 @@ def doctor_page(k):
     elif d['rating']:
         body += sec('Отзывы', f'<p class="pr-note">{E(d["rating"])}</p>')
     if d.get('wide_title'):  # вертикальный портрет: отдельный блок 4:5, лицо и плечи целиком
-        body += sec(E(d['wide_title']), f'<figure class="ph-img dp"><img src="{P}assets/{d["wide"]}" alt="{E(d["wide_alt"])}" loading="lazy" style="object-position:50% 0%"></figure>')
+        body += sec(E(d['wide_title']), f'<figure class="ph-img dp">{pic(P, d["wide"], E(d["wide_alt"]), "(max-width: 900px) 100vw, 520px", style="object-position:50% 0%")}</figure>')
     else:
-        body += f'<section class="sec"><div class="wrap"><figure class="full ph-img" style="aspect-ratio:16/9"><img src="{P}assets/{d["wide"]}" alt="{E(d["name"])} за работой" loading="lazy" style="object-position:50% 35%"></figure></div></section>'
+        body += f'<section class="sec"><div class="wrap"><figure class="full ph-img" style="aspect-ratio:16/9">{pic(P, d["wide"], E(d["name"]) + " за работой", "(max-width: 900px) 100vw, 1200px", style="object-position:50% 35%")}</figure></div></section>'
     body += cta(P, f'Запись к врачу', f'Позвоните или напишите, администратор подберёт время приёма. Первая консультация с планом лечения бесплатная.')
     title = f'{d["full"]}, {d["short"]} — ÉSTÉ Glow'
     desc = f'{d["full"]}, {d["short"]} в ÉSTÉ Glow, Москва, м. Полежаевская. Стаж с {d["since"]} года.'
@@ -206,7 +228,7 @@ def doctor_page(k):
 
 def doctors_index():
     P = '../'
-    cards = ''.join(f'<a href="{P}vrachi/{k}/"><figure><img src="{P}assets/{DOCTORS[k]["photo"]}" alt="{E(DOCTORS[k]["name"])}" loading="lazy" style="object-position:{DOCTORS[k]["pos"]}"></figure>'
+    cards = ''.join(f'<a href="{P}vrachi/{k}/"><figure>{pic(P, DOCTORS[k]["photo"], E(DOCTORS[k]["name"]), "(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw", style="object-position:" + DOCTORS[k]["pos"])}</figure>'
                     f'<div><b>{E(DOCTORS[k]["name"])}</b><small>{E(DOCTORS[k]["short"])}</small><span>с {DOCTORS[k]["since"]} года</span></div></a>' for k in DOC_ORDER)
     body = (f'<section class="wrap ph" style="grid-template-columns:1fr"><div><h1>Врачи ÉSTÉ</h1><p class="lead">Четыре врача ведут пациента по одному плану: ортопед, ортодонт, терапевт и хирург-имплантолог. '
             f'Главный врач Ольга Куря участвует в плане лечения каждого пациента.</p></div></section>'
@@ -248,7 +270,7 @@ def about_page():
     P = '../'
     eq = ['Микроскоп Zumax для лечения каналов', 'Компьютерный томограф, ортопантомограф и прицельные снимки', 'Интраоральный 3D-сканер Panda: цифровой слепок без слепочной массы',
           'Сканер лица Ray Face для цифрового планирования улыбки', 'Система отбеливания Philips Zoom 4']
-    gal = ''.join(f'<figure><img src="{P}assets/{f}" alt="{E(a)}" loading="lazy"></figure>' for f, a in [
+    gal = ''.join(f'<figure>{pic(P, f, E(a), "(max-width: 900px) 50vw, 33vw")}</figure>' for f, a in [
         ('r-int-resepshen.jpg', 'Ресепшен ÉSTÉ'), ('r-int-kabinet.jpg', 'Кабинет ÉSTÉ'), ('r-int-lestnica.jpg', 'Лестница на второй этаж, знак ÉSTÉ'),
         ('r-int-stol.jpg', 'Кабинет: рабочее место врача'), ('r-int-kt.jpg', 'Кабинет диагностики'), ('r-int-holl.jpg', 'Холл ÉSTÉ')])
     body = hero(P, 'О клинике ÉSTÉ Glow', 'Оттенок и форму зубов врач подбирает под ваше лицо. Сначала лечим зубы и дёсны, потом меняем эстетику.',
@@ -271,7 +293,7 @@ def contacts_page():
             + btn('Маршрут в Яндекс Картах', MAPS, I_PIN, 'btn o', ext))
     body = hero(P, 'Контакты', 'Клиника на втором этаже жилого комплекса на Хорошёвском шоссе, рядом с метро Полежаевская. Приём по записи.', 'r-zdanie.jpg', '50% 70%', 'Здание клиники на Хорошёвском шоссе', acts=acts)
     body += sec('Как нас найти', kv)
-    gal = ''.join(f'<figure><img src="{P}assets/{f}" alt="{E(a)}" loading="lazy" style="object-position:{p}"></figure>' for f, a, p in [
+    gal = ''.join(f'<figure>{pic(P, f, E(a), "(max-width: 900px) 50vw, 33vw", style="object-position:" + p)}</figure>' for f, a, p in [
         ('r-zdanie.jpg', 'Здание на Хорошёвском шоссе', '50% 70%'), ('r-int-vhod.jpg', 'Второй этаж, вход в ÉSTÉ', '50% 40%'), ('r-int-resepshen.jpg', 'Ресепшен ÉSTÉ', '50% 50%')])
     body += f'<section class="sec"><div class="wrap"><div><h2>Вход</h2><p>Поднимитесь на второй этаж: на реечной стене знак ÉSTÉ.</p></div><div></div><div class="full gal">{gal}</div></div></section>'
     body += cta(P)
