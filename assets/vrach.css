@@ -280,3 +280,6 @@ html{scroll-padding-top:84px}
   .dr-e-l li:nth-child(2){--i:1}.dr-e-l li:nth-child(3){--i:2}.dr-e-l li:nth-child(4){--i:3}.dr-e-l li:nth-child(5){--i:4}.dr-e-l li:nth-child(6){--i:5}.dr-e-l li:nth-child(n+7){--i:6}
 }
 @media (prefers-reduced-motion:reduce){.dr-e-l::after,.dr-e-l li::after{transition:none!important;animation:none!important}}
+
+/* На сенсорном экране рамки вокруг нажатого нет, с клавиатуры на компьютере она остаётся */
+@media (hover:none) and (pointer:coarse){body :focus,body :focus-visible,.vd-row .v-o:focus-visible::after{outline:none!important}}

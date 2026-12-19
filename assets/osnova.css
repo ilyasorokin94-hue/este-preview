@@ -324,4 +324,5 @@ html.mn-open .hd-s{z-index:79}
 .ui .mm-1 .r a{font:300 clamp(18px,5.1vw,21px)/1.1 var(--sans);color:rgba(246,240,230,.86)}
 .mm-1 .mm-f{margin-top:clamp(8px,2vh,20px)}
 .mm-1 .mm-f::before{content:"";position:absolute;left:var(--mx);right:var(--mx);top:0;height:1px;background:rgba(235,224,208,.2)}}
+@media (hover:none) and (pointer:coarse){body :focus,body :focus-visible{outline:none!important}}
 body{background:#352B25 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .86 0 0 0 .42 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.page .mk{background:none}
