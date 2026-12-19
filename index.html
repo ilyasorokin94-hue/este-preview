@@ -99,7 +99,7 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 }
 
 /* Первый экран как на рабочей главной (видео, шапка поверх, текст слева внизу), размеры от ширины рамки */
-.hero{position:relative;height:max(540px,min(calc(100svh - var(--bar,0px)),1200px));overflow:hidden;isolation:isolate;border-radius:0 0 clamp(22px,2.8cqi,40px) clamp(22px,2.8cqi,40px);background:#1d1511}
+.hero{position:relative;height:max(540px,min(100svh,1200px));overflow:hidden;isolation:isolate;border-radius:0 0 clamp(22px,2.8cqi,40px) clamp(22px,2.8cqi,40px);background:#1d1511}
 .hero-vid{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-position:58% 28%}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,21,17,.46),transparent 20%),linear-gradient(0deg,rgba(29,21,17,.8),rgba(29,21,17,.3) 36%,transparent 58%),linear-gradient(90deg,rgba(29,21,17,.3),transparent 46%)}
 .hero-row{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--pad) clamp(22px,3cqi,46px)}
@@ -277,7 +277,7 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 .bv-pn[data-t="1"] .bv-f1,.bv-pn[data-t="2"] .bv-f2,.bv-pn[data-t="1"] .bv-t1,.bv-pn[data-t="2"] .bv-t2{opacity:1;transform:none}
 .bv .bv-sl{--u:1cqi;font:300 clamp(30px,calc(4.3*var(--u)),80px)/1.05 var(--sans);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance;color:var(--ink);margin:0 0 clamp(16px,1.8cqi,32px)}
 @container mk (max-width:900px){
-.bv{--h:calc(100svh - 148px - env(safe-area-inset-bottom,0px));height:calc(var(--h) + 700px)}.bv-pn{top:calc(env(safe-area-inset-top,0px) + 66px);min-height:430px;text-align:center}
+.bv{--h:calc(100svh - 78px - env(safe-area-inset-bottom,0px));height:calc(var(--h) + 700px)}.bv-pn{top:calc(env(safe-area-inset-top,0px) + 66px);min-height:430px;text-align:center}
 .bv .bv-img{object-position:var(--mx) var(--my)}
 .bv .bv-ph{--to:180deg;--m:72%;left:0;right:0;width:100%;top:0;bottom:auto;height:64%;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 var(--m),rgb(0 0 0/.8) 79%,rgb(0 0 0/.42) 87%,rgb(0 0 0/.12) 94.5%,transparent 100%);mask-image:linear-gradient(180deg,#000 var(--m),rgb(0 0 0/.8) 79%,rgb(0 0 0/.42) 87%,rgb(0 0 0/.12) 94.5%,transparent 100%)}
 .bv .bv-t{left:0;right:0;width:auto;top:auto;translate:none;bottom:clamp(16px,3.4svh,34px);padding:0 20px}
@@ -675,7 +675,7 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
 .n20d .lg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:clamp(14px,2cqi,32px);padding-top:14px;border-top:1px solid var(--line)}
 @media (pointer:coarse){.n20d-r nav a,.n20d-r>a.t{display:inline-flex;align-items:center;min-height:44px}}
 @container mk (max-width:1040px){.n20d-r{grid-template-columns:auto minmax(0,1fr) auto}.n20d-r nav{grid-column:1 / -1;grid-row:2}}
-@container mk (max-width:700px){.n20d-r{grid-template-columns:minmax(0,1fr) auto}.n20d-r>a.t{grid-column:1;grid-row:2}.n20d-up{grid-column:2;grid-row:1 / 3}.n20d-r nav{grid-row:3;gap:0 18px;font-size:14px}.n20d-r nav a{display:inline-flex;align-items:center;min-height:44px}.n20d-r>a.t{display:inline-flex;align-items:center;min-height:44px;font-size:22px}.n20 .lg{font-size:13.5px;line-height:1.5}.n20d{padding-bottom:64px}}
+@container mk (max-width:700px){.n20d-r{grid-template-columns:minmax(0,1fr) auto}.n20d-r>a.t{grid-column:1;grid-row:2}.n20d-up{grid-column:2;grid-row:1 / 3}.n20d-r nav{grid-row:3;gap:0 18px;font-size:14px}.n20d-r nav a{display:inline-flex;align-items:center;min-height:44px}.n20d-r>a.t{display:inline-flex;align-items:center;min-height:44px;font-size:22px}.n20 .lg{font-size:13.5px;line-height:1.5}}
 
 /* Оболочка страницы: меню и плавающие кнопки */
 .ui button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -698,7 +698,9 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
 .ui a,.ui button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (max-width:820px){
   html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
-  .fl-tg{height:58px;min-width:58px}.fl-tg i{width:56px}.fl-up{display:none}
+  /* внизу экрана на телефоне ничего не закреплено (Илья 19.12) */
+  .fl-tg,.fl-up{display:none}
+  #podval .mk{padding-bottom:calc(env(safe-area-inset-bottom,0px) + var(--vs))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fl-tg,.fl-tg svg{animation:none}}
 /* видео всегда само: без системной кнопки iOS, при запрете автозапуска виден кадр-постер */
@@ -744,9 +746,9 @@ img.hero-vid{object-fit:cover}
 @container mk (max-width:820px){.vt{display:block}.vd.tel .vd-row,.vd.tel .vd-row+.mdots{display:none}}
 @media (prefers-reduced-motion:reduce){.vt *{transition:none!important;animation:none!important}}
 /* Стопка (выбор Ильи 19.12): фото целиком, 2:3, карточка почти на весь экран; следующая ложится сверху, полоска с именем остаётся.
-   Карточка i занимает место от своей полоски до нижней панели, поэтому нижние края совпадают и прежнее фото закрывается полностью */
+   Карточка i занимает место от своей полоски до низа экрана, поэтому нижние края совпадают и прежнее фото закрывается полностью */
 @container mk (max-width:820px){
-  .tel-1{--s:48px;--t:10px;--g:14px;--A:calc(100svh - 70px - env(safe-area-inset-bottom,0px) - var(--t) - 30px);--P:calc(var(--s) + 1.5*min(100cqi - 2*var(--pad),520px));--h3:max(320px,min(var(--P),calc(var(--A) - 3*var(--s))))}
+  .tel-1{--s:48px;--t:10px;--g:14px;--A:calc(100svh - env(safe-area-inset-bottom,0px) - var(--t) - 30px);--P:calc(var(--s) + 1.5*min(100cqi - 2*var(--pad),520px));--h3:max(320px,min(var(--P),calc(var(--A) - 3*var(--s))))}
   .t1{display:flex;flex-direction:column;max-width:520px;margin-inline:auto}
   .t1-c{--h:max(320px,min(var(--P),calc(var(--A) - var(--i)*var(--s))));position:sticky;top:calc(var(--t) + var(--i)*var(--s));height:var(--h);margin-bottom:calc((3 - var(--i))*var(--s) + var(--h3) - var(--h));transform-origin:50% 0;will-change:transform;border-radius:12px;background:var(--c);color:var(--ink);box-shadow:0 -10px 26px -8px rgba(20,14,11,.5);display:grid;grid-template-rows:var(--s) minmax(0,1fr);overflow:hidden}
   .t1-c+.t1-c{--q:calc(var(--i) - 1);margin-top:calc(var(--g) - (3 - var(--q))*var(--s) - var(--h3) + max(320px,min(var(--P),calc(var(--A) - var(--q)*var(--s)))))}
@@ -762,17 +764,6 @@ img.hero-vid{object-fit:cover}
 }
 </style>
 <style>
-
-/* Телефон: нижняя панель разделов и записи */
-.mtb{display:none}
-@media (max-width:820px){
-  .mtb{position:fixed;left:0;right:0;bottom:0;z-index:73;display:grid;grid-template-columns:repeat(5,1fr);height:calc(env(safe-area-inset-bottom,0px) + 70px);padding:0 max(6px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 8px) max(6px,env(safe-area-inset-left,0px));background:#2b211c;border-top:1px solid rgba(235,224,208,.16);color:#EBE0D0;font:300 11px/1 'Jost',sans-serif;letter-spacing:.04em}
-  .mtb a,.mtb button{display:grid;place-items:center;align-content:center;gap:5px;color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
-  .mtb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.3}
-  .mtb .z{color:#F3DDB0}
-  .fl-tg,.fl-up{display:none}
-  body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}
-}
 
 @media (min-width:821px){html{scroll-padding-top:80px}}
 /* Шапка «Две строки» (вариант 2, Илья 19.12): сверху адрес, мессенджеры и телефон, ниже логотип, разделы, «Контакты» и запись.
@@ -868,13 +859,6 @@ html.mn-open .hd-s{z-index:79}
 @media (max-width:375px){.hd-l svg,.hd.solid .hd-l svg{height:22px}}
 @media (prefers-reduced-motion:reduce){.hd,.hd *,.hd::before,.hd::after{transition:none!important}}
 
-/* Телефон: нижняя панель разделов; при открытом меню прячется */
-@media (max-width:820px){
-  html.mn-open .mtb{display:none}
-  .mtb a:not(.z){color:rgba(235,224,208,.7)}
-  .mtb a.on{position:relative;color:#F3DDB0}
-  .mtb a.on::before{content:"";position:absolute;top:-1px;left:26%;right:26%;height:2px;border-radius:0 0 2px 2px;background:#F3DDB0}
-}
 /* Окно записи: звонок, Telegram, WhatsApp на номер клиники */
 .zp{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(20,15,12,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .zp[hidden]{display:none}
@@ -895,10 +879,10 @@ html.mn-open .hd-s{z-index:79}
   .zp{place-items:end stretch;padding:0}
   .zp-c{width:100%;border-radius:22px 22px 0 0;padding:28px 18px calc(env(safe-area-inset-bottom,0px) + 22px)}
 }
-/* Телефон: первый экран кончается ровно над нижней панелью, кнопка видна целиком, лицо поднято вместе с текстом */
+/* Телефон: первый экран ровно по видимой области (svh), кнопка стоит над панелью Safari целиком, лицо поднято вместе с текстом */
 @media (max-width:820px){
-  .hero{--bar:calc(env(safe-area-inset-bottom,0px) + 70px);height:max(440px,calc(100svh - var(--bar)))}
-  .hero .hero-row{padding-bottom:22px}
+  .hero{height:max(340px,100svh)}
+  .hero .hero-row{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
   .hero .hero-vid,.hero .hero-vid.tall{object-position:50% 80%}
 }
 @media (max-width:389px){.hd-t>div,.hd-t .te{font-size:14px}}
@@ -1267,8 +1251,6 @@ function go(k){i=Math.max(0,Math.min(s.length-1,k));tr.style.transform='translat
 </div>
 
 
-<nav class="mtb" aria-label="Разделы и запись"><a href="#uslugi" data-s="uslugi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Услуги</a><a href="#komanda" data-s="komanda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Врачи</a><a href="#ceny" data-s="ceny"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/></svg>Цены</a><a href="#kontakty" data-s="kontakty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Контакты</a><a href="#kontakty" class="z js-zapis"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Запись</a></nav>
-
 <script>
 (function(){
 var d=document,root=d.documentElement,hd=d.getElementById('hd'),mn=d.getElementById('mn'),sh=d.querySelector('.hd-s'),us=d.getElementById('hd-u'),ub=d.querySelector('.js-us'),mb=d.querySelector('.js-menu');
@@ -1386,8 +1368,8 @@ addEventListener('resize',function(){if(!mn.hidden&&!mb.offsetParent)menu(false)
   /* Обе кнопки уступают место: прячутся, пока под ними текст, карточка условий, ссылка или другая кнопка, и возвращаются на свободном месте. На фото они остаются */
   var items=[], at=-1e4, back=0;
   function collect(){at=performance.now();items=[];var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT),n,p;
-    while(n=w.nextNode()){p=n.parentElement;if(/\S/.test(n.data)&&!p.closest('script,style,svg,.hd,.mn,.zp,.mtb,.fl-tg,.fl-up'))items.push([p,n])}
-    $$('a:not(.u0-c),button,summary,input,select,textarea,.r10g>div').forEach(function(e){if(!e.closest('.hd,.mn,.zp,.mtb,.fl-tg,.fl-up'))items.push([e])})}
+    while(n=w.nextNode()){p=n.parentElement;if(/\S/.test(n.data)&&!p.closest('script,style,svg,.hd,.mn,.zp,.fl-tg,.fl-up'))items.push([p,n])}
+    $$('a:not(.u0-c),button,summary,input,select,textarea,.r10g>div').forEach(function(e){if(!e.closest('.hd,.mn,.zp,.fl-tg,.fl-up'))items.push([e])})}
   function under(b){var r=b.getBoundingClientRect();if(!r.width)return false;if(performance.now()-at>1500)collect();
     var R=r.height/2+8,x=r.right-r.height/2,y=r.top+r.height/2,g=d.createRange();
     function hit(q){var X=Math.max(q.left,Math.min(x,q.right))-x,Y=Math.max(q.top,Math.min(y,q.bottom))-y;return q.width>0&&q.height>0&&X*X+Y*Y<R*R}
@@ -1473,7 +1455,7 @@ addEventListener('load',function(){var c=navigator.connection;if(c&&(c.saveData|
 
 </script>
 <script>
-/* Этап 4: окно записи, подсветка текущего раздела в шапке и нижней панели */
+/* Этап 4: окно записи, подсветка текущего раздела в шапке */
 (function(){
   var d=document;
   var zp=d.getElementById('zapis'),zpLast=null;
@@ -1484,7 +1466,7 @@ addEventListener('load',function(){var c=navigator.connection;if(c&&(c.saveData|
   d.addEventListener('keydown',function(e){if(e.key==='Escape')zpClose()});
 
   var SECS=['top','osobennosti','o-nas','vrach','uslugi','komanda','kejsy','otzyvy','video','ceny','o-klinike','voprosy','kontakty'].map(function(i){return d.getElementById(i)}).filter(Boolean);
-  var links=[].slice.call(d.querySelectorAll('.hd-n>*:not(.hd-u),.hd-k,.mtb a[data-s]'));
+  var links=[].slice.call(d.querySelectorAll('.hd-n>*:not(.hd-u),.hd-k'));
   var tops=[],cur='',tick=false;
   function measure(){tops=SECS.map(function(s){return s.getBoundingClientRect().top+scrollY})}
   function upd(){tick=false;var k=0;for(var i=0;i<tops.length;i++){if(tops[i]<=scrollY+innerHeight*.35)k=i}
