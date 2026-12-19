@@ -361,7 +361,7 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
   html.uv-B .u0-r .u0-x{grid-row:1;align-self:start;padding-top:6px}
   html.uv-B .mk .u0-x .u0-ln{width:30px}
 }
-.u0-m,.u0-ml,.mk .u0-mz,.mk .u0-all{display:none}
+.u0-m,.u0-ml,.mk .u0-mz{display:none}
 @container mk (max-width:700px){
   /* Телефон как у Smartmed: широкая карточка, сетка 2 колонки из высоких фото, внизу запись */
   .u0-g,.u0-g+.mdots,.u0-l{display:none!important}
@@ -389,12 +389,7 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
   .u0-mln::before{content:"";position:absolute;left:0;right:1px;top:50%;height:1px;background:var(--glow)}
   .u0-mln::after{content:"";position:absolute;right:1px;top:50%;width:9px;height:9px;border-top:1px solid var(--glow);border-right:1px solid var(--glow);transform:translate(0,-50%) rotate(45deg) translate(-3px,3px)}
   .u0-mi:active .u0-mln{width:56px}
-  /* первые пять услуг на виду, остальные открывает кнопка «Все услуги»; без скрипта список виден целиком */
-  .u0-ml.sv .u0-mi:nth-child(n+3){display:none}
-  .mk .u0-ml.sv+.u0-all{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:16px;height:56px;border:1px solid var(--glow);border-radius:999px;color:var(--glow);font:400 16px/1 var(--sans)}
-  .u0-all svg{width:12px;height:8px;fill:none;stroke:currentColor;stroke-width:1.4}
   .mk .u0-mz{display:flex;width:100%;margin-top:16px;height:56px;font-size:16px}
-  .mk .u0-ml.sv~.u0-mz{margin-top:10px}
 }
 /* Этап 3: прайс новых направлений и «Оплата и гарантии» в блоке цен */
 .r10g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2cqi,32px);margin-top:clamp(36px,4.4cqi,72px)}
@@ -1076,7 +1071,6 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){if(r
 </div>
 <div class="u0-m"><a class="u0-mc w" href="#kontakty" data-page="/viniry/"><img decoding="async" loading="lazy" width="800" height="1200" src="assets/w/u-viniry-800.webp" srcset="assets/w/u-viniry-480.webp 480w, assets/w/u-viniry-800.webp 800w" sizes="358px" alt=""><i class="u0-mr" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3.5 10.5l7-7M5 3.5h5.5V9"/></svg></i><span><h3>Виниры</h3><b>от 72 000 ₽</b></span></a><a class="u0-mc" href="#kontakty" data-page="/ortodontiya/"><img decoding="async" loading="lazy" width="800" height="1200" src="assets/w/u-orto-800.webp" srcset="assets/w/u-orto-480.webp 480w, assets/w/u-orto-800.webp 800w" sizes="174px" alt="Модель челюсти с брекетами и прозрачный элайнер"><i class="u0-mr" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3.5 10.5l7-7M5 3.5h5.5V9"/></svg></i><span><h3>Брекеты и элайнеры</h3><b>от 70 000 ₽ <i>за одну челюсть</i></b></span></a><a class="u0-mc" href="#kontakty" data-page="/lechenie-kanalov/"><img decoding="async" loading="lazy" width="800" height="1200" src="assets/w/u-kanaly-800.webp" srcset="assets/w/u-kanaly-480.webp 480w, assets/w/u-kanaly-800.webp 800w" sizes="174px" alt="Модель зуба с каналами, инструменты и микроскоп"><i class="u0-mr" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3.5 10.5l7-7M5 3.5h5.5V9"/></svg></i><span><h3>Лечение каналов под микроскопом</h3><b>от 20 000 ₽</b></span></a></div>
 <div class="u0-ml" id="u0-ml"><a class="u0-mi" href="#kontakty" data-page="/koronki/"><span><h3>Коронки и накладки</h3><small>Цирконий и E.max на зуб и на имплант</small><b>от 58 000 ₽</b></span><i class="u0-mln" aria-hidden="true"></i></a><a class="u0-mi" href="#kontakty" data-page="/implantaciya/"><span><h3>Имплантация зубов</h3><small>Импланты Straumann и Dentium, синус-лифтинг, All-on-4</small><b>от 50 000 ₽</b></span><i class="u0-mln" aria-hidden="true"></i></a><a class="u0-mi" id="hirurgiya" href="#kontakty" data-page="/hirurgiya/"><span><h3>Хирургия и удаление зубов</h3><small>Зубы мудрости, пластика десны, закрытие рецессий</small><b>от 15 000 ₽</b></span><i class="u0-mln" aria-hidden="true"></i></a><a class="u0-mi" id="restavraciya" href="#kontakty" data-page="/restavraciya/"><span><h3>Художественная реставрация</h3><small>Восстановление формы зуба. Кариес от 12 000 ₽</small><b>от 20 000 ₽</b></span><i class="u0-mln" aria-hidden="true"></i></a><a class="u0-mi" id="gigiena" href="#kontakty" data-page="/gigiena/"><span><h3>Профессиональная гигиена</h3><small>Чистка от налёта и камня, пародонтальная гигиена</small><b>от 15 000 ₽</b></span><i class="u0-mln" aria-hidden="true"></i></a><a class="u0-mi" id="otbelivanie" href="#kontakty" data-page="/otbelivanie/"><span><h3>Отбеливание зубов</h3><small>Philips Zoom 4, Dr. White и домашние каппы</small><b>от 33 000 ₽</b></span><i class="u0-mln" aria-hidden="true"></i></a><a class="u0-mi" id="diagnostika" href="#kontakty" data-page="/diagnostika/"><span><h3>Диагностика: КТ и 3D-скан</h3><small>Снимки, томография и цифровой слепок в день визита</small><b>прицельный снимок от 750 ₽</b></span><i class="u0-mln" aria-hidden="true"></i></a><a class="u0-mi" id="vnchs" href="#kontakty" data-page="/vnchs/"><span><h3>Гнатология и ВНЧС</h3><small>Сплинт-терапия при щелчках, боли и стирании зубов</small><b>от 110 000 ₽</b></span><i class="u0-mln" aria-hidden="true"></i></a><a class="u0-mi" id="detskaya" href="#kontakty" data-page="/detskaya/"><span><h3>Детская стоматология</h3><small>Молочные зубы, детская гигиена, герметизация фиссур</small><b>лечение от 12 000 ₽</b></span><i class="u0-mln" aria-hidden="true"></i></a></div>
-<button class="u0-all" type="button" aria-expanded="false" aria-controls="u0-ml"><span>Все услуги</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
 <a class="pill cream u0-mz js-zapis" href="#kontakty"><span>Записаться на консультацию</span></a>
 <div class="r10g" role="list" aria-label="Оплата и гарантии">
   <div role="listitem"><b>Консультация бесплатно</b><span>Осмотр, разбор снимков и план лечения с ценами по этапам</span></div>
@@ -1392,15 +1386,13 @@ addEventListener('resize',function(){if(!mn.hidden&&!mb.offsetParent)menu(false)
     }
   });
 
-  /* Услуги на телефоне: видны первые пять, остальные открываются на месте. Переход к скрытой услуге из меню или по адресу (#gigiena) сам раскрывает список */
-  (function(){var ml=$('#u0-ml'),all=$('.u0-all');if(!ml||!all)return;ml.classList.add('sv');
-    var rows=$$('.u0-mi',ml),rest=rows.slice(2),nm=function(e){return e.textContent.replace(/\s+/g,' ').trim()};
-    function open(){ml.classList.remove('sv')}
-    function go(a){if(rest.indexOf(a)>=0)open();a.scrollIntoView({block:'center'})}
-    all.addEventListener('click',function(){open();rest[0].focus({preventScroll:true})});
+  /* Услуги на телефоне: весь список на виду (Илья 19.12). Пункт меню «Услуги» и адрес (#gigiena) ведут к своей строке */
+  (function(){var ml=$('#u0-ml');if(!ml)return;
+    var rows=$$('.u0-mi',ml),nm=function(e){return e.textContent.replace(/\s+/g,' ').trim()};
+    function go(a){a.scrollIntoView({block:'center'})}
     d.addEventListener('click',function(e){var l=e.target.closest('.mn-u a,.hd-u a');if(!l||!ml.offsetParent)return;
       var a=rows.filter(function(x){return nm($('h3',x))===nm(l)})[0];if(a){e.preventDefault();go(a)}});
-    function byHash(){var a=rest.filter(function(x){return '#'+x.id===location.hash})[0];if(!a)return;if(ml.offsetParent)go(a);else $('#uslugi').scrollIntoView()}
+    function byHash(){var a=rows.filter(function(x){return x.id&&'#'+x.id===location.hash})[0];if(!a)return;if(ml.offsetParent)go(a);else $('#uslugi').scrollIntoView()}
     addEventListener('hashchange',byHash);byHash();addEventListener('load',byHash);
   })();
 
