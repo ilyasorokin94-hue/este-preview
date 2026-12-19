@@ -496,6 +496,14 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
   .n14d-h p{font-size:14px}
   .n14d .mdots{padding-inline:var(--pad);margin:12px 0 22px}
   }
+/* Дословные отзывы (Илья 19.12): в карточке фрагмент, полный текст в окне */
+.n14-o{display:block;margin:0 0 8px;padding:6px 0;border:0;background:none;color:inherit;font:400 14px/1.2 var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.n14d-marq:hover>div,.n14d-marq:focus-within>div{animation-play-state:paused}
+.n14-w{width:min(620px,calc(100vw - 32px));max-height:min(80vh,80dvh);margin:auto;padding:clamp(24px,3vw,44px);border:0;border-radius:var(--r);background:var(--paper-hi,#f3ece3);color:var(--ink);overflow:auto}
+.n14-w::backdrop{background:rgba(20,15,12,.72)}
+.n14-w p{margin:0;font:400 clamp(20px,1.5vw,24px)/1.35 var(--serif)}
+.n14-w small{display:block;margin:20px 0 22px;font:400 14px/1.4 var(--sans);opacity:.75}
+.n14-w button{min-height:48px;padding:0 26px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:400 15px/1 var(--sans);cursor:pointer}
 /* Отзывы на телефоне: колода (вариант A, класс rv-A на <html>). Десктоп не меняется */
 .n14m{display:none}
 @container mk (max-width:700px){
@@ -515,6 +523,7 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
   .rA-c{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:min(100cqi,400px);padding:26px 22px 22px;border-radius:calc(var(--r) * 1.4);background:var(--paper-hi) var(--speck);color:var(--ink);box-shadow:0 24px 50px -30px rgba(0,0,0,.9);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.75,.2,1),opacity .45s ease;will-change:transform}
   .rA-c:nth-child(3n+2){background:var(--tint) var(--speck)}
   .rA-c blockquote{margin:0;font:400 27px/1.2 var(--serif);text-wrap:pretty}
+  .rA-c .n14-o{margin:14px 0 0;min-height:44px}
   .rA-c.drag{transition:none}
   .rA-ft{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
   .rA-ft p{max-width:13em;font-size:14px;line-height:1.35;color:var(--on-soft)}
@@ -1108,25 +1117,25 @@ function go(k){i=Math.max(0,Math.min(s.length-1,k));tr.style.transform='translat
   <div class="n14d-marq"><div>
     <article class="paper" data-hl="Теперь идёт на приём с радостью"><header><b>5,0</b><span>ПроДокторов</span></header><p>Всю жизнь боялась стоматологов и откладывала визиты. Теперь идёт на приём с радостью</p><footer>о враче Куря О. А. · март 2026</footer></article>
     <article data-hl="зубы невозможно отличить от натуральных"><header><b>5,0</b><span>ПроДокторов</span></header><p>Сделала художественную реставрацию и пишет, что зубы невозможно отличить от натуральных</p><footer>о враче Куря О. А. · сентябрь 2025</footer></article>
-    <article class="paper" data-hl="понятно объяснила лечение"><header><span>ГлавВрач</span></header><p>Врач не торопилась с осмотром, понятно объяснила лечение и ответила на все вопросы. Пациентка довольна результатом и вернётся к этому врачу</p><footer>о враче Тиунова В. А. · апрель 2025</footer></article>
+    <article class="paper" data-hl="Все объяснила доступно, ответила на все вопросы" data-full="Прием у Тиуновой Валерии Андреевны прошел на высоком уровне. Врач очень внимательная и профессиональная, уделила достаточно времени для осмотра и диагностики. Все объяснила доступно, ответила на все вопросы, что вселило уверенность в правильность выбранного лечения. Результаты оказались отличными, я осталась довольна качеством работы и атмосферой в кабинете. Обязательно вернусь к этому специалисту."><header><span>ГлавВрач</span></header><p>…Врач очень внимательная и профессиональная, уделила достаточно времени для осмотра и диагностики. Все объяснила доступно, ответила на все вопросы…</p><footer><button class="n14-o" type="button">Читать полностью</button>о враче Тиунова В. А. · апрель 2025</footer></article>
     <article class="tint" data-hl="выглядят естественно и подходят к лицу"><header><b>5,0</b><span>ПроДокторов</span></header><p>Получила коронки, о которых мечтала: выглядят естественно и подходят к лицу. Всё прошло без боли</p><footer>о враче Куря О. А. · июль 2025</footer></article>
     <article data-hl="проверяла результат на каждом этапе"><header><b>5,0</b><span>ПроДокторов</span></header><p>Меняла старые пломбы на керамические накладки. Врач проверяла результат на каждом этапе и делала паузы, когда было нужно</p><footer>о враче Куря О. А. · май 2024</footer></article>
-    <article class="tint" data-hl="Врач нашла причину в прикусе"><header><span>Прежняя клиника</span></header><p>После 35 лет зубы начали стачиваться. Врач нашла причину в прикусе, хотя улыбка выглядела ровной</p><footer>о враче Тиунова В. А. · декабрь 2024</footer></article>
+    <article class="tint" data-hl="прикус неправильный, поэтому зубы и стачиваются" data-full="Ни разу не была у ортодонта, но после 35 зубы стали сильно стачиваться. Попала на консультацию к Валерии Тиуновой. Вообще зубы у меня визуально не кривые и моя улыбка меня +- устраивала, но как оказалось, прикус неправильный, поэтому зубы и стачиваются. Диагностика, кстати, была бесплатная, что порадовало. Теперь буду думать на счет установки элайнеров здесь."><header><span>Прежняя клиника</span></header><p>…Вообще зубы у меня визуально не кривые и моя улыбка меня +- устраивала, но как оказалось, прикус неправильный, поэтому зубы и стачиваются. …</p><footer><button class="n14-o" type="button">Читать полностью</button>о враче Тиунова В. А. · декабрь 2024</footer></article>
     <article class="paper" data-hl="Результат его восхитил"><header><b>5,0</b><span>ПроДокторов</span></header><p>Два года исправлял прикус и стёртые зубы, а закончил лечение у этого врача. Результат его восхитил</p><footer>о враче Куря О. А. · декабрь 2023</footer></article>
     <article data-hl="Реставрация вышла незаметной"><header><b>5,0</b><span>ПроДокторов</span></header><p>Эрозия эмали на одиннадцати зубах. Реставрация вышла незаметной, а лечение разбили на этапы, чтобы было удобнее платить</p><footer>о враче Куря О. А. · апрель 2023</footer></article>
-    <article class="paper" data-hl="Врач предложила элайнеры"><header><span>Прежняя клиника</span></header><p>Ему говорили, что помогут только металлические брекеты. Врач предложила элайнеры, и чуть больше чем за год зубы выровнялись</p><footer>о враче Тиунова В. А. · март 2021</footer></article>
+    <article class="paper" data-hl="мне помогут элайнеры" data-full="Пришёл в эту клинику с проблемой скученности зубов в нижнем переднем ряду. До этого врач с госклиники говорил, что помогут только брекеты, причём ставить нужно исключительно металлические лигатурные конструкции. Мне этот вариант был сильно не по душе, поэтому решил проконсультироваться и у других специалистов. В «Star Smile» (кстати, первая консультация у них полностью бесплатная) я попал к врачу Тиуновой Валерии. Она сказала, что ситуация не настолько тяжёлая и мне помогут элайнеры. Этот вариант меня более, чем устроил, ведь носить капу намного удобнее и нет никакой боли или дискомфорта, как при брекетах. В моем случае понадобилось чуть больше года, и зубы выровнялись. Я очень довольный и всем рекомендую эту клинику!"><header><span>Прежняя клиника</span></header><p>…Она сказала, что ситуация не настолько тяжёлая и мне помогут элайнеры. Этот вариант меня более, чем устроил, ведь носить капу намного удобнее…</p><footer><button class="n14-o" type="button">Читать полностью</button>о враче Тиунова В. А. · март 2021</footer></article>
     <article class="tint" data-hl="не навязывали лишних процедур"><header><b>5,0</b><span>ПроДокторов</span></header><p>Боялась любых вмешательств. Благодарит, что ей не навязывали лишних процедур и всё сделали без боли</p><footer>о враче Куря О. А. · октябрь 2023</footer></article>
   </div></div>
   <div class="n14d-marq rev"><div>
     <article data-hl="Врач ни разу не упрекнула"><header><b>5,0</b><span>ПроДокторов</span></header><p>Пять лет не ходила к стоматологу и боялась осуждения. Врач ни разу не упрекнула и вылечила восемь зубов</p><footer>о враче Саитгареева А. З. · май 2025</footer></article>
     <article class="tint" data-hl="прямо сказала о рисках"><header><b>5,0</b><span>ПроДокторов</span></header><p>Врач разобрала с ним томографию, составила план и прямо сказала о рисках. Укол он не почувствовал</p><footer>о враче Саитгареева А. З. · январь 2026</footer></article>
-    <article class="paper" data-hl="Врач сразу всё нашла"><header><span>ГлавВрач</span></header><p>Пришёл с несколькими проблемами. Врач сразу всё нашла, подробно объяснила лечение, а результат его полностью устроил</p><footer>о враче Тиунова В. А. · январь 2024</footer></article>
+    <article class="paper" data-hl="доктор сразу выявила все недостатки" data-full="Прием у Тиуновой Валерии Андреевны прошел на высоком уровне. Она очень внимательная и профессиональная. Я пришел с проблемами в области зубов, и доктор сразу выявила все недостатки. Объяснила процесс лечения доступно и подробно. Атмосфера в кабинете спокойная, что помогло расслабиться. Результат лечения меня полностью устроил. В будущем планирую обращаться только к этому специалисту и рекомендую его другим."><header><span>ГлавВрач</span></header><p>…Я пришел с проблемами в области зубов, и доктор сразу выявила все недостатки. Объяснила процесс лечения доступно и подробно. …</p><footer><button class="n14-o" type="button">Читать полностью</button>о враче Тиунова В. А. · январь 2024</footer></article>
     <article data-hl="без боли вылечила кариес на пяти зубах"><header><b>5,0</b><span>ПроДокторов</span></header><p>Врач понятно объяснила картину и план, а потом без боли вылечила кариес на пяти зубах</p><footer>о враче Саитгареева А. З. · ноябрь 2026</footer></article>
     <article class="paper" data-hl="Новую пломбу не отличить от зуба"><header><b>5,0</b><span>ПроДокторов</span></header><p>Новую пломбу не отличить от зуба ни по форме, ни по цвету. После этого переделала у врача все старые</p><footer>о враче Саитгареева А. З. · март 2025</footer></article>
     <article class="tint" data-hl="результат превзошёл ожидания"><header><span>DOCTU</span></header><p>Поставили брекеты, и результат превзошёл ожидания. Пациент отмечает уважительное и честное отношение врача</p><footer>о враче Тиунова В. А. · май 2023</footer></article>
     <article data-hl="Восстановленный зуб не отличить от прежнего"><header><b>5,0</b><span>ПроДокторов</span></header><p>Скол переднего зуба после падения на тренировке. Восстановленный зуб не отличить от прежнего</p><footer>о враче Саитгареева А. З. · январь 2025</footer></article>
     <article class="tint" data-hl="страх ушёл в первые минуты"><header><b>5,0</b><span>ПроДокторов</span></header><p>Привела к врачу дочь, потом сына. Дети выходили с улыбкой, страх ушёл в первые минуты</p><footer>о враче Саитгареева А. З. · февраль 2025</footer></article>
-    <article class="paper" data-hl="развеяла сомнения"><header><span>Прежняя клиника</span></header><p>Благодарит за подробную консультацию: врач ответила на все вопросы и развеяла сомнения</p><footer>о враче Тиунова В. А. · май 2021</footer></article>
+    <article class="paper" data-hl="ответы на все мои вопросы и сомнения"><header><span>Прежняя клиника</span></header><p>Спасибо за внимание и профессиональную консультацию, ответы на все мои вопросы и сомнения врачу-ортодонту Тиуновой Валерии Андреевне. Рекомендую обратиться к ней за консультацией и лечением.</p><footer>о враче Тиунова В. А. · май 2021</footer></article>
     <article data-hl="рассказывала о каждом шаге"><header><b>5,0</b><span>ПроДокторов</span></header><p>Сложное перелечивание каналов. Врач работала тщательно и рассказывала о каждом шаге</p><footer>о враче Саитгареева А. З. · май 2025</footer></article>
   </div></div>
 </div>
@@ -1354,17 +1363,21 @@ function loop(){tk=false;S.forEach(function(o){
 function req(){if(!tk){tk=true;requestAnimationFrame(loop)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('orientationchange',req);req();})();
 (function(){var m=document.querySelectorAll('.n14d-marq');if(!m.length)return;
-m.forEach(function(x){var t=x.firstElementChild,c=t.cloneNode(true),tm=0;c.setAttribute('aria-hidden','true');x.appendChild(c);
+m.forEach(function(x){var t=x.firstElementChild,c=t.cloneNode(true),tm=0;c.setAttribute('aria-hidden','true');[].forEach.call(c.querySelectorAll('button'),function(b){b.tabIndex=-1});x.appendChild(c);
 });
+/* полный текст отзыва: окно по кнопке «Читать полностью» */
+var W=null;window.__otz=function(t,by){if(!W){W=document.createElement('dialog');W.className='n14-w';W.setAttribute('aria-label','Отзыв полностью');W.innerHTML='<p></p><small></small><button type="button">Закрыть</button>';document.body.appendChild(W);W.addEventListener('click',function(e){if(e.target===W||e.target.tagName==='BUTTON')W.close()})}
+  W.querySelector('p').textContent='«'+t+'»';W.querySelector('small').textContent=by;W.showModal();W.scrollTop=0};
+m.forEach(function(x){x.addEventListener('click',function(e){var b=e.target.closest('.n14-o');if(!b)return;var a=b.closest('article');window.__otz(a.getAttribute('data-full'),a.querySelector('header span').textContent+' · '+a.querySelector('footer').lastChild.textContent)})});
 /* телефон: колода отзывов (вариант A); данные берём из карточек десктопа, ключевая фраза в data-hl */
 var M=document.querySelector('.n14m');if(!M)return;
 var AV={'Куря':['assets/w/d-av-kurya-256.webp','Куря О. А.'],'Саитгареева':['assets/w/d-av-saitgareeva-256.webp','Саитгареева А. З.'],'Тиунова':['assets/w/d-av-tiunova-256.webp','Тиунова В. А.']};
 function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var rows=[].slice.call(document.querySelectorAll('.n14d-marq>div:not([aria-hidden])')).map(function(d){return [].slice.call(d.children)});
 var R=[];for(var k=0;k<Math.max(rows[0].length,rows[1]?rows[1].length:0);k++)rows.forEach(function(r){if(r[k])R.push(r[k])});
-R=R.map(function(a){var t=a.querySelector('p').textContent.trim(),hl=a.getAttribute('data-hl')||'',f=a.querySelector('footer').textContent,mm=f.match(/о враче\s+(\S+)/),doc=mm?mm[1]:'',dt=(f.split('·')[1]||'').trim(),src=a.querySelector('header span').textContent.trim(),rt=a.querySelector('header b');
+R=R.map(function(a){var t=a.querySelector('p').textContent.trim(),hl=a.getAttribute('data-hl')||'',f=a.querySelector('footer').lastChild.textContent,mm=f.match(/о враче\s+(\S+)/),doc=mm?mm[1]:'',dt=(f.split('·')[1]||'').trim(),src=a.querySelector('header span').textContent.trim(),rt=a.querySelector('header b');
   var q=esc(t);if(hl){var e=esc(hl);q=q.replace(e,'<em>'+e+'</em>')}
-  return {q:q,doc:doc,dt:dt,src:src,rt:rt?rt.textContent.trim():''}});
+  return {q:q,full:a.getAttribute('data-full')||'',doc:doc,dt:dt,src:src,rt:rt?rt.textContent.trim():''}});
 function meta(r){return esc(r.src)+(r.rt?' · '+esc(r.rt):'')+(r.dt?' · '+esc(r.dt):'')}
 function by(r){var a=AV[r.doc]||['',r.doc];return '<div class="n14m-by"><img class="n14m-av" src="'+a[0]+'" alt="" loading="lazy"><span><b>'+esc(a[1])+'</b><small>'+meta(r)+'</small></span></div>'}
 function inView(el){var b=el.getBoundingClientRect();return b.bottom>innerHeight*.2&&b.top<innerHeight*.8&&b.width>0}
@@ -1373,7 +1386,7 @@ function idle(){return Date.now()-touchedAt>6000&&!document.hidden}
 
 /* колода: верхнюю карточку смахивают пальцем или кнопкой «Следующий», под ней видны края следующих; сама сменяется раз в 6 секунд */
 var A=document.createElement('div');A.className='n14m-A';
-A.innerHTML='<div class="rA-st">'+R.map(function(r){return '<figure class="rA-c"><blockquote>«'+r.q+'»</blockquote><figcaption>'+by(r)+'</figcaption></figure>'}).join('')+'</div><div class="rA-ft"><p>Смахните отзыв, чтобы прочитать следующий</p><button type="button" class="n14m-btn rA-nx">Следующий</button></div>';
+A.innerHTML='<div class="rA-st">'+R.map(function(r){return '<figure class="rA-c"><blockquote>«'+r.q+'»'+(r.full?'<button class="n14-o" type="button">Читать полностью</button>':'')+'</blockquote><figcaption>'+by(r)+'</figcaption></figure>'}).join('')+'</div><div class="rA-ft"><p>Смахните отзыв, чтобы прочитать следующий</p><button type="button" class="n14m-btn rA-nx">Следующий</button></div>';
 var st=A.querySelector('.rA-st'),cs=[].slice.call(st.children),ord=cs.map(function(c,i){return i}),busy=false;
 function pos(c,k){var q=Math.min(k,3);c.style.transform='translate3d(0,'+(q*13)+'px,0) scale('+(1-q*.05)+')';c.style.opacity=k<3?'1':'0';c.style.pointerEvents=k?'none':''}
 function lay(){ord.forEach(function(ci,k){var c=cs[ci];c.style.zIndex=100-k;pos(c,k);c.setAttribute('aria-hidden',k?'true':'false')})}
@@ -1382,6 +1395,7 @@ function fly(dir){if(busy)return;busy=true;var c=cs[ord[0]];c.classList.remove('
   setTimeout(function(){ord.push(ord.shift());c.style.transition='none';lay();c.offsetWidth;c.style.transition='';busy=false},430)}
 lay();
 A.querySelector('.rA-nx').addEventListener('click',function(){touchedAt=Date.now();fly(-1)});
+cs.forEach(function(c,i){var b=c.querySelector('.n14-o');if(b)b.addEventListener('click',function(){touchedAt=Date.now()+6e4;window.__otz(R[i].full,R[i].src+' · о враче '+R[i].doc+' · '+R[i].dt)})});
 var sx=0,sy=0,dx=0,lk=null;
 st.addEventListener('touchstart',function(e){if(busy)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;lk=null},{passive:true});
 st.addEventListener('touchmove',function(e){if(busy)return;var mx=e.touches[0].clientX-sx,my=e.touches[0].clientY-sy;if(lk===null&&(Math.abs(mx)>6||Math.abs(my)>6))lk=Math.abs(mx)>Math.abs(my);if(!lk)return;e.preventDefault();dx=mx;var c=cs[ord[0]];c.classList.add('drag');c.style.transform='translate3d('+dx+'px,0,0) rotate('+(dx*.05)+'deg)'},{passive:false});
