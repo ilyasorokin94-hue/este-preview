@@ -37,6 +37,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:20p
 body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Century Gothic','Futura','Trebuchet MS',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .fr{container:mk/inline-size;position:relative}
 .page{max-width:1920px;margin-inline:auto}
+/* шире 1920 фактура тёмного фона продолжается до краёв экрана */
+@media (min-width:1921px){body{background:var(--bg) var(--grain)}}
 
 /* Основа макетов: токены и типографика текущей главной , размеры от ширины рамки (cqi) */
 :root{
