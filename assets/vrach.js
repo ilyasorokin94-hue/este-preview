@@ -37,6 +37,12 @@ $$('[data-msw]').forEach(function(sc){var it=[].slice.call(sc.children);if(it.le
 /* Строка времени проводится, когда секция входит в экран */
 $$('.dr-e').forEach(function(e){if(!('IntersectionObserver' in window)){e.classList.add('in');return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -25% 0px'}).observe(e)});
 
+/* Телефон: линия образования заполняется при листании, точка загорается, когда линия до неё дошла */
+$$('.dr-e-l').forEach(function(o){var L=$$('li',o),k=false,R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function f(){k=false;var r=o.getBoundingClientRect(),m=innerHeight*.64;o.style.setProperty('--p',R?1:Math.max(0,Math.min(1,(m-r.top-10)/(r.height-18))).toFixed(4));L.forEach(function(e){e.classList.toggle('on',R||e.getBoundingClientRect().top+17<=m)})}
+  function q(){if(!k){k=true;requestAnimationFrame(f)}}
+  addEventListener('scroll',q,{passive:true});addEventListener('resize',q);f()});
+
 /* Плавающие кнопки: после первого экрана, прячутся над текстом, кнопками, блоком записи и подвалом (логика главной) */
 var up=$('#fl-up'),tg=$('#fl-tg'),zap=$('#zapis-k-vrachu'),tk=false,items=[],at=-1e4,back=0;if(!up||!tg)return;
 function onScroll(){tk=false;var past=scrollY>innerHeight*.8&&!(zap&&zap.getBoundingClientRect().top<innerHeight*.75);put(tg,past);put(up,past)}
