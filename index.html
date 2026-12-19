@@ -10,8 +10,8 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/w/hero-poster-1600.webp" media="(min-width: 701px), (orientation: landscape)">
-<link rel="preload" as="image" href="assets/hero-poster-m.webp" media="(max-width: 700px) and (orientation: portrait)">
+<link rel="preload" as="image" href="assets/w/hero-start-1600.webp" fetchpriority="high" media="(min-width: 701px), (orientation: landscape)">
+<link rel="preload" as="image" href="assets/hero-start-m.webp" fetchpriority="high" media="(max-width: 700px) and (orientation: portrait)">
 <style>
 img{height:auto}
 
@@ -865,7 +865,7 @@ html.mn-open .sc{visibility:hidden}
 <main class="page" id="main">
 <section class="fr" id="top" aria-label="Первый экран"><div class="mk flush">
   <div class="hero">
-    <video class="hero-vid" poster="assets/w/hero-poster-1600.webp" autoplay muted loop playsinline preload="auto" aria-label="Улыбающаяся девушка с брекетами"><source src="assets/hero-m.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)"><source src="assets/hero-1080.mp4" type="video/mp4"></video><script>(function(){var v=document.currentScript.previousElementSibling;if(!v||v.tagName!=="VIDEO")return;if(matchMedia("(max-width: 700px) and (orientation: portrait)").matches)v.poster="assets/hero-poster-m.webp";var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||""))){v.removeAttribute("autoplay");[].slice.call(v.querySelectorAll("source")).forEach(function(s){s.remove()});v.load()}})();</script>
+    <video class="hero-vid" autoplay muted loop playsinline preload="auto" aria-label="Улыбающаяся девушка с брекетами"><source src="assets/hero-m-av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(max-width: 700px) and (orientation: portrait)"><source src="assets/hero-m-h264.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)"><source src="assets/hero-d-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'><source src="assets/hero-d-h264.mp4" type="video/mp4"></video><script>(function(){var v=document.currentScript.previousElementSibling;if(!v||v.tagName!=="VIDEO")return;v.poster=matchMedia("(max-width: 700px) and (orientation: portrait)").matches?"assets/hero-start-m.webp":"assets/w/hero-start-1600.webp";var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||""))){v.removeAttribute("autoplay");[].slice.call(v.querySelectorAll("source")).forEach(function(s){s.remove()});v.load()}})();</script>
     <div class="hero-row"><div class="hero-copy">
       <h1>Стоматология эстетики<br>ÉSTÉ Glow в Москве</h1>
       <p>Будущую улыбку показываем на 3D-модели и примеряем во рту до начала лечения</p>
@@ -1178,7 +1178,7 @@ addEventListener('resize',function(){if(!mn.hidden&&!mb.offsetParent)menu(false)
      Safari и все браузеры на iOS проигрывают mp4 в <img> как анимацию, без кнопки и без касания */
   var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
   function swap(v){if(!ios||v.dataset.sw||!v.parentNode)return;v.dataset.sw=1;var im=new Image();im.className=v.className+' as-img';im.alt=v.getAttribute('aria-label')||'';im.decoding='async';
-    im.onload=function(){if(v.paused&&v.parentNode)v.parentNode.replaceChild(im,v)};im.src=v.currentSrc||v.getAttribute('src')}
+    im.onload=function(){if(v.paused&&v.parentNode)v.parentNode.replaceChild(im,v)};im.src=(v.currentSrc||v.getAttribute('src')||'').replace('-av1.','-h264.')}
   function kick(){vs.forEach(function(v){if(!v.parentNode)return;v.muted=true;v.defaultMuted=true;if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError')swap(v)})}})}
   setTimeout(function(){vs.forEach(function(v){if(v.paused&&v.parentNode)swap(v)})},1800);
   /* на телефоне идёт вертикальный ролик, его кадр ставим по центру */
