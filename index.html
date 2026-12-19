@@ -667,16 +667,16 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
 /* кнопка звонка: тёплый золотой круг с тёмной трубкой, видна и на тёмном, и на светлом фоне; раз в несколько секунд трубка «звонит» */
 @keyframes fl-ring{0%,100%{box-shadow:0 0 0 0 rgba(243,221,176,.55),0 12px 26px -8px rgba(0,0,0,.55)}70%{box-shadow:0 0 0 16px rgba(243,221,176,0),0 12px 26px -8px rgba(0,0,0,.55)}}
 @keyframes fl-shake{0%,62%,100%{transform:none}65%,71%,77%{transform:rotate(-14deg)}68%,74%{transform:rotate(14deg)}}
-.fl-tg{position:fixed;z-index:39;right:max(clamp(16px,2.15vw,36px),calc(env(safe-area-inset-right,0px) + 14px));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;align-items:center;height:clamp(56px,4.4vw,64px);min-width:clamp(56px,4.4vw,64px);padding:0;border-radius:999px;background:linear-gradient(145deg,#f6e3bb,#d9b47c);color:#2a1f19;border:1px solid rgba(42,31,25,.35);animation:fl-ring 2.8s ease-out infinite;opacity:0;pointer-events:none;transition:opacity .3s,background .3s}
+.fl-tg{position:fixed;z-index:39;right:max(clamp(16px,2.15vw,36px),calc(env(safe-area-inset-right,0px) + 14px));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;align-items:center;height:clamp(56px,4.4vw,64px);min-width:clamp(56px,4.4vw,64px);padding:0;border-radius:999px;background:linear-gradient(145deg,#f6e3bb,#d9b47c);color:#2a1f19;border:1px solid rgba(42,31,25,.35);animation:fl-ring 2.8s ease-out infinite;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,background .3s,visibility 0s .3s}
 #fl-tg,#fl-tg:hover{color:#2a1f19}
 .fl-tg i{flex:none;display:grid;place-items:center;width:clamp(54px,4.3vw,62px);height:100%;font-style:normal}
 .fl-tg svg{width:23px;height:23px;fill:currentColor;animation:fl-shake 4.5s ease-in-out infinite;transform-origin:50% 60%}
 .fl-tg span{max-width:0;overflow:hidden;white-space:nowrap;font:400 15px/1 var(--sans);letter-spacing:.04em;transition:max-width .4s ease,padding .4s ease}
 @media (hover:hover){.fl-tg:hover span,.fl-tg:focus-visible span{max-width:220px;padding-right:24px}.fl-tg:hover{background:linear-gradient(145deg,#f9ead0,#e2c08a)}}
-.fl-up{position:fixed;z-index:39;right:calc(max(clamp(16px,2.15vw,36px),calc(env(safe-area-inset-right,0px) + 14px)) + (clamp(56px,4.4vw,64px) - clamp(40px,3vw,46px))/2);bottom:calc(env(safe-area-inset-bottom,0px) + 22px + clamp(56px,4.4vw,64px) + 14px);display:grid;place-items:center;width:clamp(40px,3vw,46px);aspect-ratio:1;border-radius:50%;background:var(--bg-deep);border:1px solid var(--glow);color:var(--glow);box-shadow:0 8px 22px -8px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s,background .3s,color .3s}
+.fl-up{position:fixed;z-index:39;right:calc(max(clamp(16px,2.15vw,36px),calc(env(safe-area-inset-right,0px) + 14px)) + (clamp(56px,4.4vw,64px) - clamp(40px,3vw,46px))/2);bottom:calc(env(safe-area-inset-bottom,0px) + 22px + clamp(56px,4.4vw,64px) + 14px);display:grid;place-items:center;width:clamp(40px,3vw,46px);aspect-ratio:1;border-radius:50%;background:var(--bg-deep);border:1px solid var(--glow);color:var(--glow);box-shadow:0 8px 22px -8px rgba(0,0,0,.55);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,background .3s,color .3s,visibility 0s .3s}
 .fl-up:hover{background:var(--glow);color:var(--ink)}
 .fl-up svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
-.fl-up.show,.fl-tg.show{opacity:1;pointer-events:auto}
+.fl-up.show,.fl-tg.show{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
 .ui a,.ui button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (max-width:820px){
   html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
@@ -1326,14 +1326,14 @@ addEventListener('resize',function(){if(!mn.hidden&&!mb.offsetParent)menu(false)
     }
   });
 
-  /* Плавающие кнопки появляются после первого экрана */
-  var up=$('#fl-up'), tg=$('#fl-tg'), ticking=false;
-  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8;up.classList.toggle('show',past);tg.classList.toggle('show',past&&!under())}
+  /* Плавающие кнопки появляются после первого экрана и уходят, когда в экран входит строка с лицензией: они её закрывали (Илья 19.12) */
+  var up=$('#fl-up'), tg=$('#fl-tg'), lg=$('.n20d .lg'), ticking=false;
+  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8&&!(lg&&lg.getBoundingClientRect().top<window.innerHeight);up.classList.toggle('show',past);tg.classList.toggle('show',past&&!under())}
   /* Кнопка звонка прячется, пока под ней стрелка карусели, «+» вопроса или другая кнопка */
   function under(){var r=tg.getBoundingClientRect();if(!r.width)return false;var pts=[[.5,.5],[0,.5],[1,.5],[.5,0],[.5,1],[.12,.12],[.88,.12],[.12,.88],[.88,.88]];
     for(var i=0;i<pts.length;i++){var es=d.elementsFromPoint(r.left-6+(r.width+12)*pts[i][0],r.top-6+(r.height+12)*pts[i][1]);
       for(var j=0;j<es.length;j++){var e=es[j];if(e===tg||tg.contains(e))continue;var c=e.closest('button,summary,[role=button],input,select,textarea,.faq-q');if(c&&!c.closest('#fl-tg'))return true;break}}return false}
-  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  ['scroll','resize'].forEach(function(n){window.addEventListener(n,function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true})});
   onScroll();
 
 })();
