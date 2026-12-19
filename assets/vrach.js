@@ -1,0 +1,49 @@
+/* Страница врача: запись, случаи «до/после», отзывы, точки лент, плавающие кнопки */
+(function(){
+var d=document,root=d.documentElement,$=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
+root.classList.add('ok-js');
+
+/* Окно записи */
+var zp=$('#zapis'),last=null;
+function zpClose(){if(zp.hidden)return;zp.hidden=true;d.body.style.overflow='';if(last&&last.focus)last.focus({preventScroll:true})}
+if(zp){d.addEventListener('click',function(e){var t=e.target.closest('.js-zapis');if(!t)return;e.preventDefault();last=t;zp.hidden=false;d.body.style.overflow='hidden';var x=$('.zp-x',zp);setTimeout(function(){x.focus({preventScroll:true})},30)});
+  zp.addEventListener('click',function(e){if(e.target===zp||e.target.closest('.zp-x'))zpClose();else if(e.target.closest('.zp-b a'))setTimeout(zpClose,400)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')zpClose()})}
+
+/* Случаи: лента листается пальцем, стрелками и списком слева */
+$$('.dr-w').forEach(function(w){var tr=$('.dr-tr',w),C=$$('.dr-c',tr),L=$$('ol button',w),B=$$('.dr-nav button',w),n=$('.dr-nav b',w),cur=0,q=0;
+  function x(i){return C[i].offsetLeft-C[0].offsetLeft}
+  function mark(i){cur=i;n.textContent=i+1;B[0].disabled=!i;B[1].disabled=i===C.length-1;L.forEach(function(b,k){b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+  function go(i){i=Math.max(0,Math.min(C.length-1,i));tr.scrollTo({left:x(i),behavior:Math.abs(i-cur)>1||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});mark(i)}
+  tr.addEventListener('scroll',function(){clearTimeout(q);q=setTimeout(function(){var b=0;C.forEach(function(c,i){if(Math.abs(x(i)-tr.scrollLeft)<Math.abs(x(b)-tr.scrollLeft))b=i});if(tr.scrollLeft>tr.scrollWidth-tr.clientWidth-4)b=C.length-1;mark(b)},90)},{passive:true});
+  addEventListener('resize',function(){tr.scrollTo({left:x(cur),behavior:'instant'})});
+  B[0].addEventListener('click',function(){go(cur-1)});B[1].addEventListener('click',function(){go(cur+1)});
+  L.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+  C.forEach(function(c){var v=$$('.dr-v',c),t=$$('.dr-ch button',c);t.forEach(function(b,k){b.addEventListener('click',function(){v.forEach(function(e,j){e.hidden=j!==k});t.forEach(function(e,j){e.setAttribute('aria-pressed',String(j===k))})})})});
+  mark(0)});
+
+/* Отзыв полностью */
+var W=null;
+function otz(t,by){if(!W){W=d.createElement('dialog');W.className='n14-w';W.setAttribute('aria-label','Отзыв полностью');W.innerHTML='<div class="n14-t" tabindex="0"></div><small></small><button type="button">Закрыть</button>';d.body.appendChild(W);W.addEventListener('click',function(e){if(e.target===W||e.target.tagName==='BUTTON')W.close()})}
+  var T=W.firstChild;T.textContent='';('«'+t+'»').replace(/^«# (.*)\n/,'# $1\n«').split('\n').forEach(function(s){var e=d.createElement(s.slice(0,2)==='# '?'h3':'p');e.textContent=s.replace(/^# /,'');T.appendChild(e)});$('small',W).textContent=by;W.showModal();T.scrollTop=0}
+d.addEventListener('click',function(e){var b=e.target.closest('.dr-o-b');if(!b)return;var a=b.closest('article');otz(a.getAttribute('data-full'),$('footer span',a).textContent)});
+
+/* Точки под лентами на телефоне, как на главной */
+$$('[data-msw]').forEach(function(sc){var it=[].slice.call(sc.children);if(it.length<2)return;var bar=d.createElement('div');bar.className='mdots';bar.setAttribute('aria-hidden','true');
+  var D=it.map(function(){return bar.appendChild(d.createElement('i'))}),h=d.createElement('span'),tk=false;h.innerHTML='листайте<svg viewBox="0 0 24 10"><path d="M0 5h22M18 1l4 4-4 4"/></svg>';bar.appendChild(h);sc.insertAdjacentElement('afterend',bar);
+  function upd(){tk=false;var r=sc.getBoundingClientRect(),p=parseFloat(getComputedStyle(sc).scrollPaddingLeft)||0,b=0,bd=1e9;if(sc.scrollLeft>2&&sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-2)b=it.length-1;else it.forEach(function(e,i){var x=Math.abs(e.getBoundingClientRect().left-r.left-p);if(x<bd){bd=x;b=i}});D.forEach(function(x,i){x.classList.toggle('on',i===b)});if(sc.scrollLeft>12)bar.classList.add('used')}
+  sc.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()});
+
+/* Строка времени проводится, когда секция входит в экран */
+$$('.dr-e').forEach(function(e){if(!('IntersectionObserver' in window)){e.classList.add('in');return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -25% 0px'}).observe(e)});
+
+/* Плавающие кнопки: после первого экрана, прячутся над текстом, кнопками, блоком записи и подвалом (логика главной) */
+var up=$('#fl-up'),tg=$('#fl-tg'),zap=$('#zapis-k-vrachu'),tk=false,items=[],at=-1e4,back=0;if(!up||!tg)return;
+function onScroll(){tk=false;var past=scrollY>innerHeight*.8&&!(zap&&zap.getBoundingClientRect().top<innerHeight*.75);put(tg,past);put(up,past)}
+function collect(){at=performance.now();items=[];var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT),n,p;while(n=w.nextNode()){p=n.parentElement;if(/\S/.test(n.data)&&!p.closest('script,style,svg,.hd,.mn,.zp,.fl-tg,.fl-up'))items.push([p,n])}$$('a,button,summary').forEach(function(e){if(!e.closest('.hd,.mn,.zp,.fl-tg,.fl-up'))items.push([e])})}
+function under(b){var r=b.getBoundingClientRect();if(!r.width)return false;if(performance.now()-at>1500)collect();var R=r.height/2+8,x=r.right-r.height/2,y=r.top+r.height/2,g=d.createRange();
+  function hit(q){var X=Math.max(q.left,Math.min(x,q.right))-x,Y=Math.max(q.top,Math.min(y,q.bottom))-y;return q.width>0&&q.height>0&&X*X+Y*Y<R*R}
+  return items.some(function(t){var e=t[0];if(!hit(e.getBoundingClientRect()))return false;if(t[1]){g.selectNodeContents(t[1]);if(![].some.call(g.getClientRects(),hit))return false}return !e.checkVisibility||e.checkVisibility({opacityProperty:true,visibilityProperty:true})})}
+function put(b,past){var ok=past&&(b.matches(':focus-visible')||!under(b)),now=performance.now();if(!ok){b.free=0;b.classList.remove('show')}else if(!b.classList.contains('show')){if(!b.free)b.free=now;if(now-b.free>=160)b.classList.add('show');else{clearTimeout(back);back=setTimeout(onScroll,170)}}}
+['scroll','resize'].forEach(function(n){addEventListener(n,function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true})});onScroll();setInterval(function(){if(!d.hidden)onScroll()},600);
+})();
