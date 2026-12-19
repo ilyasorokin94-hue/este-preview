@@ -1296,13 +1296,23 @@ addEventListener('resize',function(){if(!mn.hidden&&!mb.offsetParent)menu(false)
 
   /* Плавающие кнопки появляются после первого экрана и уходят, когда в экран входит строка с лицензией: они её закрывали (Илья 19.12) */
   var up=$('#fl-up'), tg=$('#fl-tg'), lg=$('.n20d .lg'), ticking=false;
-  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8&&!(lg&&lg.getBoundingClientRect().top<window.innerHeight);up.classList.toggle('show',past);tg.classList.toggle('show',past&&!under())}
-  /* Кнопка звонка прячется, пока под ней стрелка карусели, «+» вопроса или другая кнопка */
-  function under(){var r=tg.getBoundingClientRect();if(!r.width)return false;var pts=[[.5,.5],[0,.5],[1,.5],[.5,0],[.5,1],[.12,.12],[.88,.12],[.12,.88],[.88,.88]];
-    for(var i=0;i<pts.length;i++){var es=d.elementsFromPoint(r.left-6+(r.width+12)*pts[i][0],r.top-6+(r.height+12)*pts[i][1]);
-      for(var j=0;j<es.length;j++){var e=es[j];if(e===tg||tg.contains(e))continue;var c=e.closest('button,summary,[role=button],input,select,textarea,.faq-q');if(c&&!c.closest('#fl-tg'))return true;break}}return false}
+  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8&&!(lg&&lg.getBoundingClientRect().top<window.innerHeight);put(tg,past);put(up,past)}
+  /* Обе кнопки уступают место: прячутся, пока под ними текст, карточка условий, ссылка или другая кнопка, и возвращаются на свободном месте. На фото они остаются */
+  var items=[], at=-1e4, back=0;
+  function collect(){at=performance.now();items=[];var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT),n,p;
+    while(n=w.nextNode()){p=n.parentElement;if(/\S/.test(n.data)&&!p.closest('script,style,svg,.hd,.mn,.zp,.mtb,.fl-tg,.fl-up'))items.push([p,n])}
+    $$('a:not(.u0-c),button,summary,input,select,textarea,.r10g>div').forEach(function(e){if(!e.closest('.hd,.mn,.zp,.mtb,.fl-tg,.fl-up'))items.push([e])})}
+  function under(b){var r=b.getBoundingClientRect();if(!r.width)return false;if(performance.now()-at>1500)collect();
+    var R=r.height/2+8,x=r.right-r.height/2,y=r.top+r.height/2,g=d.createRange();
+    function hit(q){var X=Math.max(q.left,Math.min(x,q.right))-x,Y=Math.max(q.top,Math.min(y,q.bottom))-y;return q.width>0&&q.height>0&&X*X+Y*Y<R*R}
+    return items.some(function(t){var e=t[0];if(!hit(e.getBoundingClientRect()))return false;
+      if(t[1]){g.selectNodeContents(t[1]);if(![].some.call(g.getClientRects(),hit))return false}
+      return !e.checkVisibility||e.checkVisibility({opacityProperty:true,visibilityProperty:true})})}
+  function put(b,past){var ok=past&&(b.matches(':focus-visible')||!under(b)),now=performance.now();
+    if(!ok){b.free=0;b.classList.remove('show')}
+    else if(!b.classList.contains('show')){if(!b.free)b.free=now;if(now-b.free>=160)b.classList.add('show');else{clearTimeout(back);back=setTimeout(onScroll,170)}}}
   ['scroll','resize'].forEach(function(n){window.addEventListener(n,function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true})});
-  onScroll();
+  onScroll();setInterval(function(){if(!d.hidden)onScroll()},600);
 
 })();
 (function(){var B=[].slice.call(document.querySelectorAll('.bv')),q=0;if(!B.length)return;
