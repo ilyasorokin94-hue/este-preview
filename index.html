@@ -88,43 +88,19 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 .hero{position:relative;height:max(540px,min(calc(100svh - var(--bar,0px)),1200px));overflow:hidden;isolation:isolate;border-radius:0 0 clamp(22px,2.8cqi,40px) clamp(22px,2.8cqi,40px);background:#1d1511}
 .hero-vid{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-position:58% 28%}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,21,17,.46),transparent 20%),linear-gradient(0deg,rgba(29,21,17,.8),rgba(29,21,17,.3) 36%,transparent 58%),linear-gradient(90deg,rgba(29,21,17,.3),transparent 46%)}
-.h-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(14px,1.5cqi,22px) var(--pad)}
-.h-brand svg{height:clamp(64px,6.4cqi,100px);width:auto;display:block}
-.h-top{align-items:flex-start}
-.h-top>.h-nav,.h-top>.h-acts{margin-top:clamp(12px,1.3cqi,20px)}
-.h-nav{display:flex;align-items:center;gap:clamp(18px,2.5cqi,56px);font:500 clamp(12.5px,.88cqi,15px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
-.h-nav a{padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1px no-repeat;transition:background-size .35s}
-.h-nav a:hover{background-size:100% 1px}
-.h-acts{display:flex;align-items:center;gap:clamp(8px,.8cqi,14px)}
-.h-tel{font:500 clamp(12px,.86cqi,15px)/1 var(--sans);letter-spacing:.11em;white-space:nowrap;margin-right:clamp(4px,.6cqi,12px)}
-.h-cta{display:inline-flex;align-items:center;height:clamp(40px,3.1cqi,58px);padding:0 clamp(18px,1.9cqi,36px);border-radius:999px;background:var(--paper-hi);color:var(--ink);font:500 clamp(12.5px,.88cqi,15px)/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:background .3s}
-.h-cta:hover{background:var(--tint)}
-.mk .h-tg{width:clamp(48px,3.9cqi,74px);height:clamp(40px,3.1cqi,58px);aspect-ratio:auto;border-radius:999px;background:rgba(235,224,208,.26);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.mk .h-tg .ic,.mk .h-only-m .ic{width:clamp(15px,1.2cqi,21px);height:clamp(15px,1.2cqi,21px)}
-.h-menu{display:none;align-items:center;height:clamp(34px,2.6cqi,40px);padding:0 clamp(16px,1.5cqi,22px);border-radius:999px;background:rgba(235,224,208,.16);font:300 clamp(12px,.9cqi,14px)/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
-.mk .h-only-m{display:none}
 .hero-row{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--pad) clamp(22px,3cqi,46px)}
 .hero-copy{min-width:0}
 .hero h1{font:300 clamp(29px,4cqi,66px)/1.1 var(--sans);letter-spacing:.03em;text-transform:uppercase}
 .hero-copy p{margin-top:clamp(12px,1.3cqi,20px);max-width:25em;font-size:clamp(13.5px,1.02cqi,16px);line-height:1.42}
 .hero-btn{display:inline-flex;align-items:center;justify-content:center;height:clamp(50px,4.5cqi,66px);padding:0 clamp(26px,2.7cqi,42px);margin-top:clamp(20px,2.4cqi,38px);border-radius:999px;background:var(--tint);color:var(--ink);font:500 clamp(11.5px,.86cqi,13px)/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transition:background .3s}
 .hero-btn:hover{background:var(--glow)}
-@container mk (max-width:1100px){.h-nav{display:none}.h-menu{display:inline-flex}}
 @container mk (max-width:720px){
-  .h-tel,.h-cta{display:none}
-  .mk .h-only-m{display:grid}
-  .mk .h-only-m,.mk .h-tg{width:40px}
-  .mk .h-tg{height:auto;aspect-ratio:1;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(235,224,208,.16)}
   .hero-vid{object-position:66% 30%}
   .hero::after{background:linear-gradient(180deg,rgba(29,21,17,.5),transparent 18%),linear-gradient(0deg,rgba(29,21,17,.92),rgba(29,21,17,.62) 40%,rgba(29,21,17,.2) 58%,transparent 70%)}
   .hero-row{flex-direction:column;align-items:stretch;justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
   .hero h1{font-size:clamp(27px,8cqi,34px)}
   .hero-copy p{font-size:15px}
   .hero-btn{height:54px;font-size:12.5px}
-  .h-menu{height:40px;padding:0 18px;font-size:12.5px}
-  .h-brand svg{height:58px}
-  .h-top{align-items:center}
-  .h-top>.h-nav,.h-top>.h-acts{margin-top:0}
   .hero-btn{width:100%}
 }
 
@@ -219,9 +195,6 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 /* Планшет и телефон боком: раскладка как на компьютере, но кнопки под палец */
 @media (pointer:coarse){
   .mk .arrows .rnd{width:44px}
-  .h-menu{height:44px}
-  .h-tel{padding:16px 0}
-  .h-nav a{padding:16px 0}
 }
 
 .mk .pill:not(:has(i)){justify-content:center;padding:0 clamp(22px,2cqi,32px)}
@@ -671,7 +644,6 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
 .ui a{color:inherit;text-decoration:none}
 .ui svg{display:block}
 .ui :focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-.btn-menu{display:inline-flex;align-items:center;height:clamp(34px,2.6vw,40px);padding:0 clamp(16px,1.5vw,22px);border-radius:999px;background:rgba(235,224,208,.16);color:var(--on);font:300 clamp(12px,.9vw,14px)/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;transition:background .3s}
 /* кнопка звонка: тёплый золотой круг с тёмной трубкой, видна и на тёмном, и на светлом фоне; раз в несколько секунд трубка «звонит» */
 @keyframes fl-ring{0%,100%{box-shadow:0 0 0 0 rgba(243,221,176,.55),0 12px 26px -8px rgba(0,0,0,.55)}70%{box-shadow:0 0 0 16px rgba(243,221,176,0),0 12px 26px -8px rgba(0,0,0,.55)}}
 @keyframes fl-shake{0%,62%,100%{transform:none}65%,71%,77%{transform:rotate(-14deg)}68%,74%{transform:rotate(14deg)}}
@@ -685,18 +657,9 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
 .fl-up:hover{background:var(--glow);color:var(--ink)}
 .fl-up svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
 .fl-up.show,.fl-tg.show{opacity:1;pointer-events:auto}
-.m-bar{display:none}
 .ui a,.ui button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (max-width:820px){
-  /* Телефон: закреплённая шапка с логотипом, звонком и меню */
-  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 68px)}
-  .m-bar{position:fixed;z-index:40;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:rgba(42,33,28,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(235,224,208,.12);color:var(--on);transform:translateY(-105%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
-  .m-bar.show{transform:none;visibility:visible;transition:transform .35s}
-  .m-brand{display:flex;align-items:center;height:40px;margin-right:auto}
-  .m-brand svg{height:22px;width:auto;fill:currentColor}
-  .m-rnd{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(235,224,208,.16)}
-  .m-rnd svg{width:16px;height:16px;fill:currentColor}
-  .ui .m-bar .btn-menu{height:40px;padding:0 18px;font-size:12.5px;background:rgba(235,224,208,.16)}
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
   .fl-tg{height:58px;min-width:58px}.fl-tg i{width:56px}.fl-up{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fl-tg,.fl-tg svg{animation:none}}
@@ -720,34 +683,7 @@ img.hero-vid{object-fit:cover}
 @media (prefers-reduced-motion:reduce){.k13d-tr{transition:none}}
 </style>
 <style>
-#mn{--cream:#f4eee4;--ivory:#faf7f2;--dk:#2b211c;--ink:#382D27;--ink-soft:#6e5e54;--on:#EBE0D0;--on-soft:rgba(235,224,208,.66);--line:rgba(235,224,208,.16);--lineD:rgba(43,33,28,.14);--glow:#F3DDB0;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost','Century Gothic','Futura',sans-serif;
-  position:fixed;inset:0;z-index:72;font:300 15px/1.4 var(--sans);color:var(--on);transition:opacity .35s,visibility .35s}
-html:not(.mn-open) #mn{opacity:0;visibility:hidden;pointer-events:none}
-#mn a{color:inherit;text-decoration:none}
-#mn button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-#mn ul,#mn ol{margin:0;padding:0;list-style:none}
-#mn p{margin:0}
-#mn :focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-#mn .mn{position:absolute;inset:0}
-#mn .wm{display:inline-flex;align-items:center}
-#mn .wm svg{height:19px;width:auto;fill:currentColor}
-#mn .x{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(43,33,28,.08);font-size:22px;line-height:1}
-#mn .cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:52px;padding:0 24px;border-radius:999px;background:var(--glow);color:var(--ink);font-size:15px;letter-spacing:.02em}
-#mn .tel{font:400 26px/1 var(--serif);letter-spacing:.01em;font-variant-numeric:lining-nums;white-space:nowrap}
-#mn .addr{font-size:13px;line-height:1.45;opacity:.7}
 
-/* Меню: шторка справа (вариант A) */
-#mn .vA .sh{position:absolute;inset:0;background:rgba(10,7,6,.55)}
-#mn .vA .dr{position:absolute;right:0;top:0;bottom:0;width:min(480px,100%);display:flex;flex-direction:column;padding:28px 40px 34px;background:#e4d9c9;color:var(--ink);box-shadow:-30px 0 60px -20px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.25,.8,.25,1)}
-html:not(.mn-open) #mn .vA .dr{transform:translateX(100%)}
-#mn .vA .dr-h{display:flex;justify-content:space-between;align-items:center}
-#mn .vA ol{flex:1;min-height:0;overflow:auto;margin-top:26px!important;display:grid;align-content:start}
-#mn .vA ol>li>a,#mn .vA ol>li>button{display:flex;align-items:baseline;gap:16px;width:100%;padding:7px 0;font:300 26px/1.05 var(--sans);text-transform:uppercase;letter-spacing:.02em;text-align:left}
-#mn .vA ol button span:last-child{margin-left:auto;font-size:22px;transition:transform .3s}
-#mn .vA .acc ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:6px 0 12px;font-size:15px;color:var(--ink-soft)}
-#mn .vA .acc:not(.on) ul{display:none}#mn .vA .acc.on button span:last-child{transform:rotate(45deg)}
-#mn .vA .dr-f{display:grid;gap:12px;padding-top:18px;border-top:1px solid var(--lineD)}
-@media (max-width:820px){#mn .vA .dr{width:100%;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 22px)}#mn .vA ol{margin-top:18px!important}#mn .vA .acc ul{grid-template-columns:1fr}}
 /* Телефон: нижняя панель разделов и записи */
 .mtb{display:none}
 @media (max-width:820px){
@@ -758,42 +694,107 @@ html:not(.mn-open) #mn .vA .dr{transform:translateX(100%)}
   .fl-tg,.fl-up{display:none}
   body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}
 }
-/* Кнопка «Меню» есть и в шапке первого экрана на компьютере */
-html.mv-A .h-menu{display:inline-flex}
 
-/* Этап 4. Компьютер: шапка с разделами остаётся наверху, когда первый экран ушёл (Г18, Г19) */
-.d-bar{display:none}
-@media (min-width:821px){
-  html{scroll-padding-top:76px}
-  .d-bar{position:fixed;z-index:45;left:0;right:0;top:0;display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);height:64px;padding:0 max(clamp(16px,2.15vw,36px),env(safe-area-inset-right,0px)) 0 max(clamp(16px,2.15vw,36px),env(safe-area-inset-left,0px));background:rgba(42,33,28,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(235,224,208,.12);color:var(--on);font:400 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;transform:translateY(-100%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
-  .d-bar.show{transform:none;visibility:visible;transition:transform .35s}
-  html.mn-open .d-bar{visibility:hidden}
-  .d-bar a,.d-bar button{color:inherit;text-decoration:none;white-space:nowrap}
-  .d-brand{margin-right:auto;display:flex;align-items:center;height:44px}
-  .d-brand svg{display:block;height:21px;width:auto;fill:currentColor}
-  .d-nav{display:flex;align-items:center;gap:clamp(16px,1.9vw,32px)}
-  .d-nav a{position:relative;padding:12px 0;opacity:.78;transition:opacity .25s}
-  .d-nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--glow);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
-  .d-nav a:hover,.d-nav a.on{opacity:1}
-  .d-nav a:hover::after,.d-nav a.on::after{transform:none}
-  .d-kont{display:inline-flex;align-items:center;height:40px;padding:0 18px;margin-left:clamp(4px,1vw,16px);border:1px solid rgba(235,224,208,.4);border-radius:999px;transition:border-color .25s,background .25s}
-  .d-kont:hover,.d-kont.on{border-color:var(--glow);background:rgba(243,221,176,.1)}
-  .d-tel{letter-spacing:.11em}
-  .d-cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--paper-hi);color:var(--ink)!important;font-weight:500;transition:background .25s}
-  .d-cta:hover{background:var(--tint)}
-  .d-menu{height:40px;padding:0 18px;border-radius:999px;background:rgba(235,224,208,.16);font:inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+@media (min-width:821px){html{scroll-padding-top:80px}}
+/* Шапка «Две строки» (вариант 2, Илья 19.12): сверху адрес, мессенджеры и телефон, ниже логотип, разделы, «Контакты» и запись.
+   После прокрутки верхняя строка уходит, состав и порядок остаются. Что не помещается, уходит в «Меню» */
+.hd{--hh:78px;--px:max(clamp(18px,2.4vw,44px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));position:fixed;z-index:60;left:0;right:0;top:0;color:#F6F0E6;font:400 16px/1 var(--sans);transition:transform .35s}
+.hd::before{content:"";position:absolute;inset:0 0 -56px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(24,17,13,.82),rgba(24,17,13,.6) 46%,rgba(24,17,13,0));transition:opacity .3s}
+.hd::after{content:"";position:absolute;inset:0;z-index:-1;background:#2A211C;border-bottom:1px solid rgba(235,224,208,.16);opacity:0;transition:opacity .3s}
+.hd.solid::before{opacity:0}.hd.solid::after,.hd.us::after{opacity:1}
+.ui .hd a,.ui .hd button{white-space:nowrap}
+.hd svg{flex:none;fill:currentColor}
+.hd-t{overflow:hidden;height:40px;background:#2A211C;transition:height .3s,visibility .3s}
+.hd.solid .hd-t{height:0;visibility:hidden}
+.hd-t>div{display:flex;align-items:center;gap:26px;height:40px;padding:0 var(--px);font-size:15px}
+.hd-t p{margin:0 auto 0 0;opacity:.82}
+.hd-t a{display:inline-flex;align-items:center;gap:9px;height:40px}
+.hd-t a:hover{color:var(--glow)}
+.hd-t a svg{width:15px;height:15px}
+.hd-t .te{font-size:16px;letter-spacing:.04em}
+.hd-r{display:flex;align-items:center;height:var(--hh);padding:0 var(--px);transition:height .3s}
+.hd.solid .hd-r{height:68px}
+.hd-l{flex:none;display:flex;align-items:center;height:48px}
+.hd-l svg,.mn-t svg.w{height:38px;width:auto;overflow:visible;transition:height .3s}
+.hd.solid .hd-l svg{height:32px}
+.hd-l text,.mn-t text{font-family:var(--sans);font-weight:200;fill:currentColor}
+.hd-n{display:flex;align-items:center;gap:clamp(22px,2.3vw,40px);margin:0 auto 0 clamp(34px,4.4vw,84px)}
+.hd-n>a,.hd-n>button{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px}
+.hd-n>a::after,.hd-n>button::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;opacity:.34;transition:opacity .25s,background .25s}
+.hd-n>a:hover::after,.hd-n>.on::after,.hd-n>button:hover::after,.hd-n>button[aria-expanded=true]::after{opacity:1;height:2px;background:var(--glow)}
+.hd-n>button svg{width:10px;height:6px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .25s}
+.hd-n>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.hd-k{display:inline-flex;align-items:center;height:46px;margin-right:12px;padding:0 22px;border:1px solid rgba(246,240,230,.6);border-radius:999px;transition:background .25s,border-color .25s}
+.hd-k:hover,.hd-k.on{border-color:var(--glow);background:rgba(243,221,176,.14)}
+.ui .hd-z,.ui .mn-c .hd-z{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;border-radius:999px;background:#F6F0E6;color:#2A211C;font-weight:500;transition:background .25s}
+.ui .hd-z:hover,.ui .mn-c .hd-z:hover{background:var(--glow)}
+.ui .hd-m{display:none;align-items:center;gap:12px;height:46px;margin-left:22px}
+.hd-m i{display:block;width:26px;height:9px;border-block:1.5px solid currentColor;transition:height .25s}
+.hd-m:hover i{height:13px}
+.ui .hd-p{display:none;place-items:center;width:44px;height:44px;border:1px solid rgba(246,240,230,.5);border-radius:50%}
+.hd-p svg{width:17px;height:17px}
+/* «Услуги»: список под шапкой */
+.hd-u{position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 118px);overflow:auto;padding:26px var(--px) 36px;background:#2A211C;border-bottom:1px solid rgba(235,224,208,.16);font-size:17px;line-height:1.3}
+.hd-u[hidden]{display:none}
+.ui .hd-u ul,.ui .mn ul{margin:0;padding:0;list-style:none}
+.hd-u ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(24px,3vw,56px)}
+.ui .hd-u a,.ui .mn-u a{display:block;padding:9px 0;border-bottom:1px solid rgba(235,224,208,.16);white-space:normal}
+.ui .hd-u a:hover,.ui .mn a:hover{color:var(--glow)}
+.hd-s{position:fixed;inset:0;z-index:58;background:rgba(16,11,9,.6)}
+.hd-s[hidden]{display:none}
+/* Меню: узкий компьютер и телефон */
+.mn{position:fixed;z-index:80;right:0;top:0;bottom:0;width:min(520px,100%);display:grid;align-content:start;gap:26px;overflow:auto;overscroll-behavior:contain;padding:20px 40px 40px;background:#2A211C;color:#F6F0E6;font:400 17px/1.3 var(--sans)}
+.mn[hidden]{display:none}
+html.mn-open .hd-s{z-index:79}
+.mn p{margin:0}
+.mn-h{margin:0 0 14px;font:italic 400 21px/1 var(--serif);color:var(--glow)}
+.mn-t{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.mn-t svg.w{height:34px;fill:currentColor}
+.ui .mn-x{display:inline-flex;align-items:center;gap:12px;height:46px}
+.mn-x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4}
+.ui .mn-s a{display:block;padding:7px 0;font:300 27px/1.1 var(--sans)}
+.mn-c{display:grid;gap:12px}
+.mn-c .mn-h{margin-bottom:4px}
+.ui .mn-c .te{font:300 26px/1.1 var(--sans);white-space:nowrap}
+.mn-c div{display:flex;gap:22px}
+.ui .mn-c div a{padding-bottom:3px;border-bottom:1px solid rgba(246,240,230,.4)}
+.mn-c p:not(.mn-h){opacity:.8;font-size:16px;line-height:1.5}
+.ui .mn-c .hd-z{height:52px;margin-top:10px}
+.ui .mn-c .hd-z:hover{color:#2A211C}
+.mn-u ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.ui .mn-u a{font-size:16px;line-height:1.25}
+.hd .nw,.mn .nw{white-space:nowrap}
+@media (max-width:1180px){.hd-n .x{display:none}.ui .hd-m{display:inline-flex}}
+@media (max-width:1100px){.hd-n .y,.hd-t .wi{display:none}.hd-l svg{height:32px}}
+@media (max-width:940px){.hd-n{gap:20px;margin-left:24px}.hd-k{padding:0 17px}.ui .hd-z{padding:0 20px}.ui .hd-m{gap:9px;margin-left:16px}.hd-l svg,.hd.solid .hd-l svg{height:28px}}
+@media (max-width:820px){
+  .hd{--hh:60px;--px:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px)}
+  .hd.hide{transform:translateY(-110%)}
+  .hd-n,.hd-k,.ui .hd .hd-z{display:none}
+  .hd.solid .hd-r{height:60px}
+  .hd-l{margin-right:auto}
+  .hd-l svg,.hd.solid .hd-l svg{height:24px}
+  .hd-t,.hd-t>div{height:38px}
+  .hd-t>div{justify-content:space-between;gap:12px;font-size:14.5px}
+  .hd-t p{margin:0}
+  .hd-t a{height:38px}.ui .hd-t a:not(.te){display:none}
+  .hd-t .te{font-size:15px;letter-spacing:0}
+  /* звонок в одно касание: появляется, когда строка с номером ушла */
+  .ui .hd-p{display:grid;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .hd.solid .hd-p{opacity:1;visibility:visible}
+  .ui .hd-m{gap:10px;margin-left:16px}
+  .mn{width:100%;gap:22px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 34px) max(18px,env(safe-area-inset-left,0px))}
+  .mn-t svg.w{height:28px}
 }
-@media (min-width:821px) and (max-width:1300px){.d-tel{display:none}}
-@media (max-width:1400px){.mk .h-top .h-wa{display:none}}
-@media (min-width:821px) and (max-width:1120px){.d-nav .d-x{display:none}}
-@media (min-width:821px) and (max-width:960px){.d-nav{display:none}}
+@media (max-width:375px){.hd-l svg,.hd.solid .hd-l svg{height:22px}}
+@media (prefers-reduced-motion:reduce){.hd,.hd *,.hd::before,.hd::after{transition:none!important}}
+
 /* Телефон: нижняя панель разделов; при открытом меню прячется */
 @media (max-width:820px){
   html.mn-open .mtb{display:none}
   .mtb a:not(.z){color:rgba(235,224,208,.7)}
   .mtb a.on{position:relative;color:#F3DDB0}
   .mtb a.on::before{content:"";position:absolute;top:-1px;left:26%;right:26%;height:2px;border-radius:0 0 2px 2px;background:#F3DDB0}
-  .ui .h-wa,.mk .h-wa{display:none}
 }
 /* Индикатор прокрутки сбоку (Г17): тонкая линия, заполняется по мере чтения; на компьютере точки разделов с подписью при наведении */
 .sc{position:fixed;z-index:38;right:max(10px,env(safe-area-inset-right,0px));top:50%;height:min(56vh,560px);width:18px;transform:translateY(-50%);pointer-events:none}
@@ -836,21 +837,27 @@ html.mn-open .sc{visibility:hidden}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="este-word"><path d="M21.741064453125002 0.0H90.77294921875V-8.68212890625H21.741064453125002ZM21.741064453125002 -131.31787109375H90.77294921875V-140.0H21.741064453125002ZM21.741064453125002 -72.5998046875H86.77294921875V-81.28193359375001H21.741064453125002ZM17.04541015625 -140.0V0.0H26.309375000000003V-140.0Z M214.60927734375002 -39.891015625 206.968115234375 -35.186279296875Q210.0 -25.359033203125 215.88869628906252 -16.8931396484375Q221.77739257812502 -8.42724609375 230.85014648437502 -3.3181640625Q239.92290039062502 1.79091796875 252.15922851562502 1.79091796875Q260.87285156250005 1.79091796875 268.1546875 -0.9568115234375001Q275.4365234375 -3.7045410156250003 280.80473632812505 -8.695458984375Q286.17294921875003 -13.686376953125 289.15024414062503 -20.615942382812502Q292.12753906250003 -27.545507812500002 292.12753906250003 -35.9091796875Q292.12753906250003 -45.091015625000004 288.9888916015625 -51.7296630859375Q285.850244140625 -58.368310546875 280.75932617187505 -63.1114990234375Q275.668408203125 -67.8546875 269.52067871093755 -71.0546875Q263.37294921875 -74.2546875 257.45932617187503 -76.46376953125001Q246.51381835937502 -80.4546875 238.786572265625 -84.96376953125001Q231.059326171875 -89.47285156250001 227.013916015625 -95.36599121093751Q222.968505859375 -101.259130859375 222.968505859375 -109.46357421875001Q222.968505859375 -119.81796875 229.9979736328125 -126.31110839843751Q237.02744140625 -132.80424804687502 249.577392578125 -132.80424804687502Q258.92734375000003 -132.80424804687502 265.30686035156253 -129.290625Q271.68637695312503 -125.77700195312501 275.79091796875 -120.46337890625Q279.895458984375 -115.149755859375 282.077294921875 -109.74067382812501L290.195751953125 -114.16811523437501Q287.632080078125 -120.731787109375 282.3638671875 -127.0658935546875Q277.095654296875 -133.4 269.118359375 -137.595458984375Q261.141064453125 -141.79091796875 250.0546875 -141.79091796875Q239.404638671875 -141.79091796875 231.0932373046875 -137.613623046875Q222.7818359375 -133.43632812500002 218.05227050781252 -125.91584472656251Q213.322705078125 -118.395361328125 213.322705078125 -108.41352539062501Q213.322705078125 -99.64985351562501 216.70908203125 -93.31120605468752Q220.095458984375 -86.97255859375001 225.6341064453125 -82.47255859375001Q231.17275390625002 -77.97255859375001 237.7295654296875 -74.75893554687501Q244.286376953125 -71.54531250000001 250.53178710937502 -69.222607421875Q258.53178710937505 -66.31806640625 265.89313964843757 -62.2430908203125Q273.25449218750003 -58.168115234375 277.91584472656257 -51.731787109375006Q282.57719726562505 -45.295458984375 282.57719726562505 -34.95458984375Q282.57719726562505 -22.84560546875 274.5749755859375 -14.920678710937501Q266.57275390625 -6.9957519531250005 252.44560546875002 -6.9957519531250005Q241.745703125 -6.9957519531250005 234.3616455078125 -11.4843505859375Q226.97758789062502 -15.972949218750001 222.2525634765625 -23.470629882812503Q217.5275390625 -30.968310546875003 214.60927734375002 -39.891015625Z M396.24541015625005 -131.213330078125H433.29082031250005V0.0H442.55478515625003V-131.213330078125H479.60019531250003V-140.0H396.24541015625005Z M596.341064453125 0.0H665.37294921875V-8.68212890625H596.341064453125ZM596.341064453125 -131.31787109375H665.37294921875V-140.0H596.341064453125ZM596.341064453125 -72.5998046875H661.37294921875V-81.28193359375001H596.341064453125ZM591.64541015625 -140.0V0.0H600.9093750000001V-140.0Z"/><line x1="48.2" y1="-150" x2="67" y2="-185.3" stroke="currentColor" stroke-width="8"/><line x1="622.8" y1="-150" x2="641.6" y2="-185.3" stroke="currentColor" stroke-width="8"/></g><g id="este-full"><path d="M21.741064453125002 0.0H90.77294921875V-8.68212890625H21.741064453125002ZM21.741064453125002 -131.31787109375H90.77294921875V-140.0H21.741064453125002ZM21.741064453125002 -72.5998046875H86.77294921875V-81.28193359375001H21.741064453125002ZM17.04541015625 -140.0V0.0H26.309375000000003V-140.0Z M214.60927734375002 -39.891015625 206.968115234375 -35.186279296875Q210.0 -25.359033203125 215.88869628906252 -16.8931396484375Q221.77739257812502 -8.42724609375 230.85014648437502 -3.3181640625Q239.92290039062502 1.79091796875 252.15922851562502 1.79091796875Q260.87285156250005 1.79091796875 268.1546875 -0.9568115234375001Q275.4365234375 -3.7045410156250003 280.80473632812505 -8.695458984375Q286.17294921875003 -13.686376953125 289.15024414062503 -20.615942382812502Q292.12753906250003 -27.545507812500002 292.12753906250003 -35.9091796875Q292.12753906250003 -45.091015625000004 288.9888916015625 -51.7296630859375Q285.850244140625 -58.368310546875 280.75932617187505 -63.1114990234375Q275.668408203125 -67.8546875 269.52067871093755 -71.0546875Q263.37294921875 -74.2546875 257.45932617187503 -76.46376953125001Q246.51381835937502 -80.4546875 238.786572265625 -84.96376953125001Q231.059326171875 -89.47285156250001 227.013916015625 -95.36599121093751Q222.968505859375 -101.259130859375 222.968505859375 -109.46357421875001Q222.968505859375 -119.81796875 229.9979736328125 -126.31110839843751Q237.02744140625 -132.80424804687502 249.577392578125 -132.80424804687502Q258.92734375000003 -132.80424804687502 265.30686035156253 -129.290625Q271.68637695312503 -125.77700195312501 275.79091796875 -120.46337890625Q279.895458984375 -115.149755859375 282.077294921875 -109.74067382812501L290.195751953125 -114.16811523437501Q287.632080078125 -120.731787109375 282.3638671875 -127.0658935546875Q277.095654296875 -133.4 269.118359375 -137.595458984375Q261.141064453125 -141.79091796875 250.0546875 -141.79091796875Q239.404638671875 -141.79091796875 231.0932373046875 -137.613623046875Q222.7818359375 -133.43632812500002 218.05227050781252 -125.91584472656251Q213.322705078125 -118.395361328125 213.322705078125 -108.41352539062501Q213.322705078125 -99.64985351562501 216.70908203125 -93.31120605468752Q220.095458984375 -86.97255859375001 225.6341064453125 -82.47255859375001Q231.17275390625002 -77.97255859375001 237.7295654296875 -74.75893554687501Q244.286376953125 -71.54531250000001 250.53178710937502 -69.222607421875Q258.53178710937505 -66.31806640625 265.89313964843757 -62.2430908203125Q273.25449218750003 -58.168115234375 277.91584472656257 -51.731787109375006Q282.57719726562505 -45.295458984375 282.57719726562505 -34.95458984375Q282.57719726562505 -22.84560546875 274.5749755859375 -14.920678710937501Q266.57275390625 -6.9957519531250005 252.44560546875002 -6.9957519531250005Q241.745703125 -6.9957519531250005 234.3616455078125 -11.4843505859375Q226.97758789062502 -15.972949218750001 222.2525634765625 -23.470629882812503Q217.5275390625 -30.968310546875003 214.60927734375002 -39.891015625Z M396.24541015625005 -131.213330078125H433.29082031250005V0.0H442.55478515625003V-131.213330078125H479.60019531250003V-140.0H396.24541015625005Z M596.341064453125 0.0H665.37294921875V-8.68212890625H596.341064453125ZM596.341064453125 -131.31787109375H665.37294921875V-140.0H596.341064453125ZM596.341064453125 -72.5998046875H661.37294921875V-81.28193359375001H596.341064453125ZM591.64541015625 -140.0V0.0H600.9093750000001V-140.0Z"/><path d="M2.9899999999999998 51.95Q2.9899999999999998 50.064 3.8294999999999995 48.6495Q4.669 47.235 6.026 46.43Q7.383 45.625 8.97 45.625Q10.12 45.625 11.0745 45.924Q12.029 46.223 12.811 46.7635Q13.593 47.304 14.145 48.016999999999996V45.441Q13.133 44.544 11.937 44.107Q10.741 43.67 8.97 43.67Q7.2909999999999995 43.67 5.8305 44.2795Q4.37 44.889 3.266 46.00450000000001Q2.162 47.120000000000005 1.541 48.638000000000005Q0.9199999999999999 50.156 0.9199999999999999 51.95Q0.9199999999999999 53.744 1.541 55.262Q2.162 56.78 3.266 57.8955Q4.37 59.011 5.8305 59.6205Q7.2909999999999995 60.23 8.97 60.23Q10.741 60.23 11.937 59.793Q13.133 59.356 14.145 58.459V55.883Q13.593 56.596000000000004 12.811 57.1365Q12.029 57.677 11.0745 57.976Q10.12 58.275 8.97 58.275Q7.383 58.275 6.026 57.47Q4.669 56.665 3.8294999999999995 55.239000000000004Q2.9899999999999998 53.813 2.9899999999999998 51.95Z M34.884800000000006 45.74H39.024800000000006V60.0H40.97980000000001V45.74H45.11980000000001V43.9H34.884800000000006Z M67.23960000000001 51.95Q67.23960000000001 50.133 68.03310000000002 48.707Q68.82660000000001 47.281 70.20660000000001 46.453Q71.58660000000002 45.625 73.33460000000001 45.625Q75.10560000000001 45.625 76.47410000000002 46.453Q77.84260000000002 47.281 78.63610000000003 48.707Q79.42960000000002 50.133 79.42960000000002 51.95Q79.42960000000002 53.767 78.63610000000003 55.193Q77.84260000000002 56.619 76.47410000000002 57.447Q75.10560000000001 58.275 73.33460000000001 58.275Q71.58660000000002 58.275 70.20660000000001 57.447Q68.82660000000001 56.619 68.03310000000002 55.193Q67.23960000000001 53.767 67.23960000000001 51.95ZM65.16960000000002 51.95Q65.16960000000002 53.698 65.77910000000001 55.216Q66.38860000000001 56.734 67.49260000000001 57.849500000000006Q68.59660000000001 58.965 70.09160000000001 59.5975Q71.58660000000002 60.23 73.33460000000001 60.23Q75.10560000000001 60.23 76.58910000000002 59.5975Q78.07260000000002 58.965 79.17660000000002 57.849500000000006Q80.28060000000002 56.734 80.89010000000002 55.216Q81.49960000000002 53.698 81.49960000000002 51.95Q81.49960000000002 50.179 80.89010000000002 48.6725Q80.28060000000002 47.166 79.17660000000002 46.0505Q78.07260000000002 44.935 76.58910000000002 44.3025Q75.10560000000001 43.67 73.33460000000001 43.67Q71.58660000000002 43.67 70.09160000000001 44.3025Q68.59660000000001 44.935 67.49260000000001 46.0505Q66.38860000000001 47.166 65.77910000000001 48.6725Q65.16960000000002 50.179 65.16960000000002 51.95Z M105.39040000000001 49.121 110.63440000000001 58.505 115.87840000000001 49.121 117.07440000000001 60.0H119.02940000000001L117.07440000000001 43.095L110.63440000000001 54.756L104.19440000000002 43.095L102.23940000000002 60.0H104.19440000000002Z M142.23020000000002 55.17H150.74020000000002L150.05020000000002 53.33H142.92020000000002ZM146.43920000000003 47.534 149.19920000000002 54.02 149.38320000000002 54.480000000000004 151.72920000000002 60.0H153.91420000000002L146.43920000000003 43.095L138.96420000000003 60.0H141.14920000000004L143.54120000000003 54.342L143.72520000000003 53.928Z M173.15900000000002 45.74H177.29900000000004V60.0H179.25400000000002V45.74H183.39400000000003V43.9H173.15900000000002Z M205.51380000000006 51.95Q205.51380000000006 50.133 206.30730000000005 48.707Q207.10080000000005 47.281 208.48080000000004 46.453Q209.86080000000004 45.625 211.60880000000006 45.625Q213.37980000000005 45.625 214.74830000000003 46.453Q216.11680000000004 47.281 216.91030000000006 48.707Q217.70380000000006 50.133 217.70380000000006 51.95Q217.70380000000006 53.767 216.91030000000006 55.193Q216.11680000000004 56.619 214.74830000000003 57.447Q213.37980000000005 58.275 211.60880000000006 58.275Q209.86080000000004 58.275 208.48080000000004 57.447Q207.10080000000005 56.619 206.30730000000005 55.193Q205.51380000000006 53.767 205.51380000000006 51.95ZM203.44380000000004 51.95Q203.44380000000004 53.698 204.05330000000004 55.216Q204.66280000000006 56.734 205.76680000000005 57.849500000000006Q206.87080000000006 58.965 208.36580000000004 59.5975Q209.86080000000004 60.23 211.60880000000006 60.23Q213.37980000000005 60.23 214.86330000000004 59.5975Q216.34680000000006 58.965 217.45080000000007 57.849500000000006Q218.55480000000006 56.734 219.16430000000005 55.216Q219.77380000000005 53.698 219.77380000000005 51.95Q219.77380000000005 50.179 219.16430000000005 48.6725Q218.55480000000006 47.166 217.45080000000007 46.0505Q216.34680000000006 44.935 214.86330000000004 44.3025Q213.37980000000005 43.67 211.60880000000006 43.67Q209.86080000000004 43.67 208.36580000000004 44.3025Q206.87080000000006 44.935 205.76680000000005 46.0505Q204.66280000000006 47.166 204.05330000000004 48.6725Q203.44380000000004 50.179 203.44380000000004 51.95Z M252.88760000000005 43.9H241.96260000000004V54.02Q241.96260000000004 54.94 241.82460000000003 55.721999999999994Q241.68660000000003 56.504 241.41060000000004 57.0905Q241.13460000000003 57.677 240.74360000000001 57.998999999999995Q240.35260000000002 58.321 239.82360000000003 58.321V60.0Q241.13460000000003 60.0 242.02010000000004 59.241Q242.90560000000005 58.482 243.35410000000005 57.217Q243.80260000000004 55.952 243.80260000000004 54.480000000000004V45.74H250.93260000000004V60.0H252.88760000000005Z M276.61740000000003 51.95Q276.61740000000003 50.133 277.4109 48.707Q278.2044 47.281 279.5844 46.453Q280.9644 45.625 282.7124 45.625Q284.4834 45.625 285.8519 46.453Q287.22040000000004 47.281 288.01390000000004 48.707Q288.80740000000003 50.133 288.80740000000003 51.95Q288.80740000000003 53.767 288.01390000000004 55.193Q287.22040000000004 56.619 285.8519 57.447Q284.4834 58.275 282.7124 58.275Q280.9644 58.275 279.5844 57.447Q278.2044 56.619 277.4109 55.193Q276.61740000000003 53.767 276.61740000000003 51.95ZM274.54740000000004 51.95Q274.54740000000004 53.698 275.15690000000006 55.216Q275.76640000000003 56.734 276.8704 57.849500000000006Q277.9744 58.965 279.4694 59.5975Q280.9644 60.23 282.7124 60.23Q284.4834 60.23 285.9669 59.5975Q287.4504 58.965 288.5544 57.849500000000006Q289.65840000000003 56.734 290.26790000000005 55.216Q290.8774 53.698 290.8774 51.95Q290.8774 50.179 290.26790000000005 48.6725Q289.65840000000003 47.166 288.5544 46.0505Q287.4504 44.935 285.9669 44.3025Q284.4834 43.67 282.7124 43.67Q280.9644 43.67 279.4694 44.3025Q277.9744 44.935 276.8704 46.0505Q275.76640000000003 47.166 275.15690000000006 48.6725Q274.54740000000004 50.179 274.54740000000004 51.95Z M312.5372 43.9V60.0H314.4922V45.74H320.4722V43.9Z M355.47200000000004 46.085 355.58700000000005 43.095 341.557 57.815 341.442 60.805ZM343.39700000000005 43.9H341.442V60.805L343.39700000000005 58.275ZM355.58700000000005 43.095 353.632 45.625V60.0H355.58700000000005Z M384.49180000000007 52.065H382.30680000000007L376.55680000000007 60.0H378.97180000000003ZM387.36680000000007 43.9H385.4118V60.0H387.36680000000007ZM386.28580000000005 45.625V43.9H382.99680000000006Q381.45580000000007 43.9 380.21380000000005 44.4865Q378.97180000000003 45.073 378.24730000000005 46.153999999999996Q377.5228000000001 47.235 377.5228000000001 48.730000000000004Q377.5228000000001 50.202 378.24730000000005 51.2945Q378.97180000000003 52.387 380.21380000000005 52.9735Q381.45580000000007 53.56 382.99680000000006 53.56H386.28580000000005V51.835H382.99680000000006Q381.96180000000004 51.835 381.16830000000004 51.467Q380.37480000000005 51.099000000000004 379.9263000000001 50.409000000000006Q379.47780000000006 49.719 379.47780000000006 48.730000000000004Q379.47780000000006 47.741 379.9263000000001 47.051Q380.37480000000005 46.361000000000004 381.16830000000004 45.993Q381.96180000000004 45.625 382.99680000000006 45.625Z M436.9424000000001 52.87H446.67140000000006V51.03H436.9424000000001ZM446.67140000000006 51.95Q446.67140000000006 53.813 445.8434000000001 55.239000000000004Q445.01540000000006 56.665 443.6469000000001 57.47Q442.2784000000001 58.275 440.6914000000001 58.275Q439.5644000000001 58.275 438.5984000000001 57.976Q437.6324000000001 57.677 436.8619000000001 57.1365Q436.0914000000001 56.596000000000004 435.5164000000001 55.883V58.459Q436.5284000000001 59.356 437.7359000000001 59.793Q438.94340000000005 60.23 440.6914000000001 60.23Q442.3704000000001 60.23 443.83090000000004 59.6205Q445.29140000000007 59.011 446.3954000000001 57.8955Q447.4994000000001 56.78 448.1204000000001 55.262Q448.74140000000006 53.744 448.74140000000006 51.95Q448.74140000000006 50.156 448.1204000000001 48.638000000000005Q447.4994000000001 47.120000000000005 446.3954000000001 46.00450000000001Q445.29140000000007 44.889 443.83090000000004 44.2795Q442.3704000000001 43.67 440.6914000000001 43.67Q438.94340000000005 43.67 437.7359000000001 44.107Q436.5284000000001 44.544 435.5164000000001 45.441V48.016999999999996Q436.0914000000001 47.304 436.8619000000001 46.7635Q437.6324000000001 46.223 438.5984000000001 45.924Q439.5644000000001 45.625 440.6914000000001 45.625Q442.2784000000001 45.625 443.6469000000001 46.43Q445.01540000000006 47.235 445.8434000000001 48.6495Q446.67140000000006 50.064 446.67140000000006 51.95Z M471.5512000000001 51.95Q471.5512000000001 50.064 472.3907000000001 48.6495Q473.2302000000001 47.235 474.58720000000005 46.43Q475.9442000000001 45.625 477.5312000000001 45.625Q478.6812000000001 45.625 479.6357000000001 45.924Q480.5902000000001 46.223 481.37220000000013 46.7635Q482.1542000000001 47.304 482.7062000000001 48.016999999999996V45.441Q481.6942000000001 44.544 480.4982000000001 44.107Q479.3022000000001 43.67 477.5312000000001 43.67Q475.8522000000001 43.67 474.3917000000001 44.2795Q472.9312000000001 44.889 471.82720000000006 46.00450000000001Q470.7232000000001 47.120000000000005 470.1022000000001 48.638000000000005Q469.4812000000001 50.156 469.4812000000001 51.95Q469.4812000000001 53.744 470.1022000000001 55.262Q470.7232000000001 56.78 471.82720000000006 57.8955Q472.9312000000001 59.011 474.3917000000001 59.6205Q475.8522000000001 60.23 477.5312000000001 60.23Q479.3022000000001 60.23 480.4982000000001 59.793Q481.6942000000001 59.356 482.7062000000001 58.459V55.883Q482.1542000000001 56.596000000000004 481.37220000000013 57.1365Q480.5902000000001 57.677 479.6357000000001 57.976Q478.6812000000001 58.275 477.5312000000001 58.275Q475.9442000000001 58.275 474.58720000000005 57.47Q473.2302000000001 56.665 472.3907000000001 55.239000000000004Q471.5512000000001 53.813 471.5512000000001 51.95Z M503.44600000000014 45.74H507.5860000000001V60.0H509.5410000000001V45.74H513.6810000000002V43.9H503.44600000000014Z M535.7318000000001 60.0H543.8508V58.16H535.7318000000001ZM535.7318000000001 45.74H543.8508V43.9H535.7318000000001ZM535.7318000000001 52.18H543.3908000000001V50.34H535.7318000000001ZM534.6508000000001 43.9V60.0H536.6058V43.9Z M564.5906000000001 45.74H568.7306000000001V60.0H570.6856000000001V45.74H574.8256000000001V43.9H564.5906000000001Z M609.8254000000001 46.085 609.9404000000001 43.095 595.9104000000001 57.815 595.7954000000001 60.805ZM597.7504 43.9H595.7954000000001V60.805L597.7504 58.275ZM609.9404000000001 43.095 607.9854 45.625V60.0H609.9404000000001Z M632.5202 43.9V60.0H634.4752V43.9ZM640.8002 43.9 633.8772 51.49 641.1452 60.0H643.5602L636.2462 51.444L643.2152 43.9Z M678.445 46.085 678.5600000000001 43.095 664.5300000000001 57.815 664.4150000000001 60.805ZM666.37 43.9H664.4150000000001V60.805L666.37 58.275ZM678.5600000000001 43.095 676.605 45.625V60.0H678.5600000000001Z"/><line x1="48.2" y1="-150" x2="67" y2="-185.3" stroke="currentColor" stroke-width="8"/><line x1="622.8" y1="-150" x2="641.6" y2="-185.3" stroke="currentColor" stroke-width="8"/></g></defs></svg>
 
 <div class="ui">
-<div class="d-bar" id="d-bar"><a class="d-brand" href="#top" aria-label="ÉSTÉ Glow, к началу страницы"><svg viewBox="13 -192 1047 197" aria-hidden="true"><use href="#este-word"/><text class="glow-t" x="712" y="0">GLOW</text></svg></a><nav class="d-nav" aria-label="Разделы"><a href="#o-nas" class="d-x">О нас</a><a href="#uslugi">Услуги</a><a href="#komanda">Врачи</a><a href="#kejsy">Наши работы</a><a href="#otzyvy" class="d-x">Отзывы</a><a href="#ceny">Цены</a></nav><a class="d-kont" href="#kontakty">Контакты</a><a class="d-tel" href="tel:+79060758938">+7 906 075 89 38</a><a class="d-cta js-zapis" href="#kontakty">Записаться</a><button class="d-menu js-menu" type="button" aria-haspopup="dialog">Меню</button></div>
+<header class="hd" id="hd">
+<div class="hd-t"><div><p>Хорошёвское шоссе, 25А, корп. 1<span class="wi"> · м. Полежаевская · 9:00–21:00</span></p><a href="https://t.me/+79060758938" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 4.2 2.9 11.4c-1 .4-1 1.1-.1 1.4l4.7 1.5 1.8 5.5c.2.7.7.8 1.2.3l2.6-2.4 4.6 3.4c.8.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5ZM9 14.1l8.4-5.3c.4-.2.7 0 .4.3l-6.9 6.3-.3 3-1.6-4.3Z"/></svg>Telegram</a><a href="https://wa.me/79060758938" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6ZM12 4.3a7.7 7.7 0 1 1-3.9 14.3l-.3-.2-2.8.8.8-2.7-.2-.3A7.7 7.7 0 0 1 12 4.3ZM9.2 7.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.3Z"/></svg>WhatsApp</a><a class="te" href="tel:+79060758938">+7 906 075 89 38</a></div></div>
+<div class="hd-r"><a class="hd-l" href="#top" aria-label="ÉSTÉ Glow, к началу страницы"><svg viewBox="13 -192 1470 197" aria-hidden="true"><use href="#este-word"/><text x="806" y="0" font-size="200" textLength="690" lengthAdjust="spacing">GLOW</text></svg></a>
+<nav class="hd-n" aria-label="Разделы"><a href="#o-nas" class="x">О нас</a><button class="js-us" type="button" data-s="uslugi" aria-expanded="false" aria-controls="hd-u">Услуги<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="hd-u" id="hd-u" hidden><p class="mn-h">Услуги</p><ul><li><a href="#uslugi">Виниры</a></li><li><a href="#uslugi">Коронки и вкладки</a></li><li><a href="#uslugi">Брекеты и элайнеры</a></li><li><a href="#uslugi">Лечение каналов под микроскопом</a></li><li><a href="#uslugi">Имплантация зубов</a></li><li><a href="#uslugi">Хирургия и удаление зубов</a></li><li><a href="#uslugi">Художественная реставрация</a></li><li><a href="#uslugi">Профессиональная гигиена</a></li><li><a href="#uslugi">Отбеливание зубов</a></li><li><a href="#uslugi">Диагностика: КТ и <span class="nw">3D-скан</span></a></li><li><a href="#uslugi">Гнатология и ВНЧС</a></li><li><a href="#uslugi">Детская стоматология</a></li></ul></div><a href="#komanda">Врачи</a><a href="#kejsy" class="y">Наши работы</a><a href="#otzyvy" class="x">Отзывы</a><a href="#ceny">Цены</a></nav>
+<a href="#kontakty" class="hd-k">Контакты</a><a class="hd-z js-zapis" href="#kontakty">Записаться</a><a class="hd-p" href="tel:+79060758938" aria-label="Позвонить в клинику"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3c.5 0 .9.3 1 .8l.9 3.3c.1.4 0 .8-.3 1.1L8.3 10.2a11 11 0 0 0 5.5 5.5l1.5-1.5c.3-.3.7-.4 1.1-.3l3.3.9c.5.1.8.5.8 1v3c0 .9-.8 1.7-1.7 1.7C10.6 20.5 3.5 13.4 3.5 5.2c0-.9.8-1.7 1.7-1.7Z"/></svg></a><button class="hd-m js-menu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mn"><i></i>Меню</button></div>
+</header>
+<div class="hd-s" hidden></div>
+<div class="mn" id="mn" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+<div class="mn-t"><svg class="w" viewBox="13 -192 1470 197" aria-hidden="true"><use href="#este-word"/><text x="806" y="0" font-size="200" textLength="690" lengthAdjust="spacing">GLOW</text></svg><button class="mn-x" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg>Закрыть</button></div>
+<nav class="mn-s" aria-label="Разделы"><ul><li><a href="#o-nas">О нас</a></li><li><a href="#uslugi">Услуги</a></li><li><a href="#komanda">Врачи</a></li><li><a href="#kejsy">Наши работы</a></li><li><a href="#otzyvy">Отзывы</a></li><li><a href="#video">Визит в ÉSTÉ</a></li><li><a href="#ceny">Цены</a></li><li><a href="#voprosy">Вопросы</a></li><li><a href="#kontakty">Контакты</a></li></ul></nav>
+<div class="mn-c"><p class="mn-h">Контакты</p><a class="te" href="tel:+79060758938">+7 906 075 89 38</a><div><a href="https://t.me/+79060758938" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79060758938" target="_blank" rel="noopener">WhatsApp</a></div><p>Хорошёвское шоссе, 25А, корп. 1<br>м. Полежаевская <span class="nw">· 9:00–21:00</span></p><a class="hd-z js-zapis" href="#kontakty">Записаться</a></div>
+<div class="mn-u"><p class="mn-h">Услуги</p><ul><li><a href="#uslugi">Виниры</a></li><li><a href="#uslugi">Коронки и вкладки</a></li><li><a href="#uslugi">Брекеты и элайнеры</a></li><li><a href="#uslugi">Лечение каналов под микроскопом</a></li><li><a href="#uslugi">Имплантация зубов</a></li><li><a href="#uslugi">Хирургия и удаление зубов</a></li><li><a href="#uslugi">Художественная реставрация</a></li><li><a href="#uslugi">Профессиональная гигиена</a></li><li><a href="#uslugi">Отбеливание зубов</a></li><li><a href="#uslugi">Диагностика: КТ и <span class="nw">3D-скан</span></a></li><li><a href="#uslugi">Гнатология и ВНЧС</a></li><li><a href="#uslugi">Детская стоматология</a></li></ul></div>
+</div>
 <div class="sc" id="sc"><div class="sc-t"><i class="sc-f"></i></div><nav class="sc-d" aria-label="Положение на странице"></nav></div>
 <div class="zp" id="zapis" role="dialog" aria-modal="true" aria-labelledby="zp-h" hidden><div class="zp-c"><button class="zp-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button><h2 id="zp-h">Запись на консультацию</h2><p>Первая консультация с планом лечения бесплатная. Позвоните или напишите, администратор подберёт удобное время.</p><div class="zp-b"><a href="tel:+79060758938"><span>Позвонить</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3c.5 0 .9.3 1 .8l.9 3.3c.1.4 0 .8-.3 1.1L8.3 10.2a11 11 0 0 0 5.5 5.5l1.5-1.5c.3-.3.7-.4 1.1-.3l3.3.9c.5.1.8.5.8 1v3c0 .9-.8 1.7-1.7 1.7C10.6 20.5 3.5 13.4 3.5 5.2c0-.9.8-1.7 1.7-1.7Z"/></svg></i></a><a class="dk" href="https://t.me/+79060758938" target="_blank" rel="noopener"><span>Написать в Telegram</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 4.2 2.9 11.4c-1 .4-1 1.1-.1 1.4l4.7 1.5 1.8 5.5c.2.7.7.8 1.2.3l2.6-2.4 4.6 3.4c.8.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5ZM9 14.1l8.4-5.3c.4-.2.7 0 .4.3l-6.9 6.3-.3 3-1.6-4.3Z"/></svg></i></a><a class="dk" href="https://wa.me/79060758938" target="_blank" rel="noopener"><span>Написать в WhatsApp</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6ZM12 4.3a7.7 7.7 0 1 1-3.9 14.3l-.3-.2-2.8.8.8-2.7-.2-.3A7.7 7.7 0 0 1 12 4.3ZM9.2 7.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.3Z"/></svg></i></a></div><p class="zp-f">Хорошёвское шоссе, 25А, корп. 1, второй этаж<br>м. Полежаевская · 9:00–21:00</p></div></div>
-<div class="m-bar" id="m-bar"><a class="m-brand" href="#top" aria-label="ÉSTÉ Glow, к началу страницы"><svg class="logo" viewBox="13 -192 1047 197" aria-hidden="true"><use href="#este-word"/><text class="glow-t" x="712" y="0">GLOW</text></svg></a><a class="m-rnd" href="tel:+79060758938" aria-label="Позвонить в клинику"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3c.5 0 .9.3 1 .8l.9 3.3c.1.4 0 .8-.3 1.1L8.3 10.2a11 11 0 0 0 5.5 5.5l1.5-1.5c.3-.3.7-.4 1.1-.3l3.3.9c.5.1.8.5.8 1v3c0 .9-.8 1.7-1.7 1.7C10.6 20.5 3.5 13.4 3.5 5.2c0-.9.8-1.7 1.7-1.7Z"/></svg></a><button class="btn-menu js-menu" type="button" aria-haspopup="dialog">Меню</button></div>
 </div>
 
 <main class="page" id="main">
 <section class="fr" id="top" aria-label="Первый экран"><div class="mk flush">
   <div class="hero">
     <video class="hero-vid" poster="assets/w/hero-poster-1600.webp" autoplay muted loop playsinline preload="auto" aria-label="Улыбающаяся девушка с брекетами"><source src="assets/hero-m.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)"><source src="assets/hero-1080.mp4" type="video/mp4"></video><script>(function(){var v=document.currentScript.previousElementSibling;if(!v||v.tagName!=="VIDEO")return;if(matchMedia("(max-width: 700px) and (orientation: portrait)").matches)v.poster="assets/hero-poster-m.webp";var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||""))){v.removeAttribute("autoplay");[].slice.call(v.querySelectorAll("source")).forEach(function(s){s.remove()});v.load()}})();</script>
-    <div class="h-top" id="hdr">
-      <a class="h-brand" href="#top" aria-label="ÉSTÉ Glow, стоматология эстетики"><svg class="logo" viewBox="0 -192 1060 256" aria-hidden="true"><use href="#este-full"/><text class="glow-t" x="712" y="0">GLOW</text></svg></a>
-      <nav class="h-nav" aria-label="Разделы главной"><a href="#o-nas">О нас</a><a href="#uslugi">Услуги</a><a href="#komanda">Врачи</a><a href="#kejsy">Наши работы</a><a href="#ceny">Цены</a><a href="#kontakty">Контакты</a></nav>
-      <div class="h-acts"><a class="h-tel" href="tel:+79060758938">+7 906 075 89 38</a><a class="rnd h-only-m" href="tel:+79060758938" aria-label="Позвонить в клинику"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3c.5 0 .9.3 1 .8l.9 3.3c.1.4 0 .8-.3 1.1L8.3 10.2a11 11 0 0 0 5.5 5.5l1.5-1.5c.3-.3.7-.4 1.1-.3l3.3.9c.5.1.8.5.8 1v3c0 .9-.8 1.7-1.7 1.7C10.6 20.5 3.5 13.4 3.5 5.2c0-.9.8-1.7 1.7-1.7Z"/></svg></a><a class="rnd h-tg" href="https://t.me/+79060758938" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 4.2 2.9 11.4c-1 .4-1 1.1-.1 1.4l4.7 1.5 1.8 5.5c.2.7.7.8 1.2.3l2.6-2.4 4.6 3.4c.8.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5ZM9 14.1l8.4-5.3c.4-.2.7 0 .4.3l-6.9 6.3-.3 3-1.6-4.3Z"/></svg></a><a class="rnd h-tg h-wa" href="https://wa.me/79060758938" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6ZM12 4.3a7.7 7.7 0 1 1-3.9 14.3l-.3-.2-2.8.8.8-2.7-.2-.3A7.7 7.7 0 0 1 12 4.3ZM9.2 7.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.3Z"/></svg></a><a class="h-cta js-zapis" href="#kontakty">Записаться</a><button class="h-menu js-menu" type="button" aria-haspopup="dialog">Меню</button></div>
-    </div>
     <div class="hero-row"><div class="hero-copy">
       <h1>Стоматология эстетики<br>ÉSTÉ Glow в Москве</h1>
       <p>Будущую улыбку показываем на 3D-модели и примеряем во рту до начала лечения</p>
@@ -1127,39 +1134,33 @@ html.mn-open .sc{visibility:hidden}
 </div>
 
 
-<div id="mn" role="dialog" aria-modal="true" aria-label="Меню"></div>
 <nav class="mtb" aria-label="Разделы и запись"><a href="#uslugi" data-s="uslugi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Услуги</a><a href="#komanda" data-s="komanda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Врачи</a><a href="#ceny" data-s="ceny"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/></svg>Цены</a><a href="#kontakty" data-s="kontakty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Контакты</a><a href="#kontakty" class="z js-zapis"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Запись</a></nav>
 
 <script>
 (function(){
-var d=document,root=d.documentElement,mn=d.getElementById('mn');
-/* Выбранные варианты: меню A (шторка справа), строки услуг B (линия-стрелка), отзывы на телефоне A (колода). По этим классам на <html> работают стили */
-root.classList.add('mv-A','uv-B','rv-A');
-var WM=(d.querySelector('.m-brand')||{}).innerHTML||'ÉSTÉ';
-var SV=[['Виниры'],['Коронки и вкладки'],['Брекеты и элайнеры'],['Лечение каналов под микроскопом'],['Имплантация зубов'],['Хирургия и удаление зубов'],['Художественная реставрация'],['Профессиональная гигиена'],['Отбеливание зубов'],['Диагностика: КТ и 3D-скан'],['Гнатология и ВНЧС'],['Детская стоматология']];
-var SEC=[['О нас','o-nas'],['Врачи','komanda'],['Наши работы','kejsy'],['Отзывы','otzyvy'],['Визит в ÉSTÉ','video'],['Цены','ceny'],['Вопросы','voprosy']];
-var TEL='+7 906 075 89 38',ADR='Москва, Хорошёвское шоссе, 25А, корп. 1<br>м. Полежаевская · приём по записи, 9:00–21:00',CTA='<a class="cta js-zapis" href="#kontakty"><span>Записаться на консультацию</span></a>';
-function svList(){return SV.map(function(s){return '<li><a href="#uslugi"><span>'+s[0]+'</span></a></li>'}).join('')}
-var X='<button class="x js-mx" type="button" aria-label="Закрыть меню">×</button>';
-/* Меню: светлая шторка выезжает справа, «Услуги» раскрываются списком разделов со ссылками на страницы, внизу телефон, адрес и запись. На телефоне шторка во весь экран */
-mn.innerHTML='<div class="mn vA"><div class="sh js-mx"></div><aside class="dr"><div class="dr-h"><span class="wm">'+WM+'</span>'+X+'</div><ol>'+
-'<li class="acc"><button type="button" class="js-acc"><span>Услуги</span><span>+</span></button><ul>'+svList()+'</ul></li>'+
-SEC.map(function(s){return '<li><a href="#'+s[1]+'">'+s[0]+'</a></li>'}).join('')+
-'</ol><div class="dr-f"><a class="tel" href="tel:+79060758938">'+TEL+'</a><p class="addr">'+ADR+'</p>'+CTA+'</div></aside></div>';
-var last=null;
-function open(t){last=t||null;root.classList.add('mn-open');d.body.style.overflow='hidden';var f=mn.querySelector('.x');if(f)setTimeout(function(){f.focus({preventScroll:true})},50)}
-function close(silent){if(!root.classList.contains('mn-open'))return;root.classList.remove('mn-open');d.body.style.overflow='';if(!silent&&last&&last.focus)last.focus({preventScroll:true})}
-/* кнопки «Меню» в шапке первого экрана и в закреплённых шапках открывают и закрывают меню */
-d.addEventListener('click',function(e){
-  var t=e.target.closest('.js-menu');
-  if(t){e.preventDefault();e.stopImmediatePropagation();root.classList.contains('mn-open')?close():open(t)}
-},true);
-mn.addEventListener('click',function(e){
-  if(e.target.closest('.js-mx')){e.preventDefault();close();return}
-  var c=e.target.closest('.js-acc');if(c){c.parentNode.classList.toggle('on');return}
-  if(e.target.closest('a[href^="#"]'))close(true);
-});
-d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+var d=document,root=d.documentElement,hd=d.getElementById('hd'),mn=d.getElementById('mn'),sh=d.querySelector('.hd-s'),us=d.getElementById('hd-u'),ub=d.querySelector('.js-us'),mb=d.querySelector('.js-menu');
+/* Выбранные варианты: строки услуг B (линия-стрелка), отзывы на телефоне A (колода). По этим классам на <html> работают стили */
+root.classList.add('uv-B','rv-A');
+/* Прокрутка: верхняя строка уходит; на телефоне шапка прячется вниз по странице и возвращается при листании вверх */
+var mq=matchMedia('(max-width:820px)'),y0=scrollY,y1=scrollY,tk=false;
+function st(){tk=false;var y=scrollY,top=y<140;if(Math.abs(y-y0)>6||top){hd.classList.toggle('hide',mq.matches&&y>y0&&!top);y0=y}hd.classList.toggle('solid',y>30);if(!us.hidden&&Math.abs(y-y1)>120)drop(false)}
+function req(){if(!tk){tk=true;requestAnimationFrame(st)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);st();
+/* «Услуги»: список под шапкой */
+function drop(on){us.hidden=!on;sh.hidden=!on;hd.classList.toggle('us',on);ub.setAttribute('aria-expanded',String(on));y1=scrollY}
+ub.addEventListener('click',function(){drop(us.hidden)});
+ub.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();drop(true);us.querySelector('a').focus({preventScroll:true})}});
+hd.addEventListener('focusout',function(e){if(!us.hidden&&e.relatedTarget&&e.relatedTarget!==ub&&!us.contains(e.relatedTarget))drop(false)});
+/* Меню */
+function menu(on,back){if(on===!mn.hidden)return;if(on&&!us.hidden)drop(false);mn.hidden=!on;sh.hidden=!on;root.classList.toggle('mn-open',on);d.body.style.overflow=on?'hidden':'';mb.setAttribute('aria-expanded',String(on));
+  if(on)mn.querySelector('.mn-x').focus({preventScroll:true});else if(back)mb.focus({preventScroll:true})}
+mb.addEventListener('click',function(){menu(true)});
+mn.addEventListener('click',function(e){if(e.target.closest('.mn-x'))menu(false,true);else if(e.target.closest('a[href^="#"]'))menu(false)});
+mn.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=mn.querySelectorAll('a,button'),a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}});
+sh.addEventListener('click',function(){drop(false);menu(false,true)});
+us.addEventListener('click',function(e){if(e.target.closest('a'))drop(false)});
+d.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!us.hidden){drop(false);ub.focus({preventScroll:true})}else menu(false,true)});
+addEventListener('resize',function(){if(!mn.hidden&&!mb.offsetParent)menu(false);if(!us.hidden&&!ub.offsetParent)drop(false)});
 })();
 </script>
 
@@ -1230,22 +1231,13 @@ d.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 
   /* Плавающие кнопки появляются после первого экрана */
   var up=$('#fl-up'), tg=$('#fl-tg'), ticking=false;
-  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8;up.classList.toggle('show',past);tg.classList.toggle('show',past&&!callSeen()&&!under())}
-  /* Шапка со звонком на экране — круглая кнопка не нужна */
-  function callSeen(){var b=$('#m-bar');if(b&&b.classList.contains('show')&&getComputedStyle(b).display!='none')return true;var h=$('#hdr');if(!h)return false;var r=h.getBoundingClientRect();return r.bottom>0&&r.top<window.innerHeight}
+  function onScroll(){ticking=false;var past=window.scrollY>window.innerHeight*.8;up.classList.toggle('show',past);tg.classList.toggle('show',past&&!under())}
   /* Кнопка звонка прячется, пока под ней стрелка карусели, «+» вопроса или другая кнопка */
   function under(){var r=tg.getBoundingClientRect();if(!r.width)return false;var pts=[[.5,.5],[0,.5],[1,.5],[.5,0],[.5,1],[.12,.12],[.88,.12],[.12,.88],[.88,.88]];
     for(var i=0;i<pts.length;i++){var es=d.elementsFromPoint(r.left-6+(r.width+12)*pts[i][0],r.top-6+(r.height+12)*pts[i][1]);
       for(var j=0;j<es.length;j++){var e=es[j];if(e===tg||tg.contains(e))continue;var c=e.closest('button,summary,[role=button],input,select,textarea,.faq-q');if(c&&!c.closest('#fl-tg'))return true;break}}return false}
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
   onScroll();
-
-  var mbar=$('#m-bar'), hdrOut=false, lastY=window.scrollY, goingUp=true, mq=window.matchMedia('(max-width:820px)');
-  /* Телефон: шапка со звонком видна, когда листают вверх; листают вниз — шапка уходит, остаётся круглая кнопка звонка. Две кнопки звонка разом не видны */
-  function barUpd(){var y=window.scrollY;if(Math.abs(y-lastY)>6){goingUp=y<lastY;lastY=y}
-    mbar.classList.toggle('show',hdrOut&&(goingUp||!mq.matches||d.documentElement.classList.contains('mn-open')));onScroll()}
-  window.addEventListener('scroll',function(){requestAnimationFrame(barUpd)},{passive:true});
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){hdrOut=!es[0].isIntersecting;barUpd()}).observe($('#hdr'))}
 
 })();
 (function(){var bss=document.querySelectorAll('.bs'),tk=false;
@@ -1329,7 +1321,7 @@ addEventListener('load',function(){var c=navigator.connection;if(c&&(c.saveData|
 
 </script>
 <script>
-/* Этап 4: окно записи, закреплённая шапка, индикатор прокрутки, подсветка текущего раздела */
+/* Этап 4: окно записи, индикатор прокрутки, подсветка текущего раздела */
 (function(){
   var d=document,root=d.documentElement;
   var zp=d.getElementById('zapis'),zpLast=null;
@@ -1341,8 +1333,8 @@ addEventListener('load',function(){var c=navigator.connection;if(c&&(c.saveData|
 
   var SECS=[['top','Начало'],['osobennosti','Особенности'],['o-nas','О нас'],['vrach','Главный врач'],['uslugi','Услуги'],['komanda','Врачи'],['kejsy','Наши работы'],['otzyvy','Отзывы'],['video','Визит в ÉSTÉ'],['ceny','Цены'],['o-klinike','О клинике'],['voprosy','Вопросы'],['kontakty','Контакты']]
     .filter(function(s){return d.getElementById(s[0])});
-  var bar=d.getElementById('d-bar'),fill=d.querySelector('.sc-f'),dots=d.querySelector('.sc-d'),hdr=d.getElementById('hdr');
-  var links=[].slice.call(d.querySelectorAll('.d-nav a,.d-kont,.mtb a[data-s]'));
+  var fill=d.querySelector('.sc-f'),dots=d.querySelector('.sc-d');
+  var links=[].slice.call(d.querySelectorAll('.hd-n>*:not(.hd-u),.hd-k,.mtb a[data-s]'));
   SECS.forEach(function(s){var a=d.createElement('a');a.href='#'+s[0];a.setAttribute('aria-label',s[1]);a.innerHTML='<span>'+s[1]+'</span>';dots.appendChild(a);s.push(a)});
   var tops=[],max=1;
   function measure(){max=Math.max(1,root.scrollHeight-innerHeight);tops=SECS.map(function(s){return d.getElementById(s[0]).getBoundingClientRect().top+scrollY});
@@ -1358,6 +1350,5 @@ addEventListener('load',function(){var c=navigator.connection;if(c&&(c.saveData|
   addEventListener('load',function(){measure();req()});
   setTimeout(function(){measure();req()},1500);
   measure();upd();
-  if(hdr&&'IntersectionObserver' in window){new IntersectionObserver(function(es){bar.classList.toggle('show',!es[0].isIntersecting)}).observe(hdr)}
 })();
 </script>
