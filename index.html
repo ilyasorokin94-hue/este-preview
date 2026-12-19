@@ -261,16 +261,13 @@ body{margin:0;background:#352B25;color:#EBE0D0;font:300 14px/1.45 'Jost','Centur
 .bv .bv-t1{left:4.5%;width:39%}.bv .bv-t2{left:59.5%;width:38%}
 .bv-pn[data-t="1"] .bv-f1,.bv-pn[data-t="2"] .bv-f2,.bv-pn[data-t="1"] .bv-t1,.bv-pn[data-t="2"] .bv-t2{opacity:1;transform:none}
 .bv .bv-sl{--u:1cqi;font:300 clamp(30px,calc(4.3*var(--u)),80px)/1.05 var(--sans);letter-spacing:.02em;text-transform:uppercase;text-wrap:balance;color:var(--ink);margin:0 0 clamp(16px,1.8cqi,32px)}
-.bv .bv-sl{font-size:calc(2.75*var(--u));line-height:1.16;letter-spacing:.05em;text-wrap:wrap;max-width:12em}
-.bv .bv-sl em{display:block;font:italic 400 2.95em/.86 var(--serif);letter-spacing:-.015em;text-transform:none;margin:.06em 0 .1em -.04em}
 @container mk (max-width:900px){
 .bv{--h:calc(100svh - 148px - env(safe-area-inset-bottom,0px));height:calc(var(--h) + 700px)}.bv-pn{top:calc(env(safe-area-inset-top,0px) + 66px);min-height:430px;text-align:center}
 .bv .bv-img{object-position:var(--mx) var(--my)}
 .bv .bv-ph{--to:180deg;--m:72%;left:0;right:0;width:100%;top:0;bottom:auto;height:64%;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 var(--m),rgb(0 0 0/.8) 79%,rgb(0 0 0/.42) 87%,rgb(0 0 0/.12) 94.5%,transparent 100%);mask-image:linear-gradient(180deg,#000 var(--m),rgb(0 0 0/.8) 79%,rgb(0 0 0/.42) 87%,rgb(0 0 0/.12) 94.5%,transparent 100%)}
 .bv .bv-t{left:0;right:0;width:auto;top:auto;translate:none;bottom:clamp(16px,3.4svh,34px);padding:0 20px}
 .bv .cap{font-size:15px;letter-spacing:.04em;white-space:nowrap;margin:0 -14px}.bv .logo{width:min(70cqi,50svh);margin:10px auto 16px}.bv .txt{font-size:16.5px;margin-inline:auto}
-.bv .bv-sl{--u:min(2.1cqi,1.15svh);margin:0 auto 12px}.bv .bv-sl{max-width:none}
-.bv .bv-sl{font-size:calc(2.6*var(--u))}.bv .bv-sl em{margin:.04em 0 .12em}
+.bv .bv-sl{--u:min(2.1cqi,1.15svh);margin:0 auto 12px}
 }
 @media (max-height:700px) and (max-width:900px){.bv .logo{width:58cqi;margin:8px auto 10px}.bv .bv-ph{height:58%}.bv .txt{font-size:15.5px;line-height:1.42}}
 @media (prefers-reduced-motion:reduce){.bv .bv-ph,.bv .bv-t{transform:none!important}}
@@ -950,9 +947,9 @@ new IntersectionObserver(function(e){var s=e[0].intersectionRatio>=.5;if(s===see
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(run)halt();if(cur)shut(cur)}else start(700)})})();</script>
 
 <section class="fr" id="o-nas" aria-label="О бренде ÉSTÉ"><div class="mk pin">
-<div class="bv"><div class="bv-pn paper" data-t="1"><div class="bv-ph bv-f1"><img class="bv-img" decoding="async" loading="lazy" src="assets/w/ob-lupy-1500.webp" srcset="assets/w/ob-lupy-700.webp 700w, assets/w/ob-lupy-1000.webp 1000w, assets/w/ob-lupy-1500.webp 1500w, assets/w/ob-lupy-2100.webp 2100w, assets/w/ob-lupy-2800.webp 2800w" sizes="(max-width:900px) max(100vw, 89vh), max(57vw, 108vh)" alt="Бинокулярные лупы в руках врача" style="--fx:20%;--fy:50%;--mx:30%;--my:50%"></div><div class="bv-ph bv-f2"><img class="bv-img" decoding="async" loading="lazy" src="assets/w/ob-komanda-1500.webp" srcset="assets/w/ob-komanda-700.webp 700w, assets/w/ob-komanda-1000.webp 1000w, assets/w/ob-komanda-1500.webp 1500w, assets/w/ob-komanda-2100.webp 2100w, assets/w/ob-komanda-2800.webp 2800w" sizes="(max-width:900px) max(100vw, 58vh), max(57vw, 70vh)" alt="Четыре врача ÉSTÉ у логотипа на лестнице" style="--fx:100%;--fy:31%;--mx:100%;--my:62%"></div>
+<div class="bv"><div class="bv-pn paper" data-t="1"><div class="bv-ph bv-f1"><img class="bv-img" decoding="async" loading="lazy" src="assets/w/ob-spina-1500.webp" srcset="assets/w/ob-spina-700.webp 700w, assets/w/ob-spina-1000.webp 1000w, assets/w/ob-spina-1500.webp 1500w, assets/w/ob-spina-1650.webp 1650w, assets/w/ob-spina-1850.webp 1850w, assets/w/ob-spina-2100.webp 2100w, assets/w/ob-spina-2800.webp 2800w" sizes="(max-width:500px) and (orientation:portrait) max(100vw, 77.6vh - 115px), (max-width:900px) max(100vw, 78vh), max(57vw, 95vh)" alt="Врач со спины за микроскопом" style="--fx:50%;--fy:22%;--mx:50%;--my:40%"></div><div class="bv-ph bv-f2"><img class="bv-img" decoding="async" loading="lazy" src="assets/w/ob-komanda-1500.webp" srcset="assets/w/ob-komanda-700.webp 700w, assets/w/ob-komanda-1000.webp 1000w, assets/w/ob-komanda-1500.webp 1500w, assets/w/ob-komanda-2100.webp 2100w, assets/w/ob-komanda-2800.webp 2800w" sizes="(max-width:900px) max(100vw, 58vh), max(57vw, 70vh)" alt="Четыре врача ÉSTÉ у логотипа на лестнице" style="--fx:100%;--fy:31%;--mx:100%;--my:62%"></div>
 <div class="bv-t bv-t1"><p class="cap">Стоматология эстетики в Москве</p><svg class="logo" viewBox="13 -192 657 197" role="img" aria-label="ÉSTÉ"><use href="#este-word"/></svg><p class="txt">Оттенок и форму зубов врач подбирает под ваше лицо. Сначала лечим зубы и дёсны, потом меняем эстетику</p></div>
-<div class="bv-t bv-t2"><p class="bv-sl">Там, где медицина становится <em>искусством</em></p><p class="txt">Мы врачи, художники и реставраторы</p></div></div></div>
+<div class="bv-t bv-t2"><p class="bv-sl">Там, где медицина становится искусством</p><p class="txt">Мы врачи, художники и реставраторы</p></div></div></div>
 </div></section>
 
 <section class="fr" id="vrach" aria-label="Главный врач"><div class="mk">
