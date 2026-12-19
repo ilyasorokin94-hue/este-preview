@@ -38,18 +38,32 @@ $$('[data-msw]').forEach(function(sc){var it=[].slice.call(sc.children);if(it.le
 $$('.dr-e').forEach(function(e){if(!('IntersectionObserver' in window)){e.classList.add('in');return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){e.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -25% 0px'}).observe(e)});
 
 /* Телефон: линия образования заполняется при листании, точка загорается, когда линия до неё дошла */
-$$('.dr-e-l').forEach(function(o){var L=$$('li',o),k=false,R=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function f(){k=false;var r=o.getBoundingClientRect(),m=innerHeight*.64;o.style.setProperty('--p',R?1:Math.max(0,Math.min(1,(m-r.top-10)/(r.height-18))).toFixed(4));L.forEach(function(e){e.classList.toggle('on',R||e.getBoundingClientRect().top+17<=m)})}
+$$('.dr-e-l').forEach(function(o){var L=$$('li',o),k=false,R=matchMedia('(prefers-reduced-motion:reduce)').matches,was='';
+  function f(){k=false;var r=o.getBoundingClientRect(),m=innerHeight*.64;var p=R?'1':Math.max(0,Math.min(1,(m-r.top-10)/(r.height-18))).toFixed(4);if(p!==was)o.style.setProperty('--p',was=p);L.forEach(function(e){e.classList.toggle('on',R||e.getBoundingClientRect().top+17<=m)})}
   function q(){if(!k){k=true;requestAnimationFrame(f)}}
   addEventListener('scroll',q,{passive:true});addEventListener('resize',q);f()});
 
 /* Плавающие кнопки: после первого экрана, прячутся над текстом, кнопками, блоком записи и подвалом (логика главной) */
-var up=$('#fl-up'),tg=$('#fl-tg'),zap=$('#zapis-k-vrachu'),tk=false,items=[],at=-1e4,back=0;if(!up||!tg)return;
+var up=$('#fl-up'),tg=$('#fl-tg'),zap=$('#zapis-k-vrachu'),tk=false,G=[],dirty=true,back=0;if(!up||!tg)return;
+if('MutationObserver' in window)new MutationObserver(function(){dirty=true}).observe(d.body,{childList:true,subtree:true});else setInterval(function(){dirty=true},1500);
 function onScroll(){tk=false;var past=scrollY>innerHeight*.8&&!(zap&&zap.getBoundingClientRect().top<innerHeight*.75);put(tg,past);put(up,past)}
-function collect(){at=performance.now();items=[];var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT),n,p;while(n=w.nextNode()){p=n.parentElement;if(/\S/.test(n.data)&&!p.closest('script,style,svg,.hd,.mn,.zp,.fl-tg,.fl-up'))items.push([p,n])}$$('a,button,summary').forEach(function(e){if(!e.closest('.hd,.mn,.zp,.fl-tg,.fl-up'))items.push([e])})}
-function under(b){var r=b.getBoundingClientRect();if(!r.width)return false;if(performance.now()-at>1500)collect();var R=r.height/2+8,x=r.right-r.height/2,y=r.top+r.height/2,g=d.createRange();
+/* проверяем только разделы под кнопкой, а не всю страницу */
+function collect(){dirty=false;G=[];var M=new Map();function add(t){var k=t[0].closest('section.fr');if(!M.has(k)){M.set(k,[]);G.push([k,M.get(k)])}M.get(k).push(t)}var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT),n,p;while(n=w.nextNode()){p=n.parentElement;if(/\S/.test(n.data)&&!p.closest('script,style,svg,.hd,.mn,.zp,.fl-tg,.fl-up'))add([p,n])}$$('a,button,summary').forEach(function(e){if(!e.closest('.hd,.mn,.zp,.fl-tg,.fl-up'))add([e])})}
+function under(b){var r=b.getBoundingClientRect();if(!r.width)return false;if(dirty)collect();var R=r.height/2+8,x=r.right-r.height/2,y=r.top+r.height/2,g=d.createRange();
   function hit(q){var X=Math.max(q.left,Math.min(x,q.right))-x,Y=Math.max(q.top,Math.min(y,q.bottom))-y;return q.width>0&&q.height>0&&X*X+Y*Y<R*R}
-  return items.some(function(t){var e=t[0];if(!hit(e.getBoundingClientRect()))return false;if(t[1]){g.selectNodeContents(t[1]);if(![].some.call(g.getClientRects(),hit))return false}return !e.checkVisibility||e.checkVisibility({opacityProperty:true,visibilityProperty:true})})}
+  return G.some(function(s){if(s[0]){var c=s[0].getBoundingClientRect();if(c.bottom<r.top-200||c.top>r.bottom+200)return false}return s[1].some(function(t){var e=t[0];if(!hit(e.getBoundingClientRect()))return false;if(t[1]){g.selectNodeContents(t[1]);if(![].some.call(g.getClientRects(),hit))return false}return !e.checkVisibility||e.checkVisibility({opacityProperty:true,visibilityProperty:true})})})}
 function put(b,past){var ok=past&&(b.matches(':focus-visible')||!under(b)),now=performance.now();if(!ok){b.free=0;b.classList.remove('show')}else if(!b.classList.contains('show')){if(!b.free)b.free=now;if(now-b.free>=160)b.classList.add('show');else{clearTimeout(back);back=setTimeout(onScroll,170)}}}
 ['scroll','resize'].forEach(function(n){addEventListener(n,function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true})});onScroll();setInterval(function(){if(!d.hidden)onScroll()},600);
 })();
+/* фактура фона: Chrome считает шум заново при каждой перерисовке, поэтому один раз рисуем ту же плитку картинкой в точках этого экрана. Safari и Firefox остаются на исходной */
+(function(){var R=document.documentElement;if(!navigator.userAgentData||!window.CSS||!CSS.supports('background-image','image-set(url("a") 2x)'))return;
+var src={},urls=[];function mk(){var k=devicePixelRatio;['grain','speck'].forEach(function(n){R.style.removeProperty('--'+n)});urls.splice(0).forEach(function(u){URL.revokeObjectURL(u)});
+  if(k>4||(240*k)%1||(300*k)%1)return;
+  Promise.all(['grain','speck'].map(function(n){var t=src[n]||(src[n]=(/url\("(data:[^"]+)"\)/.exec(getComputedStyle(R).getPropertyValue('--'+n))||[])[1]);if(!t)throw 0;
+    var w=+/width='(\d+)'/.exec(t)[1],px=w*k,im=new Image();im.src=t.replace("width='"+w+"' height='"+w+"'","width='"+px+"' height='"+px+"' viewBox='0 0 "+w+" "+w+"'");
+    return im.decode().then(function(){var c=document.createElement('canvas'),g,N=8,h=Math.ceil(px/N);c.width=c.height=px;g=c.getContext('2d',{willReadFrequently:true});return new Promise(function(ok,no){(function part(i){if(i<N){g.save();g.beginPath();g.rect(0,i*h,px,h);g.clip();g.drawImage(im,0,0);g.restore();return later(function(){part(i+1)})}c.toBlob(function(b){if(!b)return no();var u=URL.createObjectURL(b),q=new Image();urls.push(u);q.src=u;q.decode().then(function(){ok([n,u])},no)})})(0)})})}))
+  .then(function(a){if(k===devicePixelRatio)a.forEach(function(x){R.style.setProperty('--'+x[0],'image-set(url("'+x[1]+'") '+k+'x)')})}).catch(function(){})}
+/* рисуем полосами в свободные моменты, чтобы не задерживать касания */
+function later(f){(window.requestIdleCallback||setTimeout)(f)}
+if(document.readyState==='complete')later(mk);else addEventListener('load',function(){later(mk)});
+var z=0,was=devicePixelRatio;addEventListener('resize',function(){if(devicePixelRatio===was)return;was=devicePixelRatio;clearTimeout(z);z=setTimeout(mk,300)})})();
