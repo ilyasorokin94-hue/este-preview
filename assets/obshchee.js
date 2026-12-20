@@ -84,11 +84,10 @@ function later(f){(window.requestIdleCallback||setTimeout)(f)}
 function pusk(){window.__posle?window.__posle(function(){later(mk)}):later(mk)}
 if(document.readyState==='complete')pusk();else addEventListener('load',pusk);
 var z=0,was=devicePixelRatio;addEventListener('resize',function(){if(devicePixelRatio===was)return;was=devicePixelRatio;clearTimeout(z);z=setTimeout(mk,300)})})();
-/* быстрые переходы: страница, на которую навели, открывается заранее; на телефоне заранее приходит её текст, когда палец коснулся ссылки */
+/* быстрые переходы: текст страницы приходит заранее, когда на ссылку навели или коснулись её. Саму страницу заранее не запускаем: счётчик посчитал бы визит, которого не было */
 (function(){var d=document,c=navigator.connection,k=d.currentScript&&new URL('../',d.currentScript.src).href;if(!k||c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
 var tut=location.href.split(/[?#]/)[0].replace(/index\.html$/,''),ne={not:{selector_matches:'[target=_blank],[download],[href^="#"],[aria-current]'}},put=new URL(k).pathname;
-if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var mysh=matchMedia('(hover:hover) and (pointer:fine)').matches,s=d.createElement('script'),r={prefetch:[{where:{and:[{href_matches:put+'*'},ne]},eagerness:'moderate'}]};
-  if(mysh)r.prerender=[{where:{and:[{href_matches:put+'*'},{not:{href_matches:put+'(#.*)?'}},{not:{href_matches:put}},ne]},eagerness:'moderate'}];
+if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var s=d.createElement('script'),r={prefetch:[{where:{and:[{href_matches:put+'*'},ne]},eagerness:'moderate'}]};
   s.type='speculationrules';s.textContent=JSON.stringify(r);d.head.appendChild(s);return}
 var est={};function zov(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;var u=a.href.split('#')[0];if(u.indexOf(k)||u===tut||est[u]||/\.\w+$/.test(u))return;est[u]=1;fetch(u,{priority:'low',credentials:'same-origin'}).catch(function(){})}
 d.addEventListener('touchstart',zov,{passive:true,capture:true});d.addEventListener('mouseover',zov,{passive:true})})();

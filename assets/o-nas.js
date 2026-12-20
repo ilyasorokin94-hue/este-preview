@@ -11,7 +11,7 @@ function lay(){var W=box.getBoundingClientRect().width;if(!W)return;wid=W;
  for(j=1;j<=n;j++){best[j]=1e9;s=0;for(i=j-1;i>=0&&j-i<12;i--){s+=k[i];h=(W-g*(j-i-1))/s;c=h/H;c=c>1?c-1:1/c-1;c=best[i]+c*c;if(c<best[j]){best[j]=c;from[j]=i}}}
  for(j=n;j>0;j=i){i=from[j];s=0;for(c=i;c<j;c++)s+=k[c];h=Math.min((W-g*(j-i-1))/s,H*1.9);for(c=i;c<j;c++){V[c].style.width=(Math.floor(k[c]*h*50)/50-.02)+'px';V[c].style.height=h.toFixed(2)+'px'}}
  more.hidden=!!tema||all}
-box.classList.add('js');lay();
+box.classList.add('js');(window.__bl||function(e,f){f()})(box,lay);
 if('ResizeObserver' in window)new ResizeObserver(function(){if(Math.abs(box.getBoundingClientRect().width-wid)>.4)lay()}).observe(box);else addEventListener('resize',lay);
 function fade(){box.classList.remove('in');box.offsetWidth;box.classList.add('in')}
 T.forEach(function(b){b.addEventListener('click',function(){tema=b.getAttribute('data-t');T.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});lay();fade();
