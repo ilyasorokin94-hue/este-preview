@@ -245,3 +245,6 @@ a.us-g-f:hover img{transform:scale(1.03)}
 @media (min-width:821px) and (max-aspect-ratio:3/2){
   .us-h .dr-h-ph{left:calc(var(--hl,7%) + max(var(--sd,0%),5%));right:calc(max(var(--sd,0%),5%) * -1);bottom:auto;aspect-ratio:1.49;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 14%,#000 34%),linear-gradient(0deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 14%,#000 34%),linear-gradient(0deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
 }
+/* вопрос и ссылки в пояснении к цене */
+.us-s .us-q+.dr-s-n{margin-top:0}
+.mk .us-s .dr-s-n .dr-ln:hover{color:var(--mocha)}
