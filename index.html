@@ -549,23 +549,31 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
 @container mk (max-width:700px){.v15b .arrows{--ax:43cqi}}
 @container mk (max-width:700px){.v15b-c{width:72cqi;width:round(72cqi,1px)}.v15b-tr{gap:0}}
 /* 09 Цены */
-.r10c{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4.4cqi,72px);align-items:center}
-.r10c::before{content:"";position:absolute;left:76%;top:50%;width:min(80cqi,1000px);aspect-ratio:1.6;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(243,221,176,.16),transparent);pointer-events:none}
-.r10c-l{position:relative}
-.r10c-l .h2{font-size:clamp(30px,4.7cqi,92px);line-height:1.04}
-.r10c-l .txt{margin-top:18px;text-wrap:balance;max-width:25em;font-size:clamp(16px,1.4cqi,23px);line-height:1.45}
-.r10c-l .pill{margin-top:clamp(22px,2.8cqi,40px)}
-.r10c-rc{position:relative;width:min(100%,clamp(380px,33cqi,580px));justify-self:center;padding:clamp(28px,3cqi,44px) clamp(24px,2.8cqi,40px) 44px;background:#fbf8f2;color:var(--ink);font-size:clamp(14px,1.1cqi,16px);line-height:1.4;transform:rotate(-1.2deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.5));
-  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 12px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 12px repeat-x}
-.r10c-rc .logo{width:clamp(110px,9cqi,140px);margin:0 auto 8px;color:var(--ink)}
-.r10c-rc .c{text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
-.r10c-rc hr{border:0;border-top:1px dashed rgba(56,45,39,.4);margin:18px 0}
-.r10c-rc p.r{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
-.r10c-rc p.r span:last-child{white-space:nowrap}
-.r10c-rc p.t{display:flex;justify-content:space-between;align-items:baseline;font:400 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
-.r10c-rc p.t span:last-child{font:400 clamp(44px,4.4cqi,64px)/.9 var(--serif);letter-spacing:0}
-.r10c-rc p.f{margin-top:20px;text-align:center;font:italic 400 clamp(15px,1.2cqi,18px)/1.3 var(--serif);color:var(--ink-soft)}
-@container mk (max-width:700px){.r10c{grid-template-columns:1fr;gap:0}.r10c::before{left:50%}.r10c-l{display:contents}.r10c-l .h2{font-size:clamp(24px,7.2cqi,31px);line-height:1.1}.r10c-l .txt{margin-top:12px}.r10c-rc{order:1;width:min(100%,400px);margin-top:24px;transform:none}.r10c-l .pill{order:2;margin-top:24px}}
+/* «Приходите познакомиться»: чек — главный герой. --u — мера от ширины и высоты экрана: секция с кнопкой видна целиком под шапкой */
+#ceny .mk{--vs:0px}
+.r10c{--u:min(1.2cqi,calc((100svh - 84px)/44));display:grid;grid-template-columns:auto minmax(0,auto);justify-content:center;align-items:center;gap:calc(var(--u)*8);min-height:clamp(600px,calc(100svh - 84px),840px);padding:calc(var(--u)*1.8) 0 calc(var(--u)*2.4)}
+.r10c-c{order:-1;width:calc(var(--u)*32);transform:rotate(-4deg);filter:drop-shadow(0 34px 34px rgba(0,0,0,.45))}
+.r10c-rc{--z:16px;padding:calc(var(--u)*2.4) calc(var(--u)*2.8) calc(var(--u)*2.8);background:#fbf8f2;color:var(--ink);text-align:center;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--z) + 1px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--z)*1.5) var(--z) repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--z) + 1px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--z)*1.5) var(--z) repeat-x}
+.r10c-rc .logo{display:block;width:calc(var(--u)*10.5);margin:0 auto calc(var(--u)*.5);color:var(--ink)}
+.r10c-rc .c{margin-bottom:calc(var(--u)*1);font-size:clamp(12px,calc(var(--u)*.8),15px);line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.r10c-rc .r{display:flex;justify-content:space-between;gap:16px;padding:calc(var(--u)*.62) 0;border-bottom:1px dashed rgba(56,45,39,.38);font-size:clamp(15px,calc(var(--u)*1.2),22px);line-height:1.2}
+.r10c-rc .r span:last-child{white-space:nowrap}
+.r10c-rc .t{margin:calc(var(--u)*1.6) 0 calc(var(--u)*1);font-size:clamp(14px,calc(var(--u)*1.05),19px);font-weight:400;line-height:1;letter-spacing:.12em;text-transform:uppercase}
+.r10c-rc .n{margin-bottom:calc(var(--u)*1.7);font:300 calc(var(--u)*16.5)/.74 var(--sans);letter-spacing:-.02em;word-spacing:-.13em;white-space:nowrap}
+.r10c-rc .f{font:italic 400 clamp(16px,calc(var(--u)*1.25),22px)/1.25 var(--serif);color:var(--ink-soft)}
+.r10c-l .h2{font-size:clamp(28px,calc(var(--u)*3.9),76px);line-height:1.06}
+.r10c-l .h2 span{display:block}
+.r10c-l .txt{max-width:22em;margin:calc(var(--u)*1.3) 0 calc(var(--u)*2);font-size:clamp(16px,calc(var(--u)*1.3),24px);line-height:1.45;text-wrap:balance}
+.r10c-l .pill{position:relative;z-index:2;justify-content:center;height:clamp(50px,3.1cqi,60px);padding:0 34px;font-size:clamp(14.5px,.95cqi,17px);font-weight:400}
+@container mk (max-width:1000px){.r10c{--u:1.3cqi;gap:40px;min-height:560px}.r10c-c{width:min(44cqi,400px)}}
+@container mk (max-width:700px){
+  .r10c{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:16px 0 30px}
+  .r10c-l{display:contents}.r10c-l .h2{font-size:clamp(24px,7.2cqi,31px);line-height:1.1;text-align:center}
+  .r10c-c{order:1;width:min(88%,360px);margin:30px auto 34px}
+  .r10c-l .pill{order:2;height:54px;padding:0 20px;font-size:16px}.r10c-l .txt{order:3;margin:16px auto 0;font-size:15.5px;text-align:center}
+  .r10c-rc{--z:13px;padding:24px 22px 34px}.r10c-rc .logo{width:104px;margin-bottom:6px}.r10c-rc .c{margin-bottom:8px;font-size:12px}.r10c-rc .r{padding:8px 0;font-size:15.5px}
+  .r10c-rc .t{margin:20px 0 14px;font-size:14px}.r10c-rc .n{margin-bottom:22px;font-size:150px}.r10c-rc .f{font-size:16.5px}
+}
 /* 10 О клинике */
 .ok-h .txt{max-width:24em;text-align:right}
 .ok-h .cap{margin-bottom:10px}
@@ -1235,11 +1243,10 @@ function go(k){i=Math.max(0,Math.min(s.length-1,k));tr.style.transform='translat
 
 <section class="fr" id="ceny" aria-label="Приходите познакомиться: первая консультация"><div class="mk">
 <div class="r10c">
-  <div class="r10c-l"><h2 class="h2">Приходите познакомиться</h2><p class="txt">Первая консультация с планом лечения бесплатная. Если нужны снимки, врач скажет об этом заранее и назовёт цену.</p>
-    <a class="pill cream js-zapis" href="#kontakty"><span>Записаться на консультацию</span></a></div>
-  <div class="r10c-rc"><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><p class="c">Первый визит</p><hr>
-    <p class="r"><span>Консультация врача</span><span>0 ₽</span></p><p class="r"><span>Осмотр и разбор снимков</span><span>0 ₽</span></p><p class="r"><span>План: этапы, сроки, цены</span><span>0 ₽</span></p><hr>
-    <p class="t"><span>Итого</span><span>0 ₽</span></p><p class="f">Решение о лечении остаётся за вами</p></div>
+  <div class="r10c-l"><h2 class="h2"><span>Приходите </span><span>познакомиться</span></h2><p class="txt">Первая консультация с планом лечения бесплатная. Если нужны снимки, врач скажет об этом заранее и назовёт цену.</p><a class="pill cream js-zapis" href="#kontakty"><span>Записаться на консультацию</span></a></div>
+  <div class="r10c-c"><div class="r10c-rc"><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><p class="c">Первый визит</p>
+    <p class="r"><span>Консультация врача</span><span>0 ₽</span></p><p class="r"><span>Осмотр и разбор снимков</span><span>0 ₽</span></p><p class="r"><span>План: этапы, сроки, цены</span><span>0 ₽</span></p>
+    <p class="t">Итого</p><p class="n">0 ₽</p><p class="f">Решение о лечении остаётся за вами</p></div></div>
 </div>
 </div></section>
 
