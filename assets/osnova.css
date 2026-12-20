@@ -283,6 +283,8 @@ html.mn-open .hd-s{z-index:79}
 .ui .hd-m{gap:9px;margin-left:8px}
 .hd-m i{width:22px}
 .hd.solid .hd-r{padding-right:18px}
+.hd{transition:transform .28s cubic-bezier(.3,.7,.2,1),left .35s,right .35s,top .35s;will-change:transform}
+.q19a-t{top:24px!important}
 .mn{width:100%;gap:22px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 34px) max(18px,env(safe-area-inset-left,0px))}
 .mn-t svg.w{height:28px}}
 @media (max-width:389px){.hd.solid{--px:14px}
