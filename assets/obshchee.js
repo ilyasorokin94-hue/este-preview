@@ -91,3 +91,6 @@ if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.suppo
   s.type='speculationrules';s.textContent=JSON.stringify(r);d.head.appendChild(s);return}
 var est={};function zov(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;var u=a.href.split('#')[0];if(u.indexOf(k)||u===tut||est[u]||/\.\w+$/.test(u))return;est[u]=1;fetch(u,{priority:'low',credentials:'same-origin'}).catch(function(){})}
 d.addEventListener('touchstart',zov,{passive:true,capture:true});d.addEventListener('mouseover',zov,{passive:true})})();
+/* бесконечные движения (лента отзывов, стрелка «листайте») стоят, пока их не видно */
+addEventListener('load',function(){if(window.IntersectionObserver)setTimeout(function(){var o=new IntersectionObserver(function(e){e.forEach(function(x){x.target.classList.toggle('vne',!x.isIntersecting)})},{rootMargin:'100px'});
+[].forEach.call(document.querySelectorAll('.n14d-marq,.mdots'),function(x){o.observe(x)})},1500)});
