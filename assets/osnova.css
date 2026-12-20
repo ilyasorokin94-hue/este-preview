@@ -364,3 +364,4 @@ body{background:#352B25 var(--grain)}.page .mk{background:none}
 .mk .u0-all{margin-top:clamp(24px,2.8cqi,46px);height:clamp(52px,4.2cqi,64px);min-width:clamp(270px,24cqi,370px);font-size:clamp(16px,1.15cqi,18px)}
 @container mk (max-width:700px){.mk .u0-all{width:100%;margin-top:22px;height:56px;font-size:16.5px}}
 /* /us-menu */
+@supports (content-visibility:auto) and (not (font:-apple-system-body)){section.fr~section.fr:not(.us-n-s){content-visibility:auto;contain-intrinsic-size:auto 900px}}

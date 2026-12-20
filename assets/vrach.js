@@ -56,14 +56,24 @@ function under(b){var r=b.getBoundingClientRect();if(!r.width)return false;if(di
 function put(b,past){var ok=past&&(b.matches(':focus-visible')||!under(b)),now=performance.now();if(!ok){b.free=0;b.classList.remove('show')}else if(!b.classList.contains('show')){if(!b.free)b.free=now;if(now-b.free>=160)b.classList.add('show');else{clearTimeout(back);back=setTimeout(onScroll,170)}}}
 ['scroll','resize'].forEach(function(n){addEventListener(n,function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true})});onScroll();setInterval(function(){if(!d.hidden)onScroll()},600);
 })();
+/* раскладка по частям: после загрузки досчитываем разделы по одному, когда страница свободна; ссылка на раздел или клавиша — сразу все */
+(function(){var d=document,S=[].slice.call(d.querySelectorAll('section.fr')),i=0,w=window.requestIdleCallback||function(f){setTimeout(f,60)};
+function one(){S[i++].style.contentVisibility='visible'}
+function all(){while(i<S.length)one()}
+function step(){if(i<S.length){one();S[i-1].offsetHeight;w(step)}}
+if(location.hash)return all();
+d.addEventListener('keydown',all,true);d.addEventListener('click',function(e){if(e.target.closest('a[href*="#"],button'))all()},true);addEventListener('hashchange',all);
+addEventListener('load',function(){setTimeout(function(){w(step)},500)})})();
 /* фактура фона: Chrome считает шум заново при каждой перерисовке, поэтому один раз рисуем ту же плитку картинкой в точках этого экрана. Safari и Firefox остаются на исходной */
 (function(){var R=document.documentElement;if(!navigator.userAgentData||!window.CSS||!CSS.supports('background-image','image-set(url("a") 2x)'))return;
-var src={},urls=[];function mk(){var k=devicePixelRatio;['grain','speck'].forEach(function(n){R.style.removeProperty('--'+n)});urls.splice(0).forEach(function(u){URL.revokeObjectURL(u)});
+var src={},urls=[],M=[];function mk(){var k=devicePixelRatio;M=[].slice.call(document.querySelectorAll('.ui,section.fr'));M.forEach(function(e){e.style.removeProperty('--grain');e.style.removeProperty('--speck')});document.body.style.backgroundImage='';urls.splice(0).forEach(function(u){URL.revokeObjectURL(u)});
   if(k>4||(240*k)%1||(300*k)%1)return;
   Promise.all(['grain','speck'].map(function(n){var t=src[n]||(src[n]=(/url\("(data:[^"]+)"\)/.exec(getComputedStyle(R).getPropertyValue('--'+n))||[])[1]);if(!t)throw 0;
     var w=+/width='(\d+)'/.exec(t)[1],px=w*k,im=new Image();im.src=t.replace("width='"+w+"' height='"+w+"'","width='"+px+"' height='"+px+"' viewBox='0 0 "+w+" "+w+"'");
     return im.decode().then(function(){var c=document.createElement('canvas'),g,N=8,h=Math.ceil(px/N);c.width=c.height=px;g=c.getContext('2d',{willReadFrequently:true});return new Promise(function(ok,no){(function part(i){if(i<N){g.save();g.beginPath();g.rect(0,i*h,px,h);g.clip();g.drawImage(im,0,0);g.restore();return later(function(){part(i+1)})}c.toBlob(function(b){if(!b)return no();var u=URL.createObjectURL(b),q=new Image();urls.push(u);q.src=u;q.decode().then(function(){ok([n,u])},no)})})(0)})})}))
-  .then(function(a){if(k===devicePixelRatio)a.forEach(function(x){R.style.setProperty('--'+x[0],'image-set(url("'+x[1]+'") '+k+'x)')})}).catch(function(){})}
+  .then(function(a){var V=a.map(function(x){return 'image-set(url("'+x[1]+'") '+k+'x)'});if(getComputedStyle(document.body).backgroundImage!=='none')document.body.style.backgroundImage=V[0];
+    /* по одному разделу за раз: замена сразу на всём документе пересчитывала все стили одной долгой задачей */
+    (function put(i){if(k!==devicePixelRatio||!M[i])return;M[i].style.setProperty('--grain',V[0]);M[i].style.setProperty('--speck',V[1]);later(function(){put(i+1)})})(0)}).catch(function(){})}
 /* рисуем полосами в свободные моменты, чтобы не задерживать касания */
 function later(f){(window.requestIdleCallback||setTimeout)(f)}
 if(document.readyState==='complete')later(mk);else addEventListener('load',function(){later(mk)});

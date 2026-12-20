@@ -782,6 +782,8 @@ img.hero-vid{object-fit:cover}
   .t1 figure::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(0deg,rgba(42,33,28,.82),rgba(42,33,28,.5) 45%,rgba(42,33,28,0))}
   .t1-d{position:absolute;z-index:1;left:14px;right:70px;bottom:12px;color:var(--paper-hi)}
 }
+/* раскладка по частям: пока страница открывается, браузер считает только ближние разделы, остальные досчитывает скрипт в паузах. Safari оставляем как было */
+@supports (content-visibility:auto) and (not (font:-apple-system-body)){section.fr~section.fr:not(.us-n-s){content-visibility:auto;contain-intrinsic-size:auto 900px}}
 </style>
 <style>
 
@@ -1556,7 +1558,7 @@ d.querySelectorAll('.kl').forEach(function(a){var box=a.querySelector('.kl-vp'),
   function show(k){i=(k+n)%n;t=0;place();bars(R?1:0)}
   /* пока кадр не загрузился, время стоит, как в сторис */
   function tick(now){if(!seen){raf=0;return}var dt=Math.min(now-last,100),im=cs[i].querySelector('img');last=now;if(!R&&!hold&&im.complete&&im.naturalWidth){t+=dt;if(t>=D)show(i+1);else bars(t/D)}raf=requestAnimationFrame(tick)}
-  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near=true;place(true)}},{rootMargin:'100% 0px'}).observe(a);
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near=true;place(true)}},{rootMargin:'250% 0px'}).observe(a);
   new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}},{threshold:.35}).observe(box);
   new ResizeObserver(function(){place(true)}).observe(box);
   pb.addEventListener('click',function(){show(i-1)});nb.addEventListener('click',function(){show(i+1)});
@@ -1582,14 +1584,24 @@ function next(){while(n<4&&Q.length){var k=0,m=1/0;Q.forEach(function(i,j){var f
 setTimeout(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);[].forEach.call(e.target.querySelectorAll('img[loading="lazy"]'),function(i){if(i.getClientRects().length)Q.push(i)})});next()},{rootMargin:'300% 0px'});
 [].forEach.call(document.querySelectorAll('section.fr'),function(s){io.observe(s)})},600)});
 (function(){var w=document.querySelectorAll('.ok-w');function on(){[].forEach.call(w,function(x){x.classList.add('im')})}if(!w.length)return;if(!window.IntersectionObserver)return on();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();on()}},{rootMargin:'250% 0px'}).observe(w[0].parentNode)})();
+/* раскладка по частям: после загрузки досчитываем разделы по одному, когда страница свободна; ссылка на раздел или клавиша — сразу все */
+(function(){var d=document,S=[].slice.call(d.querySelectorAll('section.fr')),i=0,w=window.requestIdleCallback||function(f){setTimeout(f,60)};
+function one(){S[i++].style.contentVisibility='visible'}
+function all(){while(i<S.length)one()}
+function step(){if(i<S.length){one();S[i-1].offsetHeight;w(step)}}
+if(location.hash)return all();
+d.addEventListener('keydown',all,true);d.addEventListener('click',function(e){if(e.target.closest('a[href*="#"],button'))all()},true);addEventListener('hashchange',all);
+addEventListener('load',function(){setTimeout(function(){w(step)},500)})})();
 /* фактура фона: Chrome считает шум заново при каждой перерисовке, поэтому один раз рисуем ту же плитку картинкой в точках этого экрана. Safari и Firefox остаются на исходной */
 (function(){var R=document.documentElement;if(!navigator.userAgentData||!window.CSS||!CSS.supports('background-image','image-set(url("a") 2x)'))return;
-var src={},urls=[];function mk(){var k=devicePixelRatio;['grain','speck'].forEach(function(n){R.style.removeProperty('--'+n)});urls.splice(0).forEach(function(u){URL.revokeObjectURL(u)});
+var src={},urls=[],M=[];function mk(){var k=devicePixelRatio;M=[].slice.call(document.querySelectorAll('.ui,section.fr'));M.forEach(function(e){e.style.removeProperty('--grain');e.style.removeProperty('--speck')});document.body.style.backgroundImage='';urls.splice(0).forEach(function(u){URL.revokeObjectURL(u)});
   if(k>4||(240*k)%1||(300*k)%1)return;
   Promise.all(['grain','speck'].map(function(n){var t=src[n]||(src[n]=(/url\("(data:[^"]+)"\)/.exec(getComputedStyle(R).getPropertyValue('--'+n))||[])[1]);if(!t)throw 0;
     var w=+/width='(\d+)'/.exec(t)[1],px=w*k,im=new Image();im.src=t.replace("width='"+w+"' height='"+w+"'","width='"+px+"' height='"+px+"' viewBox='0 0 "+w+" "+w+"'");
     return im.decode().then(function(){var c=document.createElement('canvas'),g,N=8,h=Math.ceil(px/N);c.width=c.height=px;g=c.getContext('2d',{willReadFrequently:true});return new Promise(function(ok,no){(function part(i){if(i<N){g.save();g.beginPath();g.rect(0,i*h,px,h);g.clip();g.drawImage(im,0,0);g.restore();return later(function(){part(i+1)})}c.toBlob(function(b){if(!b)return no();var u=URL.createObjectURL(b),q=new Image();urls.push(u);q.src=u;q.decode().then(function(){ok([n,u])},no)})})(0)})})}))
-  .then(function(a){if(k===devicePixelRatio)a.forEach(function(x){R.style.setProperty('--'+x[0],'image-set(url("'+x[1]+'") '+k+'x)')})}).catch(function(){})}
+  .then(function(a){var V=a.map(function(x){return 'image-set(url("'+x[1]+'") '+k+'x)'});if(getComputedStyle(document.body).backgroundImage!=='none')document.body.style.backgroundImage=V[0];
+    /* по одному разделу за раз: замена сразу на всём документе пересчитывала все стили одной долгой задачей */
+    (function put(i){if(k!==devicePixelRatio||!M[i])return;M[i].style.setProperty('--grain',V[0]);M[i].style.setProperty('--speck',V[1]);later(function(){put(i+1)})})(0)}).catch(function(){})}
 /* рисуем полосами в свободные моменты, чтобы не задерживать касания */
 function later(f){(window.requestIdleCallback||setTimeout)(f)}
 if(document.readyState==='complete')later(mk);else addEventListener('load',function(){later(mk)});
