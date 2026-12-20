@@ -1,6 +1,9 @@
 /* Скрипты главной. Общая часть (шапка, фактура, раскладка по частям) — в obshchee.js, он подключён раньше */
 (function(){
 var bl=window.__bl||function(e,f){f()};
+/* стили и скрипт внутренних страниц приходят заранее, когда главная уже открыта и свободна: первый переход открывается сразу с ними */
+(function(){var t=document.currentScript&&document.currentScript.getAttribute('data-dalshe'),c=navigator.connection;if(!t||c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+addEventListener('load',function(){setTimeout(function(){t.split(' ').forEach(function(u){var l=document.createElement('link');l.rel='prefetch';l.as=/css/.test(u)?'style':'script';l.href=u;document.head.appendChild(l)})},1200)})})();
 (function(){var box=document.querySelector('.f1k');if(!box)return;var A=[].slice.call(box.querySelectorAll('article')),calm=matchMedia('(prefers-reduced-motion:reduce)'),wide=matchMedia('(min-width:821px)'),HOLD=3100,LAPS=3,cur=null,near=false,seen=false,run=false,man=false,lap=0,t,sc;
 /* ролики грузятся только у секции; при «меньше движения» и экономии трафика остаётся кадр */
 function quiet(){return calm.matches||(navigator.connection&&navigator.connection.saveData)}

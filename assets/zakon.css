@@ -6,17 +6,20 @@
 .zk-n+.lg{margin-top:8px}
 .zk-n :focus-visible,.zk-c :focus-visible,.zk-d :focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
 @media (max-width:820px){.zk-n{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.n20 .zk-n a,.n20 .zk-n button{min-height:46px;font-size:14.5px}}
-.zk-c{position:fixed;z-index:50;right:calc(max(clamp(16px,2.15vw,36px),env(safe-area-inset-right,0px) + 14px) + 84px);bottom:22px;width:430px;padding:20px 22px;border-radius:16px;background:#F4EEE4;color:#2A211C;border:1px solid rgba(42,33,28,.16);box-shadow:0 22px 60px -18px rgba(0,0,0,.6);font:400 15px/1.45 var(--sans,'Jost',sans-serif);animation:zk-in .35s ease-out}
+.zk-c{position:fixed;z-index:38;right:calc(max(clamp(16px,2.15vw,36px),env(safe-area-inset-right,0px) + 14px) + 84px);bottom:22px;width:430px;padding:16px 18px;border-radius:16px;background:#F4EEE4;color:#2A211C;border:1px solid rgba(42,33,28,.16);box-shadow:0 22px 60px -18px rgba(0,0,0,.6);font:400 15px/1.45 var(--sans,'Jost',sans-serif);animation:zk-in .35s ease-out;transition:opacity .2s,visibility .2s}
 .zk-c[hidden]{display:none}
+/* уступает место кнопке записи; под меню, панелью услуг, окнами и при вводе в форму не видно */
+.zk-c.zk-off{opacity:0;visibility:hidden}
+html:has([aria-modal=true]:not([hidden]),#hd-u:not([hidden]),dialog[open],form :is(input,textarea,select):focus) .zk-c{opacity:0;visibility:hidden}
 .zk-c:focus{outline:none}
 .zk-c p{margin:0}
 .zk-c a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .zk-c button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .zk-c :focus-visible{outline-color:#2A211C}
-.zk-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.zk-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .zk-b button{min-height:46px;padding:0 10px;border-radius:999px;border:1px solid #473A32;background:#473A32;color:#F4EEE4;font-size:15px;line-height:1.15;transition:background .2s}
 .zk-b button:hover{background:#2A211C}
-.zk-c .zk-t{display:block;min-height:40px;margin:4px auto -10px;padding:0 14px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.zk-c .zk-t{margin-left:8px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
 .zk-h{font-size:18px}
 .zk-r{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(42,33,28,.18)}
 .zk-h+.zk-r{margin-top:12px}
@@ -28,9 +31,10 @@ label.zk-r{cursor:pointer}
 .zk-r input:checked{background:#473A32}.zk-r input:checked::after{transform:translateX(20px);background:#F4EEE4}
 @keyframes zk-in{from{opacity:0;transform:translateY(10px)}}
 @media (max-width:940px){.zk-c{width:370px}}
-@media (max-width:820px){.zk-c{z-index:61;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 66px);bottom:auto;width:auto;padding:13px 14px 12px;border-radius:14px;font-size:14px;line-height:1.36}
-.zk-b{margin-top:10px}.zk-b button{min-height:44px;font-size:14.5px;padding:0 6px}.zk-c .zk-t{position:static;min-height:34px;margin:2px auto -8px}}
-@media (prefers-reduced-motion:reduce){.zk-c{animation:none}}
+html.zk-on :is(#podval,footer.page)>.mk{padding-bottom:calc(var(--zk) + 16px)}
+@media (max-width:820px){.zk-c{left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:auto;padding:10px 12px;border-radius:16px;font-size:14px;line-height:1.36}
+.zk-b{margin-top:8px}.zk-b button{min-height:44px;font-size:14.5px;padding:0 6px}}
+@media (prefers-reduced-motion:reduce){.zk-c{animation:none;transition:none}}
 @media print{.zk-c{display:none}}
 /* страницы документов */
 .zk-top .dr-h,.zk-top{min-height:0}

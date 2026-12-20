@@ -2,7 +2,7 @@
    Подключается с defer перед остальными скриптами. До первого кадра здесь нельзя спрашивать у браузера размеры: он ради этого пересчитывает всю страницу. */
 /* раскладка по частям: пока страница открывается, браузер считает только ближние разделы (content-visibility в osnova.css и index.html), остальные досчитываем здесь по одному, когда страница свободна.
    __bl(элемент, функция) — выполнить, когда раздел элемента посчитан; вне режима — в ближайшем кадре */
-(function(){var d=document,S=[].slice.call(d.querySelectorAll('section.fr')),i=0,vkl=window.CSS&&CSS.supports('content-visibility','auto')&&!CSS.supports('font','-apple-system-body')&&!location.hash,w=window.requestIdleCallback||function(f){setTimeout(f,60)},posle=[];
+(function(){var d=document,S=[].slice.call(d.querySelectorAll('section.fr,.ce-g')),i=0,vkl=window.CSS&&CSS.supports('content-visibility','auto')&&!CSS.supports('font','-apple-system-body')&&!location.hash,w=window.requestIdleCallback||function(f){setTimeout(f,60)},posle=[];
 function beg(s){var q=s.__q;s.__q=0;if(q)q.forEach(function(f){f()})}
 function one(){var s=S[i++];s.style.contentVisibility='visible';return s}
 function konec(){beg(S[0]);posle.splice(0).forEach(function(f){f()});dispatchEvent(new Event('resize'))}
