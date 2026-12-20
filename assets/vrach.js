@@ -11,14 +11,15 @@ if(zp){d.addEventListener('click',function(e){var t=e.target.closest('.js-zapis'
   d.addEventListener('keydown',function(e){if(e.key==='Escape')zpClose()})}
 
 /* Случаи: лента листается пальцем, стрелками и списком слева */
-$$('.dr-w').forEach(function(w){var tr=$('.dr-tr',w),C=$$('.dr-c',tr),L=$$('ol button',w),B=$$('.dr-nav button',w),n=$('.dr-nav b',w),cur=0,q=0;
+$$('.dr-w').forEach(function(w){var tr=$('.dr-tr',w),C=$$('.dr-c',tr),N=$('.dr-nav',w),B=$$('button',N),n=$('b',N),cur=0,q=0;
   function x(i){return C[i].offsetLeft-C[0].offsetLeft}
-  function mark(i){cur=i;n.textContent=i+1;B[0].disabled=!i;B[1].disabled=i===C.length-1;L.forEach(function(b,k){b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
-  function go(i){i=Math.max(0,Math.min(C.length-1,i));tr.scrollTo({left:x(i),behavior:Math.abs(i-cur)>1||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});mark(i)}
-  tr.addEventListener('scroll',function(){clearTimeout(q);q=setTimeout(function(){var b=0;C.forEach(function(c,i){if(Math.abs(x(i)-tr.scrollLeft)<Math.abs(x(b)-tr.scrollLeft))b=i});if(tr.scrollLeft>tr.scrollWidth-tr.clientWidth-4)b=C.length-1;mark(b)},90)},{passive:true});
-  addEventListener('resize',function(){tr.scrollTo({left:x(cur),behavior:'instant'})});
-  B[0].addEventListener('click',function(){go(cur-1)});B[1].addEventListener('click',function(){go(cur+1)});
-  L.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+  function per(){return C[1]?Math.max(1,Math.round(tr.clientWidth/x(1))):1}
+  function end(){return Math.max(0,C.length-per())}
+  function mark(i){var p=per();cur=i;n.textContent=p>1?(i+1)+'–'+Math.min(i+p,C.length):i+1;B[0].disabled=!i;B[1].disabled=i>=end();N.hidden=C.length<=p}
+  function go(i){i=Math.max(0,Math.min(end(),i));tr.scrollTo({left:x(i),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});mark(i)}
+  tr.addEventListener('scroll',function(){clearTimeout(q);q=setTimeout(function(){var b=0;C.forEach(function(c,i){if(Math.abs(x(i)-tr.scrollLeft)<Math.abs(x(b)-tr.scrollLeft))b=i});if(tr.scrollLeft>tr.scrollWidth-tr.clientWidth-4)b=end();mark(Math.min(b,end()))},90)},{passive:true});
+  addEventListener('resize',function(){cur=Math.min(cur,end());tr.scrollTo({left:x(cur),behavior:'instant'});mark(cur)});
+  B[0].addEventListener('click',function(){go(cur-per())});B[1].addEventListener('click',function(){go(cur+per())});
   C.forEach(function(c){var v=$$('.dr-v',c),t=$$('.dr-ch button',c);t.forEach(function(b,k){b.addEventListener('click',function(){v.forEach(function(e,j){e.hidden=j!==k});t.forEach(function(e,j){e.setAttribute('aria-pressed',String(j===k))})})})});
   mark(0)});
 
