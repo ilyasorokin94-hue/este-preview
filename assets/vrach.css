@@ -165,7 +165,8 @@ html{scroll-padding-top:84px}
 
 /* Запись */
 .dr-z{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:clamp(480px,42cqi,780px);border-radius:var(--r);overflow:hidden;background:var(--bg-deep)}
-.dr-z figure{position:absolute;right:0;top:0;bottom:0;width:60%;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 20%,#000 42%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.5) 20%,#000 42%)}
+/* форма и фото — две чёткие половины, как на «О нас»: без растворения (Илья 20.12: «расплывается») */
+.dr-z figure{position:absolute;right:0;top:0;bottom:0;width:51.5%}
 .dr-z figure img{width:100%;height:100%;object-position:50% 22%}
 .dr-z-t{position:relative;padding:clamp(28px,4cqi,74px)}
 .mk .dr-z .txt{max-width:26em;margin-top:16px;font-size:clamp(16px,1.2cqi,20px);color:rgba(235,224,208,.86)}
@@ -257,9 +258,9 @@ html{scroll-padding-top:84px}
   .dr-r a>div{padding:0 14px 6px}.dr-r h3{font-size:25px}.dr-r em{margin-top:4px;font-size:min(19px,4.9cqi);white-space:nowrap}.dr-r p{margin-top:8px;font-size:16px}.dr-r-o{display:none}
 
   .dr-z{display:block;margin-inline:calc(-1*var(--pad));border-radius:0}
-  .dr-z figure{position:relative;width:100%;aspect-ratio:1;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 99%);mask-image:linear-gradient(180deg,#000 66%,transparent 99%)}
+  .dr-z figure{position:relative;width:100%;aspect-ratio:1}
   .dr-z figure img{object-position:50% 30%}
-  .dr-z-t{padding:4px var(--pad) 32px}
+  .dr-z-t{padding:24px var(--pad) 32px}
   .mk .dr-z .txt{font-size:16px;margin-top:10px}
   .dr-z-b{display:grid;grid-template-columns:1fr 1fr}.dr-z-b a:first-child{grid-column:1/-1}
   .mk .dr-z-b .pill{min-width:0;width:100%;height:54px;font-size:15px}
