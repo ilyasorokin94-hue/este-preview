@@ -212,7 +212,7 @@ css.onload=function(){
   vUglu();
   var k=d.querySelector('#zapis-k-vrachu .dr-z-b'),n=d.querySelector('#kontakty .n19b'),f;
   if(k){f=new Forma('blok',true);k.replaceWith(f.el)}
-  else if(n){f=new Forma('blok',true);var m=d.createElement('div');m.className='zf-m';m.innerHTML='<div><h2 class="h2">Запись на\u00a0консультацию</h2><p class="txt">Первая консультация бесплатная</p></div>';m.appendChild(f.el);n.after(m)}
+  else if(n){f=new Forma('blok',true);var m=d.createElement('div');m.className='zf-m';m.innerHTML='<figure><img decoding="async" loading="lazy" width="1600" height="1648" src="assets/w/zb-vrachi-960.webp" srcset="assets/w/zb-vrachi-640.webp 640w, assets/w/zb-vrachi-960.webp 960w, assets/w/zb-vrachi-1600.webp 1600w" sizes="(max-width:820px) 100vw, 46vw" alt="Четыре врача ÉSTÉ у стойки администратора под вывеской клиники"></figure><div class="zb-t"><h2 class="h2">Запись на <br>консультацию</h2><p class="txt">Первая консультация бесплатная</p></div>';m.appendChild(f.el);n.after(m)}
   if(f)blokViden(f.el);
 };
 })();

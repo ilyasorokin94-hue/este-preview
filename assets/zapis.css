@@ -65,9 +65,14 @@
 #zapis .zp-c>.zf{margin-top:20px}
 #zapis h2[hidden]+p[hidden]+.zf,.fk-c h2[hidden]+p[hidden]+.zf{margin-top:0}
 /* блок на главной */
-.zf-m{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(18px,3cqi,56px);align-items:center;margin-top:clamp(36px,4cqi,68px);padding:clamp(26px,3.2cqi,52px) clamp(28px,4cqi,64px);border-radius:var(--r);background:var(--bg-deep)}
 .mk .zf-m .txt{margin-top:12px;font-size:clamp(16px,1.2cqi,19px);color:rgba(235,224,208,.86)}
-.zf-m .zf.tm{margin-top:0}
+.zf-m img{display:block;width:100%;height:100%;object-fit:cover}
+.zf-m{display:grid;grid-template-columns:minmax(0,clamp(420px,44cqi,660px)) minmax(0,1fr);margin-top:clamp(36px,4cqi,68px);border-radius:var(--r);background:var(--bg-deep);overflow:hidden}
+.zf-m figure{grid-row:1/3;margin:0;aspect-ratio:.97}
+.zf-m .zb-t{align-self:end}.zf-m .zf{align-self:start}
+.zf-m .zb-t,.zf-m .zf.tm{justify-self:center;width:min(100% - 72px,480px);max-width:none;margin-top:0}
+.zf-m .zb-t{margin-bottom:clamp(20px,2cqi,30px)}
+@container (min-width:1560px){.zf-m{grid-template-columns:660px minmax(0,1fr) 420px;column-gap:72px;padding-right:72px}.zf-m figure{grid-row:1}.zf-m .zb-t,.zf-m .zf.tm{width:100%;align-self:center;margin:0}}
 /* блок в конце страниц */
 .dr-z:has(.zf){min-height:clamp(460px,38cqi,640px)}
 .mk .dr-z:has(.zf) .dr-z-a{margin-top:clamp(10px,1cqi,18px);font-size:14px}
@@ -80,7 +85,9 @@
   .zf-lg{margin-bottom:18px;padding-bottom:14px}.zf-lg svg{height:18px}
   #zapis h2,.zf-r h3{font-size:21px}
   #zapis .zp-c>.zf{margin-top:16px}
-  .zf-m{grid-template-columns:1fr;margin-inline:calc(-1*var(--pad));padding:28px var(--pad);border-radius:0}
+  .zf-m{display:block;margin-inline:calc(-1*var(--pad));padding-bottom:28px;border-radius:0}
+  .zf-m figure{aspect-ratio:auto;height:min(103vw,620px)}.zf-m figure img{object-position:50% 0}
+  .zf-m .zb-t,.zf-m .zf.tm{justify-self:auto;width:auto;margin:0 var(--pad)}.zf-m .zb-t{margin:24px var(--pad) 18px}
   .dr-z:has(.zf){min-height:0}
   .dr-z:has(.zf) figure{aspect-ratio:1.2}
 }
