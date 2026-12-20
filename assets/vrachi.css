@@ -28,6 +28,7 @@
 .vv-k-p img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .vv-k-p::after{content:"";position:absolute;inset:58% 0 0;background:linear-gradient(0deg,rgba(38,29,24,.9),rgba(38,29,24,.55) 42%,transparent)}
 .vv-k-p>span{position:absolute;z-index:1;left:clamp(15px,1.3cqi,24px);right:12px;bottom:clamp(13px,1.1cqi,20px);color:var(--on)}
+.vv-k-p>span{opacity:0;transition:opacity .22s ease}.vv-k-p.on>span{opacity:1;transition:opacity .4s ease .3s}
 .vv-k-p b{display:block;font:300 clamp(20px,1.6cqi,27px)/1.1 var(--sans)}
 .vv-k-p em{display:block;margin-top:4px;font:italic 400 clamp(16.5px,1.2cqi,20px)/1.15 var(--serif);color:var(--glow)}
 .vv-k-p .nw{white-space:normal}
@@ -124,13 +125,14 @@
   .vv-h-n{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;margin-top:22px}.vv-h-n li:nth-child(1){order:-2}.vv-h-n li:nth-child(3){order:-1} /* как на фото: сзади Алия и Галина, впереди Валерия и Ольга */
   .vv-h-n a{padding:11px 0 13px}.vv-h-n b{font-size:17.5px}.vv-h-n span{margin-top:3px;font-size:17px}
 
-  .vv-k{display:block;width:auto;margin-inline:calc(-1*var(--pad));border-radius:0;padding:26px var(--pad) 18px}
-  .vv-k-l{display:none}
-  .vv-k-t{padding:0}.mk .vv-k .h2{font-size:clamp(30px,8.4cqi,44px)}
+  .vv-k{display:flex;flex-direction:column;gap:0;width:auto;margin-inline:calc(-1*var(--pad));border-radius:0;padding:26px var(--pad) 18px}
+  .vv-k-t{display:contents}.vv-k-l{order:1;margin-top:16px}.vv-k-g{order:2}
+  .vv-k-ph{flex:none;aspect-ratio:1.12}.vv-k-p>span{left:16px;bottom:14px}.vv-k-p b{font-size:23px}.vv-k-p em{font-size:18px}
+  .mk .vv-k .h2{font-size:clamp(30px,8.4cqi,44px)}
   .vv-k-o{margin-top:7px;font-size:16px}
-  .vv-k-g{display:block;margin-top:18px}.vv-k-g>div+div{margin-top:18px}
+  .vv-k-g{display:block;margin-top:14px}.vv-k-g>div+div{margin-top:18px}
   .vv-k h3{padding-bottom:7px;font-size:21px}
-  .vv-k li{padding:8px 0}.vv-k li::before{display:none}
+  .vv-k li{padding:8px 0}.vv-k li::before{inset:0 -10px}
   .vv-k li>b{font-size:18.5px}.vv-k li p{gap:0 12px;font-size:15px}
   .vv-k-v,.mk .vv-k-u{padding:3px 0}
 
@@ -155,4 +157,5 @@
 
   .mk .vv-z figure{width:100%;aspect-ratio:1.2}.vv-z figure::before{content:none}.vv-z .dr-z-t{padding:24px var(--pad) 32px}.mk .vv-z .h2{font-size:clamp(28px,8cqi,44px)}
 }
-@media (prefers-reduced-motion:reduce){.vv-k-p,.vv-k li::before,.vv-k-v,.vv-d-ph img{transition:none!important}.vv-k-d.on i{animation:none!important;transform:none}.vv-k-s{display:none!important}}
+@media (hover:none){.vv-k-u::after{display:none}}
+@media (prefers-reduced-motion:reduce){.vv-k-p,.vv-k-p>span,.vv-k li::before,.vv-k-v,.vv-d-ph img{transition:none!important}.vv-k-d.on i{animation:none!important;transform:none}.vv-k-s{display:none!important}}
