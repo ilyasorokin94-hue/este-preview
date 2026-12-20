@@ -148,13 +148,16 @@ html{scroll-padding-top:84px}
 .dr-r figure{aspect-ratio:.84;overflow:hidden;-webkit-mask-image:linear-gradient(#000 46%,rgba(0,0,0,.36) 70%,rgba(0,0,0,.1) 88%,transparent 99%);mask-image:linear-gradient(#000 46%,rgba(0,0,0,.36) 70%,rgba(0,0,0,.1) 88%,transparent 99%)}
 .dr-r img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 22%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .dr-r a:hover img{transform:scale(1.03)}
-.dr-r a>div{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(74px,6cqi,110px) clamp(6px,.7cqi,14px) clamp(16px,1.7cqi,32px)}
+.dr-r a>div{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:16px;padding:0 clamp(16px,1.7cqi,32px) clamp(6px,.7cqi,14px)}
 .dr-r h3{font:300 clamp(24px,2.1cqi,38px)/1.12 var(--sans)}
+.dr-r em,.dr-r p{grid-column:1/-1}
 .dr-r em{display:block;margin-top:5px;font:italic 400 clamp(18.5px,1.45cqi,26px)/1.2 var(--serif);color:var(--glow)}
 .dr-r p{min-height:2.9em;margin-top:clamp(8px,.8cqi,14px);font-size:clamp(15.5px,1.1cqi,18.5px);line-height:1.45;color:rgba(241,232,218,.92);text-wrap:pretty}
-.dr-r i{position:absolute;right:clamp(14px,1.5cqi,28px);bottom:clamp(16px,1.7cqi,30px);width:clamp(44px,3.3cqi,56px);aspect-ratio:1;border:1px solid rgba(235,224,208,.5);border-radius:50%;transition:background .3s,color .3s}
-.dr-r i::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border:solid currentColor;border-width:1px 1px 0 0;transform:translate(-68%,-50%) rotate(45deg)}
-.dr-r a:hover i{background:var(--tint);color:var(--ink)}
+.dr-r-o{grid-column:2;grid-row:1;display:flex;align-items:center;gap:14px;font:400 clamp(16px,1.15cqi,19px)/1 var(--sans);color:var(--on)}
+.dr-r i{position:relative;width:clamp(34px,2.8cqi,48px);height:12px;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.dr-r i::before{content:"";position:absolute;left:0;right:1px;top:50%;height:1px;background:var(--glow)}
+.dr-r i::after{content:"";position:absolute;right:1px;top:50%;width:9px;height:9px;border:solid var(--glow);border-width:1px 1px 0 0;transform:translate(0,-50%) rotate(45deg) translate(-3px,3px)}
+.dr-r a:hover i,.dr-r a:focus-visible i{transform:translateX(8px)}
 
 /* Запись */
 .dr-z{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:clamp(480px,42cqi,780px);border-radius:var(--r);overflow:hidden;background:var(--bg-deep)}
@@ -171,7 +174,7 @@ html{scroll-padding-top:84px}
   .dr-o{grid-template-columns:repeat(3,minmax(0,1fr))}.dr-o-h{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:8px 30px}.dr-o-h p{margin:0;padding:0}.dr-o-h p b{font-size:44px}
   .dr-e-l{grid-template-columns:repeat(3,1fr);row-gap:44px}.dr-e-l::before{display:none}.dr-e-l li::before{content:"";position:absolute;left:0;right:0;top:48px;height:1px;background:var(--glow);opacity:.5}
   .dr-e-k>div{columns:2}.dr-a dl{gap:18px 22px}
-  .dr-r figure{aspect-ratio:.72}.dr-r a>div{padding-right:16px}.dr-r i{display:none}
+  .dr-r figure{aspect-ratio:.72}.dr-r-o{display:none}
 }
 
 @container mk (min-width:821px) and (max-width:1180px){.dr-o.n5 .dr-o-h{grid-column:auto;display:block}.dr-o.n5 .dr-o-h p{margin:24px 0 14px}.dr-o.n6 .dr-o-h{grid-column:1/-1}}
@@ -247,7 +250,7 @@ html{scroll-padding-top:84px}
   .dr-r ul::-webkit-scrollbar{display:none}
   .dr-r li{flex:0 0 min(78%,340px);scroll-snap-align:start}
   .dr-r figure{aspect-ratio:.74}
-  .dr-r a>div{padding:0 14px 6px}.dr-r h3{font-size:25px}.dr-r em{margin-top:4px;font-size:min(19px,4.9cqi);white-space:nowrap}.dr-r p{margin-top:8px;font-size:16px}.dr-r i{display:none}
+  .dr-r a>div{padding:0 14px 6px}.dr-r h3{font-size:25px}.dr-r em{margin-top:4px;font-size:min(19px,4.9cqi);white-space:nowrap}.dr-r p{margin-top:8px;font-size:16px}.dr-r-o{display:none}
 
   .dr-z{display:block;margin-inline:calc(-1*var(--pad));border-radius:0}
   .dr-z figure{position:relative;width:100%;aspect-ratio:1;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 99%);mask-image:linear-gradient(180deg,#000 66%,transparent 99%)}
