@@ -9,7 +9,7 @@ function upd(){tk=false;var c=hd.classList,ph=innerWidth<=820,h=c.contains('hide
  if(k===cur)return;if(L[cur])L[cur].removeAttribute('aria-current');cur=k;if(k<0)return;L[k].setAttribute('aria-current','true');
  var x=L[k].offsetLeft-(box.clientWidth-L[k].offsetWidth)/2;box.scrollTo({left:x,behavior:calm.matches?'auto':'smooth'})}
 function req(){if(!tk){tk=true;requestAnimationFrame(upd)}}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);new MutationObserver(req).observe(hd,{attributes:true,attributeFilter:['class']});upd();
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);new MutationObserver(req).observe(hd,{attributes:true,attributeFilter:['class']});req();
 /* поиск: каждое слово запроса ищем по началу, окончание не важно */
 var q=d.getElementById('ce-q');if(!q)return;
 var f=q.form,x=f.querySelector('button'),n=d.querySelector('.ce-n'),pusto=d.querySelector('.ce-0'),G=[].slice.call(d.querySelectorAll('.ce-g')),I=G.map(function(g){return [].slice.call(g.querySelectorAll('li'))}),vs=n.innerHTML;
