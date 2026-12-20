@@ -293,3 +293,4 @@ html{scroll-padding-top:84px}
 
 /* На сенсорном экране рамки вокруг нажатого нет, с клавиатуры на компьютере она остаётся */
 @media (hover:none) and (pointer:coarse){body :focus,body :focus-visible,.vd-row .v-o:focus-visible::after{outline:none!important}}
+.dr-a{isolation:isolate}
