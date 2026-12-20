@@ -143,6 +143,10 @@ function go(k){i=Math.max(0,Math.min(s.length-1,k));tr.style.transform='translat
 function f(){q=0;B.forEach(function(b){var pn=b.firstElementChild,t=parseFloat(getComputedStyle(pn).top)||0,L=b.offsetHeight-pn.offsetHeight,s=(t-b.getBoundingClientRect().top)<L/2?1:2;if(pn.dataset.t!=s)pn.dataset.t=s})}
 function r(){if(!q){q=1;requestAnimationFrame(f)}}addEventListener('scroll',r,{passive:true});addEventListener('resize',r);B.forEach(function(b){bl(b,r)})})();
 (function(){var m=document.querySelectorAll('.n14d-marq');if(!m.length)return;
+/* кружки врачей те же, что в «Работах»: один файл на весь экран */
+var AV={'Куря':['av-a-kurya-r','Куря О. А.','kurya'],'Саитгареева':['av-a-saitgareeva','Саитгареева А. З.','saitgareeva'],'Тиунова':['av-a-tiunova','Тиунова В. А.','tiunova'],'Мосесова':['av-a-mosesova','Мосесова Г. Д.','mosesova']};
+function face(a,c,z){var p='assets/w/'+a[0]+'-';return '<img class="'+c+'" width="'+z+'" height="'+z+'" src="'+p+'256.webp" srcset="'+p+'144.webp 144w, '+p+'256.webp 256w" sizes="'+z+'px" alt="" decoding="async">'}
+m.forEach(function(x){[].forEach.call(x.querySelectorAll('footer'),function(f){var l=f.querySelector('.v-n'),a=l&&AV[l.textContent.split(' ')[0]];if(a)f.lastChild.insertAdjacentHTML('beforebegin',face(a,'n14d-av',56))})});
 m.forEach(function(x){var t=x.firstElementChild,c=t.cloneNode(true),tm=0;c.setAttribute('aria-hidden','true');[].forEach.call(c.querySelectorAll('button,a'),function(b){b.tabIndex=-1});x.appendChild(c);
 });
 /* полный текст отзыва: окно по кнопке «Читать полностью» */
@@ -151,14 +155,13 @@ var W=null;window.__otz=function(t,by){if(!W){W=document.createElement('dialog')
 m.forEach(function(x){x.addEventListener('click',function(e){var b=e.target.closest('.n14-o');if(!b)return;var a=b.closest('article');window.__otz(a.getAttribute('data-full'),a.querySelector('footer').lastChild.textContent)})});
 /* телефон: колода отзывов (вариант A); данные берём из карточек десктопа, ключевая фраза в data-hl */
 var M=document.querySelector('.n14m');if(!M)return;
-var AV={'Куря':['assets/w/d-av-kurya-r-256.webp','Куря О. А.','kurya'],'Саитгареева':['assets/w/d-av-saitgareeva-256.webp','Саитгареева А. З.','saitgareeva'],'Тиунова':['assets/w/d-av-tiunova-256.webp','Тиунова В. А.','tiunova'],'Мосесова':['assets/w/d-av-mosesova-256.webp','Мосесова Г. Д.','mosesova']};
 function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var rows=[].slice.call(document.querySelectorAll('.n14d-marq>div:not([aria-hidden])')).map(function(d){return [].slice.call(d.children)});
 var R=[];for(var k=0;k<Math.max(rows[0].length,rows[1]?rows[1].length:0);k++)rows.forEach(function(r){if(r[k])R.push(r[k])});
 R=R.map(function(a){var t=a.querySelector('p').textContent.trim(),hl=a.getAttribute('data-hl')||'',f=a.querySelector('footer').lastChild.textContent,mm=f.match(/о враче\s+(\S+)/),doc=mm?mm[1]:'';
   var q=esc(t);if(hl){var e=esc(hl);q=q.replace(e,'<em>'+e+'</em>')}
   return {q:q,full:a.getAttribute('data-full')||'',doc:doc}});
-function by(r){var a=AV[r.doc]||['',r.doc];return '<div class="n14m-by"><img class="n14m-av" src="'+a[0]+'" alt="" loading="lazy"><span><b>'+(a[2]?'<a class="v-n" href="vrachi/'+a[2]+'/">'+esc(a[1])+'</a>':esc(a[1]))+'</b></span></div>'}
+function by(r){var a=AV[r.doc]||['',r.doc];return '<div class="n14m-by">'+(a[0]?face(a,'n14m-av',68):'')+'<span><b>'+(a[2]?'<a class="v-n" href="vrachi/'+a[2]+'/">'+esc(a[1])+'</a>':esc(a[1]))+'</b></span></div>'}
 function inView(el){var b=el.getBoundingClientRect();return b.bottom>innerHeight*.2&&b.top<innerHeight*.8&&b.width>0}
 var touchedAt=0;M.addEventListener('touchstart',function(){touchedAt=Date.now()},{passive:true});
 function idle(){return Date.now()-touchedAt>6000&&!document.hidden}

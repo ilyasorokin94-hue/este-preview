@@ -463,7 +463,10 @@ html.uv-B .u0-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(9.6em,14
 .n14d-marq article{flex:none;width:clamp(250px,25cqi,400px);display:flex;flex-direction:column;gap:14px;padding:clamp(14px,1.6cqi,26px);border-radius:var(--r);border:1px solid var(--line)}
 .n14d-marq article.paper,.n14d-marq article.tint{border-color:transparent}
 .n14d-marq article p{font:400 clamp(16px,1.45cqi,23.6px)/1.26 var(--serif)}
-.n14d-marq article footer{font-size:12.5px;line-height:1.4;opacity:.75}
+.n14d-marq article footer{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;font-size:12.5px;line-height:1.4}
+.n14d-marq article footer>.n14-o{grid-column:1/-1;justify-self:start}
+.n14d-marq article footer>:not(img){opacity:.75}
+.n14d-av{width:56px;height:56px;border-radius:50%;object-fit:cover}
 .n14d-marq article.num{width:clamp(170px,16cqi,260px);background:var(--dark)}
 .n14d-marq article.num b{font:400 clamp(54px,6.6cqi,110px)/.8 var(--serif);font-variant-numeric:lining-nums;color:var(--glow)}
 @container mk (max-width:700px){
@@ -499,8 +502,8 @@ html.uv-B .u0-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) clamp(9.6em,14
   .n14m>div{display:none}
   html.rv-A .n14m-A{display:block}
   .n14m em{font-style:normal;color:#8a6a3c}
-  .n14m-av{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 50%;background:var(--paper)}
-  .n14m-by{display:flex;align-items:center;gap:12px;min-width:0}
+  .n14m-av{flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:50% 50%;background:var(--paper)}
+  .n14m-by{display:flex;align-items:center;gap:14px;min-width:0}
   .n14m-by b{display:block;font:400 15px/1.2 var(--sans)}
   .n14m-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--tint);color:var(--ink);font:400 15px/1 var(--sans);border:0;cursor:pointer}
 
@@ -1295,6 +1298,6 @@ html.mn-open .hd-s{z-index:79}
 
 
 <script src="assets/obshchee.js?v=725ae39d" defer></script>
-<script src="assets/glavnaya.js?v=788c8db5" defer data-dalshe="assets/osnova.css?v=24303f97 assets/vrach.css?v=33659d08 assets/usluga.css?v=e06ab2a6 assets/vrach.js?v=f89800c2"></script>
+<script src="assets/glavnaya.js?v=68ffc132" defer data-dalshe="assets/osnova.css?v=24303f97 assets/vrach.css?v=33659d08 assets/usluga.css?v=e06ab2a6 assets/vrach.js?v=f89800c2"></script>
 <script src="assets/menu.js?v=22dd8b89" defer fetchpriority="low"></script>
 <script src="assets/zakon.js?v=c17bb401" defer></script>
