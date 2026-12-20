@@ -1,0 +1,92 @@
+/* Форма заявки ÉSTÉ: окно «Записаться» и блок в контактах. Подключает assets/zapis.js, отдельно в страницы не вставлять */
+.zf{--f-ink:var(--ink);--f-soft:var(--ink-soft);--f-line:rgba(56,45,39,.42);--f-pole:rgba(255,255,255,.5);--f-err:#9A2E1C;--f-on:var(--dark);--f-on-t:var(--on);--f-btn:var(--dark);--f-btn-t:var(--on);--f-btn-h:var(--ink);--f-foc:var(--ink);--f-fon:var(--paper-hi);color:var(--f-ink);font:400 16px/1.4 var(--sans);text-align:left}
+.zf.tm{--f-ink:var(--on);--f-soft:rgba(235,224,208,.8);--f-line:rgba(235,224,208,.46);--f-pole:rgba(235,224,208,.07);--f-err:#FFB9A3;--f-on:var(--tint);--f-on-t:var(--ink);--f-btn:var(--tint);--f-btn-t:var(--ink);--f-btn-h:var(--glow);--f-foc:var(--glow);--f-fon:var(--bg-deep);max-width:520px;margin-top:clamp(18px,2cqi,30px);color-scheme:dark}
+.zf *{box-sizing:border-box}
+.zf form{display:grid;gap:14px;margin:0}
+.zf-2{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.zf-p{min-width:0;margin:0;padding:0;border:0}
+.zf-l{display:block;margin:0 0 6px;padding:0;font-size:15px;line-height:1.3;color:var(--f-soft)}
+.zf input[type=text],.zf input[type=tel],.zf select,.zf textarea{display:block;width:100%;height:50px;margin:0;padding:0 15px;border:1px solid var(--f-line);border-radius:10px;background:var(--f-pole);color:var(--f-ink);font:400 17px/1.3 var(--sans);letter-spacing:0;font-variant-numeric:lining-nums;-webkit-appearance:none;appearance:none;transition:border-color .2s}
+.zf select{padding-right:40px;text-overflow:ellipsis;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-position:calc(100% - 22px) 22px,calc(100% - 17px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.zf select option,.zf select optgroup{background:var(--paper-hi);color:var(--ink)}
+.zf textarea{height:auto;min-height:84px;padding:12px 15px;resize:vertical}
+.zf ::placeholder{color:var(--f-soft);opacity:.8}
+.zf input:focus,.zf select:focus,.zf textarea:focus{outline:2px solid var(--f-foc);outline-offset:1px;border-color:transparent}
+.zf [aria-invalid=true]{border-color:var(--f-err)!important;box-shadow:0 0 0 1px var(--f-err)}
+.zf .zf-e{margin:6px 0 0;font-size:15px;line-height:1.35;color:var(--f-err)}
+.zf .zf-e:empty{display:none}
+/* способ связи */
+.zf-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.zf-s label{position:relative;display:block;cursor:pointer}
+.zf-s input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.zf-s span{display:grid;place-items:center;height:44px;border:1px solid var(--f-line);border-radius:999px;font-size:16px;transition:background .2s,color .2s}
+.zf-s input:checked+span{background:var(--f-on);border-color:var(--f-on);color:var(--f-on-t)}
+.zf-s input:focus-visible+span{outline:2px solid var(--f-foc);outline-offset:2px}
+/* комментарий по желанию */
+.zf .zf-k{justify-self:start;min-height:44px;margin:-8px 0;padding:0;border:0;background:none;color:var(--f-ink);font:400 16px/1.3 var(--sans);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.zf-h{margin:6px 0 0;font-size:14.5px;line-height:1.35;color:var(--f-soft)}
+/* согласие */
+.zf-g{display:flex;gap:12px;align-items:flex-start;padding:4px 0;font-size:15px;line-height:1.4;cursor:pointer}
+.zf-g input{flex:none;display:grid;place-items:center;width:24px;height:24px;margin:-1px 0 0;border:1px solid var(--f-line);border-radius:6px;background:var(--f-pole);-webkit-appearance:none;appearance:none;cursor:pointer}
+.zf-g input:checked{background:var(--f-on);border-color:var(--f-on)}
+.zf-g input:checked::after{content:"";width:12px;height:6px;margin-top:-3px;border:solid var(--f-on-t);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.zf-g input:focus-visible{outline:2px solid var(--f-foc);outline-offset:2px}
+.zf a.zf-a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.zf .zf-g+.zf-e{margin:4px 0 6px 36px}
+.zf .zf-pd{margin:4px 0 0 36px;font-size:14.5px;line-height:1.4;color:var(--f-soft)}
+/* отправить */
+.zf .zf-b{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;padding:0 24px;border:0;border-radius:999px;background:var(--f-btn);color:var(--f-btn-t);font:400 17px/1 var(--sans);cursor:pointer;transition:background .25s}
+.zf .zf-b:hover{background:var(--f-btn-h)}
+.zf .zf-b:focus-visible,.zf .zf-k:focus-visible,.zf a:focus-visible{outline:2px solid var(--f-foc);outline-offset:3px;border-radius:999px}
+.zf a.zf-a:focus-visible,.zf .zf-k:focus-visible{border-radius:4px}
+.zf [aria-busy=true] .zf-b{cursor:progress;opacity:.82}
+.zf [aria-busy=true] .zf-b::before{content:"";width:18px;height:18px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:zf-kr .8s linear infinite}
+@keyframes zf-kr{to{transform:rotate(1turn)}}
+/* не отправилось, версия для проверки */
+.zf-n{padding:14px 16px;border:1px solid var(--f-err);border-radius:12px;font-size:16px;line-height:1.4}
+.zf-n b,.zf-r b{font-weight:500}
+.zf-n:empty{display:none}
+.zf-r h3{margin:0;font:300 clamp(24px,2vw,28px)/1.15 var(--sans);letter-spacing:.02em;text-transform:uppercase;color:inherit}
+.zf-r h3:focus{outline:none}
+.zf .zf-r p{margin:12px 0 0;font-size:16.5px;line-height:1.45;color:var(--f-ink)}
+.zf-r .zf-k{margin:10px 0 0}
+/* быстрый путь */
+.zf-q{margin-top:16px;padding-top:14px;border-top:1px solid var(--f-line)}
+.zf-q p{margin:0 0 10px!important;font-size:15px!important;line-height:1.3!important;color:var(--f-soft)!important}
+.zf-q div{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:8px}
+.zf .zf-q a{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:46px;border:1px solid var(--f-line);border-radius:999px;color:var(--f-ink);font:400 16px/1 var(--sans);font-variant-numeric:lining-nums;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s}
+.zf .zf-q a:hover{background:var(--f-on);color:var(--f-on-t)}
+.zf-q svg{flex:none;width:16px;height:16px;fill:currentColor}
+.zf-q .m{display:none}
+/* ловушка для роботов: людям не видна и не читается */
+.zf-x{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.zf-v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* окно */
+#zapis .zp-c{width:min(100%,540px);padding:28px 30px 24px;overscroll-behavior:contain}
+#zapis h2:focus{outline:none}
+#zapis .zp-c>p{margin:8px 0 0}
+#zapis .zp-c>.zf{margin-top:16px}
+#zapis .zp-x{z-index:3}
+/* блок на главной */
+.zf-m{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3cqi,56px);margin-top:clamp(40px,5cqi,84px);padding:clamp(28px,4cqi,64px);border-radius:var(--r);background:var(--bg-deep)}
+.mk .zf-m .txt{max-width:24em;margin-top:16px;font-size:clamp(16px,1.2cqi,19px);color:rgba(235,224,208,.86)}
+.zf-m .zf.tm{width:100%;max-width:620px;margin-top:0}
+/* блок в конце внутренних страниц: форма слева, фото справа остаётся открытым */
+.dr-z-t>.zf.tm{max-width:min(520px,100%)}
+@media (max-width:820px){
+  .zf-q div{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .zf-2{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+  .zf-q .d{display:none}.zf-q .m{display:inline}
+  .zf .zf-q a{gap:6px;font-size:15px}
+  #zapis .zp-c{width:100%;padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 16px)}
+  .zf.tm{max-width:none}
+  .dr-z-t>.zf.tm{max-width:none}
+  .zf-m{grid-template-columns:1fr;margin-inline:calc(-1*var(--pad));padding:32px var(--pad);border-radius:0}
+}
+/* открыта клавиатура телефона: окно встаёт над ней, «Отправить» всегда на виду */
+#zapis.kb{inset:auto 0 auto 0}
+#zapis.kb .zp-c{border-radius:0;height:100%}
+#zapis.kb .zf-o{position:sticky;bottom:calc(-1*(env(safe-area-inset-bottom,0px) + 16px));z-index:2;margin:0 -18px;padding:10px 18px;background:var(--f-fon)}
+#zapis.kb .zf-b{height:48px}
+@media (max-width:359px){.zf-2{grid-template-columns:1fr}.zf-s span{font-size:15px}.zf .zf-q a svg{display:none}}
+@media (prefers-reduced-motion:reduce){.zf *{transition:none!important}.zf [aria-busy=true] .zf-b::before{animation-duration:3s}}
