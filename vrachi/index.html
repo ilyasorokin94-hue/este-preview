@@ -16,9 +16,9 @@
 <link rel="preload" href="../assets/fonts/cormorant-n400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" imagesrcset="../assets/w/vv-komanda-m-640.webp 640w, ../assets/w/vv-komanda-m-960.webp 960w, ../assets/w/vv-komanda-m-1280.webp 1280w" imagesizes="100vw" media="(max-width:820px)" fetchpriority="high">
 <link rel="preload" as="image" imagesrcset="../assets/w/vv-komanda-1100.webp 1100w, ../assets/w/vv-komanda-1600.webp 1600w, ../assets/w/vv-komanda-2200.webp 2200w, ../assets/w/vv-komanda-3000.webp 3000w" imagesizes="100vw" media="not all and (max-width:820px)" fetchpriority="high">
-<link rel="stylesheet" href="../assets/osnova.css?v=00000000">
-<link rel="stylesheet" href="../assets/vrach.css?v=00000000">
-<link rel="stylesheet" href="../assets/vrachi.css?v=00000000">
+<link rel="stylesheet" href="../assets/osnova.css?v=24303f97">
+<link rel="stylesheet" href="../assets/vrach.css?v=7180ee25">
+<link rel="stylesheet" href="../assets/vrachi.css?v=eaa75c8f">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -128,9 +128,9 @@
 <a class="fl-up" href="#top" id="fl-up" aria-label="Наверх"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 9l5-5 5 5"/></svg></a>
 </div>
 
-<script src="../assets/obshchee.js?v=00000000" defer></script>
-<script src="../assets/vrach.js?v=00000000" defer></script>
-<script src="../assets/zapis.js?v=00000000" defer></script>
+<script src="../assets/obshchee.js?v=725ae39d" defer></script>
+<script src="../assets/vrach.js?v=f89800c2" defer></script>
+<script src="../assets/zapis.js?v=2de20ecc" defer></script>
 <script>/* «К кому с чем»: врачи сменяются сами, строки показанного врача подсвечены. Время ведёт полоска под фото (CSS, 4 с): кончилась — следующий врач */
 (function(){var k=document.querySelector('.vv-k'),n=k.querySelector('.vv-k-n'),s=n.querySelector('.vv-k-s'),q=function(x){return [].slice.call(k.querySelectorAll(x))},
 P=q('.vv-k-p'),D=q('.vv-k-d'),R=q('li[data-v]'),nado='',stop=false,hold=false,vid=false,tiho=matchMedia('(prefers-reduced-motion:reduce)');
@@ -149,7 +149,7 @@ k.addEventListener('focusin',function(e){var l=e.target.closest(T);if(l&&e.targe
 k.addEventListener('focusout',function(e){if(!e.relatedTarget||!k.contains(e.relatedTarget)||!e.relatedTarget.closest(T)){hold=false;ids()}});
 new IntersectionObserver(function(a){vid=a[a.length-1].isIntersecting;ids()},{threshold:.35}).observe(k);
 tiho.addEventListener&&tiho.addEventListener('change',ids)})();</script>
-<script src="../assets/menu.js?v=00000000" defer fetchpriority="low"></script>
+<script src="../assets/menu.js?v=22dd8b89" defer fetchpriority="low"></script>
 <script src="../assets/zakon.js?v=00000000" defer></script>
 </body>
 </html>
