@@ -555,18 +555,13 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
 @container mk (max-width:700px){.v15b .arrows{--ax:43cqi}}
 @container mk (max-width:700px){.v15b-c{width:72cqi;width:round(72cqi,1px)}.v15b-tr{gap:0}}
 /* 09 Цены */
-.r10c{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px) minmax(0,1fr);grid-template-areas:"l rc r";gap:clamp(24px,4.4cqi,72px);align-items:center}
-.r10c::before{content:"";position:absolute;left:50%;top:50%;width:min(80cqi,900px);aspect-ratio:1.6;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(243,221,176,.16),transparent);pointer-events:none}
-.r10c-l{grid-area:l;position:relative}
-.r10c-l .txt{margin-top:18px;max-width:22em;font-size:clamp(16px,1.4cqi,21px);line-height:1.45}
+.r10c{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4.4cqi,72px);align-items:center}
+.r10c::before{content:"";position:absolute;left:76%;top:50%;width:min(80cqi,1000px);aspect-ratio:1.6;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(243,221,176,.16),transparent);pointer-events:none}
+.r10c-l{position:relative}
+.r10c-l .h2{font-size:clamp(30px,4.7cqi,92px);line-height:1.04}
+.r10c-l .txt{margin-top:18px;text-wrap:balance;max-width:25em;font-size:clamp(16px,1.4cqi,23px);line-height:1.45}
 .r10c-l .pill{margin-top:clamp(22px,2.8cqi,40px)}
-.r10c-r{grid-area:r;position:relative}
-.r10c-r h3{font:italic 400 clamp(24px,2.2cqi,34px)/1.1 var(--serif);color:var(--on-soft)}
-.r10c-r ul{margin-top:20px;display:grid;gap:14px}
-.r10c-r li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:clamp(16px,1.35cqi,20px)}
-.r10c-r li span:last-child{font:400 clamp(22px,2cqi,30px)/1 var(--serif);white-space:nowrap}
-.r10c-r p{margin-top:20px;font-size:clamp(15px,1.2cqi,18px);line-height:1.45;color:var(--on-soft);max-width:24em}
-.r10c-rc{grid-area:rc;position:relative;width:100%;padding:clamp(28px,3cqi,44px) clamp(24px,2.8cqi,40px) 44px;background:#fbf8f2;color:var(--ink);font-size:clamp(14px,1.1cqi,16px);line-height:1.4;transform:rotate(-1.2deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.5));
+.r10c-rc{position:relative;width:min(100%,clamp(380px,33cqi,580px));justify-self:center;padding:clamp(28px,3cqi,44px) clamp(24px,2.8cqi,40px) 44px;background:#fbf8f2;color:var(--ink);font-size:clamp(14px,1.1cqi,16px);line-height:1.4;transform:rotate(-1.2deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.5));
   -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 12px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 12px repeat-x}
 .r10c-rc .logo{width:clamp(110px,9cqi,140px);margin:0 auto 8px;color:var(--ink)}
 .r10c-rc .c{text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
@@ -576,9 +571,7 @@ html.uv-B .mk .u0-r:hover .u0-ln,html.uv-B .mk .u0-r:focus-visible .u0-ln{width:
 .r10c-rc p.t{display:flex;justify-content:space-between;align-items:baseline;font:400 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .r10c-rc p.t span:last-child{font:400 clamp(44px,4.4cqi,64px)/.9 var(--serif);letter-spacing:0}
 .r10c-rc p.f{margin-top:20px;text-align:center;font:italic 400 clamp(15px,1.2cqi,18px)/1.3 var(--serif);color:var(--ink-soft)}
-.r10c-r .pill{display:none;margin-top:22px}
-@container mk (max-width:1000px){.r10c{grid-template-columns:minmax(0,1fr) minmax(280px,400px);grid-template-areas:"l rc" "r rc"}}
-@container mk (max-width:700px){.r10c{grid-template-columns:1fr;grid-template-areas:"l" "rc" "r";gap:28px}.r10c-rc{transform:none;width:min(100%,400px);justify-self:center}.r10c-l .pill{display:none}.r10c-r .pill{display:inline-flex}}
+@container mk (max-width:700px){.r10c{grid-template-columns:1fr;gap:0}.r10c::before{left:50%}.r10c-l{display:contents}.r10c-l .h2{font-size:clamp(24px,7.2cqi,31px);line-height:1.1}.r10c-l .txt{margin-top:12px}.r10c-rc{order:1;width:min(100%,400px);margin-top:24px;transform:none}.r10c-l .pill{order:2;margin-top:24px}}
 /* 10 О клинике */
 .ok-h .txt{max-width:24em;text-align:right}
 .ok-h .cap{margin-bottom:10px}
@@ -1246,16 +1239,13 @@ function go(k){i=Math.max(0,Math.min(s.length-1,k));tr.style.transform='translat
 </div>
 </div></section>
 
-<section class="fr" id="ceny" aria-label="Цены"><div class="mk">
+<section class="fr" id="ceny" aria-label="Приходите познакомиться: первая консультация"><div class="mk">
 <div class="r10c">
   <div class="r10c-l"><h2 class="h2">Приходите познакомиться</h2><p class="txt">Первая консультация с планом лечения бесплатная. Если нужны снимки, врач скажет об этом заранее и назовёт цену.</p>
     <a class="pill cream js-zapis" href="#kontakty"><span>Записаться на консультацию</span></a></div>
   <div class="r10c-rc"><svg class="logo" viewBox="13 -192 657 197" aria-hidden="true"><use href="#este-word"/></svg><p class="c">Первый визит</p><hr>
     <p class="r"><span>Консультация врача</span><span>0 ₽</span></p><p class="r"><span>Осмотр и разбор снимков</span><span>0 ₽</span></p><p class="r"><span>План: этапы, сроки, цены</span><span>0 ₽</span></p><hr>
     <p class="t"><span>Итого</span><span>0 ₽</span></p><p class="f">Решение о лечении остаётся за вами</p></div>
-  <div class="r10c-r"><h3>может понадобиться</h3><ul><li><span>Компьютерная томография</span><span>4 000–7 000 ₽</span></li><li><span>3D-сканирование</span><span>10 000 ₽</span></li><li><span>Профессиональная гигиена</span><span>от 15 000 ₽</span></li></ul>
-    <p>Стоимость лечения врач называет в плане, по этапам, до начала работы.</p>
-    <a class="pill cream js-zapis" href="#kontakty"><span>Записаться на консультацию</span></a></div>
 </div>
 </div></section>
 
