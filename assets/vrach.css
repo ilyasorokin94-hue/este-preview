@@ -45,6 +45,10 @@ html{scroll-padding-top:84px}
 .dr-s h3{margin:clamp(20px,2.3cqi,40px) 0 4px;font:italic 400 clamp(20px,1.7cqi,28px)/1.1 var(--serif);color:var(--mocha)}
 .dr-s li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:baseline;padding:clamp(11px,1cqi,17px) 0;border-top:1px solid var(--line-ink)}
 .dr-s h3+ul{margin-top:12px}
+/* Услуга со своей страницей: нажимается вся строка, вид прежний */
+.dr-s li{position:relative}
+.mk .dr-s li b a{color:inherit;text-decoration:none}.dr-s li b a::after{content:"";position:absolute;inset:0}
+.mk .dr-s li:hover b a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
 .dr-s li b{font:300 clamp(20px,1.6cqi,27px)/1.18 var(--sans)}
 .dr-s li em{font:400 clamp(20px,1.65cqi,27px)/1.1 var(--serif);font-style:normal;font-variant-numeric:lining-nums;white-space:nowrap}
 .dr-s li em{grid-column:2;grid-row:1}
