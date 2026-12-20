@@ -24,9 +24,9 @@ $$('.dr-w').forEach(function(w){var tr=$('.dr-tr',w),C=$$('.dr-c',tr),L=$$('ol b
 
 /* Отзыв полностью */
 var W=null;
-function otz(t,by){if(!W){W=d.createElement('dialog');W.className='n14-w';W.setAttribute('aria-label','Отзыв полностью');W.innerHTML='<div class="n14-t" tabindex="0"></div><small></small><button type="button">Закрыть</button>';d.body.appendChild(W);W.addEventListener('click',function(e){if(e.target===W||e.target.tagName==='BUTTON')W.close()})}
-  var T=W.firstChild;T.textContent='';('«'+t+'»').replace(/^«# (.*)\n/,'# $1\n«').split('\n').forEach(function(s){var e=d.createElement(s.slice(0,2)==='# '?'h3':'p');e.textContent=s.replace(/^# /,'');T.appendChild(e)});$('small',W).textContent=by;W.showModal();T.scrollTop=0}
-d.addEventListener('click',function(e){var b=e.target.closest('.dr-o-b');if(!b)return;var a=b.closest('article');otz(a.getAttribute('data-full'),$('footer span',a).textContent)});
+function otz(t){if(!W){W=d.createElement('dialog');W.className='n14-w';W.setAttribute('aria-label','Отзыв полностью');W.innerHTML='<div class="n14-t" tabindex="0"></div><button type="button">Закрыть</button>';d.body.appendChild(W);W.addEventListener('click',function(e){if(e.target===W||e.target.tagName==='BUTTON')W.close()})}
+  var T=W.firstChild;T.textContent='';('«'+t+'»').replace(/^«# (.*)\n/,'# $1\n«').split('\n').forEach(function(s){var e=d.createElement(s.slice(0,2)==='# '?'h3':'p');e.textContent=s.replace(/^# /,'');T.appendChild(e)});W.showModal();T.scrollTop=0}
+d.addEventListener('click',function(e){var b=e.target.closest('.dr-o-b');if(!b)return;var a=b.closest('article');otz(a.getAttribute('data-full'))});
 
 /* Точки под лентами на телефоне, как на главной */
 $$('[data-msw]').forEach(function(sc){var it=[].slice.call(sc.children);if(it.length<2)return;var bar=d.createElement('div');bar.className='mdots';bar.setAttribute('aria-hidden','true');
