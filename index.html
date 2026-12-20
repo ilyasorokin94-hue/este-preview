@@ -764,8 +764,6 @@ img.hero-vid{object-fit:cover}
   .t1 figure::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(0deg,rgba(42,33,28,.82),rgba(42,33,28,.5) 45%,rgba(42,33,28,0))}
   .t1-d{position:absolute;z-index:1;left:14px;right:70px;bottom:12px;color:var(--paper-hi)}
 }
-/* раскладка по частям: пока страница открывается, браузер считает только ближние разделы, остальные досчитывает скрипт в паузах. Safari оставляем как было */
-@supports (content-visibility:auto) and (not (font:-apple-system-body)){section.fr~section.fr:not(.us-n-s){content-visibility:auto;contain-intrinsic-size:auto 900px}}
 </style>
 <style>
 
@@ -1011,7 +1009,7 @@ html.mn-open .hd-s{z-index:79}
 <div class="zp" id="zapis" role="dialog" aria-modal="true" aria-labelledby="zp-h" hidden><div class="zp-c"><button class="zp-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button><h2 id="zp-h">Запись на консультацию</h2><p>Первая консультация с планом лечения бесплатная. Позвоните или напишите, администратор подберёт удобное время.</p><div class="zp-b"><a href="tel:+79060758938"><span>Позвонить</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3c.5 0 .9.3 1 .8l.9 3.3c.1.4 0 .8-.3 1.1L8.3 10.2a11 11 0 0 0 5.5 5.5l1.5-1.5c.3-.3.7-.4 1.1-.3l3.3.9c.5.1.8.5.8 1v3c0 .9-.8 1.7-1.7 1.7C10.6 20.5 3.5 13.4 3.5 5.2c0-.9.8-1.7 1.7-1.7Z"/></svg></i></a><a class="dk" href="https://t.me/+79060758938" target="_blank" rel="noopener"><span>Написать в Telegram</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 4.2 2.9 11.4c-1 .4-1 1.1-.1 1.4l4.7 1.5 1.8 5.5c.2.7.7.8 1.2.3l2.6-2.4 4.6 3.4c.8.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5ZM9 14.1l8.4-5.3c.4-.2.7 0 .4.3l-6.9 6.3-.3 3-1.6-4.3Z"/></svg></i></a><a class="dk" href="https://wa.me/79060758938" target="_blank" rel="noopener"><span>Написать в WhatsApp</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6ZM12 4.3a7.7 7.7 0 1 1-3.9 14.3l-.3-.2-2.8.8.8-2.7-.2-.3A7.7 7.7 0 0 1 12 4.3ZM9.2 7.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.3Z"/></svg></i></a></div><p class="zp-f">Хорошёвское шоссе, 25А, корп. 1, второй этаж<br>м. Полежаевская · 9:00–21:00</p></div></div>
 </div>
 
-<script src="assets/zapis.js?v=b48074cd" defer></script>
+<script src="assets/zapis.js?v=6b9424e9" defer></script>
 <main class="page" id="main">
 <section class="fr" id="top" aria-label="Первый экран"><div class="mk flush">
   <div class="hero">
@@ -1531,7 +1529,7 @@ d.querySelectorAll('.kl').forEach(function(a){var box=a.querySelector('.kl-vp'),
   function show(k){i=(k+n)%n;t=0;place();bars(R?1:0)}
   /* пока кадр не загрузился, время стоит, как в сторис */
   function tick(now){if(!seen){raf=0;return}var dt=Math.min(now-last,100),im=cs[i].querySelector('img');last=now;if(!R&&!hold&&im.complete&&im.naturalWidth){t+=dt;if(t>=D)show(i+1);else bars(t/D)}raf=requestAnimationFrame(tick)}
-  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near=true;place(true)}},{rootMargin:'250% 0px'}).observe(a);
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near=true;place(true)}},{rootMargin:'100% 0px'}).observe(a);
   new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}},{threshold:.35}).observe(box);
   new ResizeObserver(function(){place(true)}).observe(box);
   pb.addEventListener('click',function(){show(i-1)});nb.addEventListener('click',function(){show(i+1)});
@@ -1557,24 +1555,14 @@ function next(){while(n<4&&Q.length){var k=0,m=1/0;Q.forEach(function(i,j){var f
 setTimeout(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);[].forEach.call(e.target.querySelectorAll('img[loading="lazy"]'),function(i){if(i.getClientRects().length)Q.push(i)})});next()},{rootMargin:'300% 0px'});
 [].forEach.call(document.querySelectorAll('section.fr'),function(s){io.observe(s)})},600)});
 (function(){var w=document.querySelectorAll('.ok-w');function on(){[].forEach.call(w,function(x){x.classList.add('im')})}if(!w.length)return;if(!window.IntersectionObserver)return on();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();on()}},{rootMargin:'250% 0px'}).observe(w[0].parentNode)})();
-/* раскладка по частям: после загрузки досчитываем разделы по одному, когда страница свободна; ссылка на раздел или клавиша — сразу все */
-(function(){var d=document,S=[].slice.call(d.querySelectorAll('section.fr')),i=0,w=window.requestIdleCallback||function(f){setTimeout(f,60)};
-function one(){S[i++].style.contentVisibility='visible'}
-function all(){while(i<S.length)one()}
-function step(){if(i<S.length){one();S[i-1].offsetHeight;w(step)}}
-if(location.hash)return all();
-d.addEventListener('keydown',all,true);d.addEventListener('click',function(e){if(e.target.closest('a[href*="#"],button'))all()},true);addEventListener('hashchange',all);
-addEventListener('load',function(){setTimeout(function(){w(step)},500)})})();
 /* фактура фона: Chrome считает шум заново при каждой перерисовке, поэтому один раз рисуем ту же плитку картинкой в точках этого экрана. Safari и Firefox остаются на исходной */
 (function(){var R=document.documentElement;if(!navigator.userAgentData||!window.CSS||!CSS.supports('background-image','image-set(url("a") 2x)'))return;
-var src={},urls=[],M=[];function mk(){var k=devicePixelRatio;M=[].slice.call(document.querySelectorAll('.ui,section.fr'));M.forEach(function(e){e.style.removeProperty('--grain');e.style.removeProperty('--speck')});document.body.style.backgroundImage='';urls.splice(0).forEach(function(u){URL.revokeObjectURL(u)});
+var src={},urls=[];function mk(){var k=devicePixelRatio;['grain','speck'].forEach(function(n){R.style.removeProperty('--'+n)});urls.splice(0).forEach(function(u){URL.revokeObjectURL(u)});
   if(k>4||(240*k)%1||(300*k)%1)return;
   Promise.all(['grain','speck'].map(function(n){var t=src[n]||(src[n]=(/url\("(data:[^"]+)"\)/.exec(getComputedStyle(R).getPropertyValue('--'+n))||[])[1]);if(!t)throw 0;
     var w=+/width='(\d+)'/.exec(t)[1],px=w*k,im=new Image();im.src=t.replace("width='"+w+"' height='"+w+"'","width='"+px+"' height='"+px+"' viewBox='0 0 "+w+" "+w+"'");
     return im.decode().then(function(){var c=document.createElement('canvas'),g,N=8,h=Math.ceil(px/N);c.width=c.height=px;g=c.getContext('2d',{willReadFrequently:true});return new Promise(function(ok,no){(function part(i){if(i<N){g.save();g.beginPath();g.rect(0,i*h,px,h);g.clip();g.drawImage(im,0,0);g.restore();return later(function(){part(i+1)})}c.toBlob(function(b){if(!b)return no();var u=URL.createObjectURL(b),q=new Image();urls.push(u);q.src=u;q.decode().then(function(){ok([n,u])},no)})})(0)})})}))
-  .then(function(a){var V=a.map(function(x){return 'image-set(url("'+x[1]+'") '+k+'x)'});if(getComputedStyle(document.body).backgroundImage!=='none')document.body.style.backgroundImage=V[0];
-    /* по одному разделу за раз: замена сразу на всём документе пересчитывала все стили одной долгой задачей */
-    (function put(i){if(k!==devicePixelRatio||!M[i])return;M[i].style.setProperty('--grain',V[0]);M[i].style.setProperty('--speck',V[1]);later(function(){put(i+1)})})(0)}).catch(function(){})}
+  .then(function(a){if(k===devicePixelRatio)a.forEach(function(x){R.style.setProperty('--'+x[0],'image-set(url("'+x[1]+'") '+k+'x)')})}).catch(function(){})}
 /* рисуем полосами в свободные моменты, чтобы не задерживать касания */
 function later(f){(window.requestIdleCallback||setTimeout)(f)}
 if(document.readyState==='complete')later(mk);else addEventListener('load',function(){later(mk)});
