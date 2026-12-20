@@ -35,8 +35,8 @@ addEventListener('este:zapis',function(e){var x=e.detail||{};if(x.event)cel(x.ev
 /* ---------- окно ---------- */
 var LINK='<a href="'+baza+'privacy/#cookie">Подробнее</a>';
 var VID={
- vopros:'<p>Без вашего согласия сайт хранит в браузере только этот выбор. Яндекс&nbsp;Метрику, счётчик посещений, включаем, если вы её примете. '+LINK+'</p>'+
-  '<div class="zk-b"><button type="button" data-ck="vse">Принять</button><button type="button" data-ck="min">Только необходимые</button></div><button type="button" class="zk-t" data-ck="nastr">Настройки</button>',
+ vopros:'<p>Счётчик посещений Яндекс&nbsp;Метрика включаем только с&nbsp;вашего согласия. '+LINK+' <button type="button" class="zk-t" data-ck="nastr">Настройки</button></p>'+
+  '<div class="zk-b"><button type="button" data-ck="vse">Принять</button><button type="button" data-ck="min">Только необходимые</button></div>',
  nastr:'<p class="zk-h" id="zk-h">Настройки cookie</p>'+
   '<div class="zk-r"><div><b>Необходимые</b><span>Ваш выбор в этом окне и настройки версии для слабовидящих</span></div><em>Включены</em></div>'+
   '<label class="zk-r"><div><b>Аналитика</b><span>Яндекс&nbsp;Метрика: какие страницы смотрят и куда нажимают. '+LINK+'</span></div><input type="checkbox" role="switch"></label>'+
@@ -44,13 +44,25 @@ var VID={
 function pokaz(vid,fokus){
   if(!gotovo){potom=function(){pokaz(vid,fokus)};return}
   if(!okno){okno=d.createElement('section');okno.className='zk-c';okno.setAttribute('aria-label','Выбор cookie');okno.tabIndex=-1;okno.addEventListener('click',nazhali);okno.addEventListener('keydown',function(e){if(e.key==='Escape'&&okno.dataset.vid==='nastr'){e.stopPropagation();if(vybor())skryt();else pokaz('vopros',true)}});d.body.appendChild(okno)}
-  okno.dataset.vid=vid;okno.innerHTML=VID[vid];okno.hidden=false;
+  okno.dataset.vid=vid;okno.innerHTML=VID[vid];okno.hidden=false;okno.classList.remove('zk-off');
+  /* место под окном внизу страницы, чтобы оно не закрыло конец подвала */
+  root.classList.add('zk-on');root.style.setProperty('--zk',okno.offsetHeight+16+'px');
   if(vid==='nastr'){var v=vybor();okno.querySelector('input').checked=!!(v&&v.a)}
   if(fokus)okno.focus({preventScroll:true})}
-function skryt(){if(!okno||okno.hidden)return;var vnutri=okno.contains(d.activeElement);okno.hidden=true;if(vnutri&&kto&&kto.isConnected)kto.focus({preventScroll:true});kto=null}
+function skryt(){if(!okno||okno.hidden)return;var vnutri=okno.contains(d.activeElement);okno.hidden=true;root.classList.remove('zk-on');if(vnutri&&kto&&kto.isConnected)kto.focus({preventScroll:true});kto=null}
 function nazhali(e){var b=e.target.closest('[data-ck]');if(!b)return;var c=b.dataset.ck;if(c==='nastr')return pokaz('nastr',true);
   var a=c==='vse'||c==='sohr'&&okno.querySelector('input').checked;zapomnit(a);skryt();
   if(a)start();else{steret();if(rabotaet)location.reload()}}
+
+/* Вопрос появляется, когда человек начал листать, и уступает место кнопке записи, если она остановилась под окном.
+   Под меню, панелью услуг, окном записи и при вводе в форму его прячет zakon.css */
+var MESTA='.js-zapis,a[href$="#zapis-k-vrachu"],form button',T=0;
+function sverit(){if(vybor())return;var dalee=scrollY>40;
+  if(dalee&&(!okno||okno.hidden)&&gotovo)pokaz('vopros');
+  if(!okno||okno.hidden||okno.dataset.vid!=='vopros'||okno.contains(d.activeElement))return;
+  var o=okno.getBoundingClientRect();
+  okno.classList.toggle('zk-off',!dalee||[].some.call(d.querySelectorAll(MESTA),function(n){var q=n.getBoundingClientRect();return q.width>0&&q.bottom>o.top-8&&q.top<o.bottom+8&&q.right>o.left&&q.left<o.right&&!n.closest('.hd')}))}
+function listaet(){clearTimeout(T);T=setTimeout(sverit,140)}
 
 /* ---------- версия для слабовидящих: отдельный файл, грузится только тем, кто её включил ---------- */
 function slab(){var s=d.createElement('script');s.src=baza+'assets/slab.js'+(ver?'?'+ver:'');d.head.appendChild(s)}
@@ -61,6 +73,5 @@ addEventListener('storage',function(e){if(e.key!==KEY)return;var v=vybor();if(v)
 
 try{if(localStorage.getItem(SLAB))slab()}catch(e){}
 if(vybor())start();
-else{steret();var zhdi=function(){setTimeout(function(){if(!vybor()&&(!okno||okno.hidden))pokaz('vopros')},900)};
-  if(d.readyState==='complete')zhdi();else addEventListener('load',zhdi)}
+else{steret();addEventListener('scroll',listaet,{passive:true});addEventListener('resize',listaet);listaet()}
 })();

@@ -42,7 +42,7 @@ function tekst(){var w=d.createTreeWalker(main,5,{acceptNode:function(n){if(n.no
 function kMetke(h){if(h.length<2)return;var m=S.querySelector('[data-m="'+CSS.escape(decodeURIComponent(h.slice(1)))+'"]');if(m)m.parentNode.scrollIntoView()}
 S.appendChild(panel());
 var m=el('nav',{class:'m','aria-label':'Разделы сайта'});[['','Главная'],['uslugi/','Услуги'],['ceny/','Цены'],['vrachi/','Врачи'],['o-nas/','О нас'],['#kontakty','Контакты'],['karta/','Карта сайта'],['poisk/','Поиск'],['svedeniya/','Сведения о клинике']].forEach(function(x){m.appendChild(el('a',{href:baza+x[0]},x[1]))});
-m.appendChild(el('a',{href:'tel:+79060758938'},'Записаться: +7 (906) 075-89-38'));S.appendChild(m);
+var tl=el('a',{href:'tel:+79060758938',style:'white-space:normal'},'Записаться: ');tl.appendChild(el('span',{style:'white-space:nowrap'},'+7 (906) 075-89-38'));m.appendChild(tl);S.appendChild(m);
 S.appendChild(tekst());
 var ck=el('button',{type:'button','data-cookie':''},'Настройки cookie');S.appendChild(ck);
 var q=main.querySelector('.zk-q');if(q){S.insertBefore(q,S.children[2]);var f=main.querySelector('.zk-f');if(f)S.insertBefore(f,S.children[3])}
