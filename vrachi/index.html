@@ -186,7 +186,7 @@ addEventListener('resize',function(){if(!mn.hidden&&!mb.offsetParent)menu(false)
 })();
 </script>
 <script src="../assets/vrach.js?v=551966e4"></script>
-<script src="../assets/zapis.js?v=b55c37d8" defer></script>
+<script src="../assets/zapis.js?v=f3dce3b0" defer></script>
 <script>/* «К кому с чем»: строка под курсором показывает своего врача */
 (function(){var k=document.querySelector('.vv-k'),p=[].slice.call(k.querySelectorAll('.vv-k-p')),R=[].slice.call(k.querySelectorAll('li'));
 function on(e){var l=e.target.closest('li[data-v]');if(!l||l.classList.contains('on'))return;R.forEach(function(x){x.classList.toggle('on',x===l)});p.forEach(function(x){var y=x.dataset.v===l.dataset.v;x.classList.toggle('on',y);x.tabIndex=y?0:-1;x.setAttribute('aria-hidden',String(!y))})}

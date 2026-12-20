@@ -178,8 +178,14 @@ if(okno){(function(){
     okno.classList.toggle('kb',!!kb);okno.style.top=kb?vv.offsetTop+'px':'';okno.style.height=kb?vv.height+'px':'';
     var a=d.activeElement;if(kb&&c.contains(a)&&a!==h)a.scrollIntoView({block:'center'});
   }
+  /* в карточке врача рядом с «Записаться» стоит ссылка на его страницу: по ней и узнаём врача */
+  function ryadom(t){
+    var r='';if(t.closest('.hd,.mn'))return r;
+    [].forEach.call(t.parentNode.querySelectorAll('a[href]'),function(a){var h=a.href.split(/[?#]/)[0].replace(/(index\.html|\/)+$/,'').replace(baza,'');if(VRACHI.some(function(v){return v[0]===h}))r=h});
+    return r;
+  }
   function open(t){
-    var vopros=!!t.closest('.q19a-t');last=t;f.nastroit(t.getAttribute('data-zapis')||'',vopros);
+    var vopros=!!t.closest('.q19a-t');last=t;f.nastroit(t.getAttribute('data-zapis')||ryadom(t),vopros);
     h.textContent=vopros?'Задать вопрос':'Запись на консультацию';p.hidden=vopros||!f.itog.hidden;
     okno.hidden=false;d.body.style.overflow='hidden';c.scrollTop=0;sobytie('zapis_open',f);
     /* на телефоне клавиатура сама не выскакивает */
