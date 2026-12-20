@@ -1,4 +1,4 @@
-/* Форма заявки ÉSTÉ: одна на весь сайт. Два поля: «Имя и фамилия» и «Телефон». Окно по кнопкам .js-zapis и такой же блок в контактах,
+/* Форма заявки ÉSTÉ: одна на весь сайт. Телефон, имя и фамилия (по желанию), согласие. Окно по кнопкам .js-zapis и такой же блок в контактах,
    на компьютере ещё карточка у круглой кнопки в углу (#fl-tg). Окно и карточка — одна и та же форма, она переезжает между ними.
    ЗАПУСК: впишите в ADRES адрес приёмника заявок. Пока строка пустая, форма ничего не отправляет и честно об этом пишет.
    Приёмник получает POST (multipart/form-data) и отвечает JSON {"ok":true}. Поля и проверки описаны в документе о форме.
@@ -38,7 +38,7 @@ function razbor(v){
 }
 function vid(t){
   if(!t.ru)return'+'+t.n;var n=t.n;if(!n)return t.kod?'+7 ':'';
-  return'+7 ('+n.slice(0,3)+(n.length>3?') '+n.slice(3,6):'')+(n.length>6?'-'+n.slice(6,8):'')+(n.length>8?'-'+n.slice(8):'');
+  return'+7 '+n.slice(0,3)+(n.length>3?' '+n.slice(3,6):'')+(n.length>6?'-'+n.slice(6,8):'')+(n.length>8?'-'+n.slice(8):'');
 }
 function maska(el,e){
   var v=el.value,t=razbor(v),sprava=v.slice(el.selectionStart).replace(/\D/g,'').length;
@@ -56,24 +56,20 @@ function oshTel(v){
 }
 
 /* ---------- разметка ---------- */
-var IK={tel:'M5.2 3.5h3c.5 0 .9.3 1 .8l.9 3.3c.1.4 0 .8-.3 1.1L8.3 10.2a11 11 0 0 0 5.5 5.5l1.5-1.5c.3-.3.7-.4 1.1-.3l3.3.9c.5.1.8.5.8 1v3c0 .9-.8 1.7-1.7 1.7C10.6 20.5 3.5 13.4 3.5 5.2c0-.9.8-1.7 1.7-1.7Z',
- tg:'M21.6 4.2 2.9 11.4c-1 .4-1 1.1-.1 1.4l4.7 1.5 1.8 5.5c.2.7.7.8 1.2.3l2.6-2.4 4.6 3.4c.8.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.3-1.5ZM9 14.1l8.4-5.3c.4-.2.7 0 .4.3l-6.9 6.3-.3 3-1.6-4.3Z',
- wa:'M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6ZM12 4.3a7.7 7.7 0 1 1-3.9 14.3l-.3-.2-2.8.8.8-2.7-.2-.3A7.7 7.7 0 0 1 12 4.3ZM9.2 7.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4l-.5-.3-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.5v-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.3Z'};
-function ik(k){return'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="'+IK[k]+'"/></svg>'}
 function bystro(){
-  return'<div class="zf-q"><a href="tel:'+TEL+'" aria-label="Позвонить: '+TEL_V+'">'+ik('tel')+'<span class="d">'+TEL_V+'</span><span class="m">Позвонить</span></a>'+
-    '<a href="https://wa.me/'+TEL.slice(1)+'" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">'+ik('wa')+'<span>WhatsApp</span></a>'+
-    '<a href="https://t.me/'+TEL+'" target="_blank" rel="noopener" aria-label="Написать в Telegram">'+ik('tg')+'<span>Telegram</span></a></div>';
+  return'<p class="zf-q"><a href="tel:'+TEL+'" aria-label="Позвонить: '+TEL_V+'">'+TEL_V+'</a><a href="https://wa.me/'+TEL.slice(1)+'" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">WhatsApp</a><a href="https://t.me/'+TEL+'" target="_blank" rel="noopener" aria-label="Написать в Telegram">Telegram</a></p>';
 }
+/* верх окна и карточки: логотип из шапки сайта, под ним тонкая линия */
+function logo(){var s=d.querySelector('.hd-l svg'),e=d.createElement('div');e.className='zf-lg';e.setAttribute('aria-hidden','true');if(s)e.appendChild(s.cloneNode(true));return e}
 var nomer=0;
 function Forma(mesto,temnaya){
   var i='zf'+(++nomer)+'-',f=this,el=d.createElement('div');el.className='zf'+(temnaya?' tm':'');
   el.innerHTML='<form novalidate aria-label="Заявка">'+
-    '<div class="zf-1"><div><label class="zf-v" for="'+i+'imya">Имя и фамилия</label><input class="ym-disable-keys" type="text" id="'+i+'imya" name="imya" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next" maxlength="100" placeholder="Имя и фамилия" required aria-describedby="'+i+'imya-e"><p class="zf-e" id="'+i+'imya-e"></p></div>'+
-    '<div><label class="zf-v" for="'+i+'tel">Телефон</label><input class="ym-disable-keys" type="tel" id="'+i+'tel" name="telefon" inputmode="tel" autocomplete="tel" enterkeyhint="send" maxlength="80" placeholder="Телефон" required aria-describedby="'+i+'tel-e"><p class="zf-e" id="'+i+'tel-e"></p></div></div>'+
-    '<div class="zf-g"><input type="checkbox" id="'+i+'sog" name="soglasie" value="da" required aria-describedby="'+i+'sog-e"><label for="'+i+'sog">Даю <a class="zf-a" href="'+baza+'soglasie/" target="_blank" rel="noopener">согласие</a> на обработку данных</label><a class="zf-a" href="'+baza+'privacy/" target="_blank" rel="noopener">Политика</a></div><p class="zf-e" id="'+i+'sog-e"></p>'+
+    '<div class="zf-p"><label for="'+i+'tel">Телефон</label><input class="ym-disable-keys" type="tel" id="'+i+'tel" name="telefon" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="80" placeholder="+7 ___ ___-__-__" required aria-describedby="'+i+'tel-e"><p class="zf-e" id="'+i+'tel-e"></p></div>'+
+    '<div class="zf-p"><label for="'+i+'imya">Имя и фамилия <small>(по желанию)</small></label><input class="ym-disable-keys" type="text" id="'+i+'imya" name="imya" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="send" maxlength="100"></div>'+
+    '<div class="zf-g"><input type="checkbox" id="'+i+'sog" name="soglasie" value="da" required aria-describedby="'+i+'sog-e"><div><label for="'+i+'sog">Даю <a class="zf-a" href="'+baza+'soglasie/" target="_blank" rel="noopener">согласие на\u00a0обработку персональных данных</a></label> <a class="zf-a" href="'+baza+'privacy/" target="_blank" rel="noopener">Политика конфиденциальности</a></div></div><p class="zf-e" id="'+i+'sog-e"></p>'+
     '<div class="zf-x" aria-hidden="true"><label>Не заполняйте<input type="text" name="zf_pole" tabindex="-1" autocomplete="off"></label></div>'+
-    '<div class="zf-n" role="alert"></div><button class="zf-b" type="submit">Отправить заявку</button></form>'+
+    '<div class="zf-n" role="alert"></div><button class="zf-b" type="submit">Записаться</button></form>'+
     '<div class="zf-r" hidden></div><p class="zf-v" role="status"></p>'+bystro();
   f.el=el;f.mesto=mesto;f.form=el.querySelector('form');f.itog=el.querySelector('.zf-r');f.beda=el.querySelector('.zf-n');f.stat=el.querySelector('[role=status]');f.kn=el.querySelector('.zf-b');
   f.rodilas=Date.now();f.nachato=false;f.id='';f.tema=svoya;f.vopros=false;f.gotovo=false;
@@ -81,21 +77,19 @@ function Forma(mesto,temnaya){
     if(t.name==='telefon')maska(t,e);if(t.getAttribute('aria-invalid'))f.oshibka(t,f.proverka(t));f.id=''});
   /* автозаполнение некоторых браузеров присылает только change */
   f.form.addEventListener('change',function(e){if(e.target.name==='telefon')maska(e.target,e)});
-  /* Enter: из имени — к телефону, если он пуст, иначе отправка */
-  f.form.elements.imya.addEventListener('keydown',function(e){if(e.key==='Enter'&&!f.form.elements.telefon.value){e.preventDefault();f.form.elements.telefon.focus()}});
   f.form.addEventListener('submit',function(e){e.preventDefault();f.otpravit()});
 }
 var P=Forma.prototype;
 P.nastroit=function(tema,vopros){this.tema=tema||svoya;this.vopros=vopros;this.knopka()};
-P.knopka=function(){this.kn.textContent=this.beda.textContent?'Отправить ещё раз':'Отправить заявку'};
-P.proverka=function(t){return t.name==='imya'?(t.value.trim()?'':'Напишите имя'):t.name==='telefon'?oshTel(t.value):t.checked?'':'Отметьте согласие, чтобы отправить заявку'};
+P.knopka=function(){this.kn.textContent=this.beda.textContent?'Отправить ещё раз':this.vopros?'Отправить':'Записаться'};
+P.proverka=function(t){return t.name==='imya'?'':t.name==='telefon'?oshTel(t.value):t.checked?'':'Отметьте согласие, чтобы отправить заявку'};
 P.oshibka=function(t,tekst){
   var p=this.el.querySelector('#'+t.getAttribute('aria-describedby'));if(p.textContent!==tekst)p.textContent=tekst;
   if(tekst)t.setAttribute('aria-invalid','true');else t.removeAttribute('aria-invalid');
 };
 P.otpravit=function(){
   var f=this,E=f.form.elements;if(f.form.getAttribute('aria-busy')==='true')return;
-  var plohie=[E.imya,E.telefon,E.soglasie].filter(function(t){var x=f.proverka(t);f.oshibka(t,x);return x});
+  var plohie=[E.telefon,E.soglasie].filter(function(t){var x=f.proverka(t);f.oshibka(t,x);return x});
   if(plohie.length){plohie[0].focus();sobytie('zapis_error',f,{prichina:'polya',polya:plohie.map(function(t){return t.name}).join(',')});return}
   f.beda.textContent='';
   if(!ADRES){f.pokazat('proverka');sobytie('zapis_test',f);return}
@@ -137,8 +131,9 @@ P.zanovo=function(){this.form.reset();this.nachato=false;this.obratno()};
 var blokViden=function(){},vUglu=function(){};
 if(okno){(function(){
   var c=okno.querySelector('.zp-c'),h=c.querySelector('h2'),x=c.querySelector('.zp-x'),f=new Forma('okno',false),last=null,vv=window.visualViewport,p=d.createElement('p'),R=d.documentElement;
+  h.tabIndex=-1;
   [].slice.call(c.children).forEach(function(e){if(e!==h&&e!==x)e.remove()});
-  c.appendChild(p);
+  c.insertBefore(logo(),h);c.appendChild(p);
   var O={imya:'okno',k:okno,c:c,h:h,p:p},U=null,M=O;
   f.shapka=function(on){M.h.hidden=M.p.hidden=!on;if(!on)f.itog.querySelector('h3').id='zf-itog';M.k.setAttribute('aria-labelledby',on?M.h.id:'zf-itog')};
   /* поставить форму в окно или в карточку: введённое остаётся */
@@ -148,7 +143,7 @@ if(okno){(function(){
     m.p.textContent=vopros?'Ответим по телефону':'Первая консультация бесплатная';
     f.shapka(f.itog.hidden);
   }
-  function kursor(){(f.form.hidden?f.itog.querySelector('h3'):f.form.elements.imya).focus({preventScroll:true})}
+  function kursor(){(f.form.hidden?f.itog.querySelector('h3'):M.h).focus({preventScroll:true})}
   function ubrat(){if(f.gotovo)f.zanovo();else if(!f.itog.hidden)f.obratno()}
   function ekran(){ /* клавиатура телефона: окно встаёт над ней */
     var kb=!okno.hidden&&vv&&vv.scale<1.05&&R.clientHeight-vv.height>120&&innerWidth<=820;
@@ -164,7 +159,7 @@ if(okno){(function(){
   function open(t){
     if(U)zakryt(false);last=t;v(O,t.getAttribute('data-zapis')||ryadom(t),!!t.closest('.q19a-t'));
     okno.hidden=false;d.body.style.overflow='hidden';c.scrollTop=0;sobytie('zapis_open',f);
-    /* курсор сразу в поле: лишнего касания нет */
+    /* фокус на заголовке: рамка поля не бросается в глаза, клавиатура телефона не выскакивает сама */
     kursor();
   }
   function close(){
@@ -190,8 +185,8 @@ if(okno){(function(){
     [['role','button'],['aria-expanded','false'],['aria-controls','fk-c'],['aria-label','Запись, 0 рублей: первая консультация бесплатная']].forEach(function(a){kn.setAttribute(a[0],a[1])});
     kn.innerHTML='<span class="fk-t"><b>Запись</b><em>0 ₽</em></span><svg class="fk-x" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg>';
     var k=d.createElement('div');k.className='fk-c';k.id='fk-c';k.hidden=true;k.setAttribute('role','dialog');
-    k.innerHTML='<button class="fk-z" type="button" aria-label="Закрыть"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button><h2 id="fk-h"></h2><p></p>';
-    kn.after(k);U={imya:'ugol',k:k,c:k,h:k.querySelector('h2'),p:k.querySelector('p')};
+    k.innerHTML='<button class="fk-z" type="button" aria-label="Закрыть"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button><h2 id="fk-h" tabindex="-1"></h2><p></p>';
+    k.insertBefore(logo(),k.querySelector('h2'));kn.after(k);U={imya:'ugol',k:k,c:k,h:k.querySelector('h2'),p:k.querySelector('p')};
     function nazhali(){
       if(!k.hidden){zakryt(true);return}
       v(U,'',false);k.hidden=false;k.scrollTop=0;R.classList.add('fk-on');kn.classList.add('on');kn.setAttribute('aria-expanded','true');sobytie('zapis_open',f);kursor();
