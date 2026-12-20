@@ -1,4 +1,5 @@
-/* Форма заявки ÉSTÉ: одна на весь сайт. Два поля: «Имя и фамилия» и «Телефон». Окно по кнопкам .js-zapis и такой же блок в контактах.
+/* Форма заявки ÉSTÉ: одна на весь сайт. Два поля: «Имя и фамилия» и «Телефон». Окно по кнопкам .js-zapis и такой же блок в контактах,
+   на компьютере ещё карточка у круглой кнопки в углу (#fl-tg). Окно и карточка — одна и та же форма, она переезжает между ними.
    ЗАПУСК: впишите в ADRES адрес приёмника заявок. Пока строка пустая, форма ничего не отправляет и честно об этом пишет.
    Приёмник получает POST (multipart/form-data) и отвечает JSON {"ok":true}. Поля и проверки описаны в документе о форме.
    Врача или услугу форма узнаёт сама: по странице, по ссылке «О враче» рядом с кнопкой или по data-zapis="vrachi/kurya". */
@@ -126,20 +127,31 @@ P.pokazat=function(chto){
   f.form.hidden=true;f.itog.hidden=false;f.shapka(false);
   f.itog.querySelector('.zf-k').addEventListener('click',function(){f.obratno();E.telefon.focus()});
   f.itog.querySelector('h3').focus({preventScroll:true});
-  if(f.mesto==='okno')okno.firstElementChild.scrollTop=0;else{var r=f.el.getBoundingClientRect();if(r.top<90||r.top>innerHeight*.7)f.el.scrollIntoView({block:'center'})}
+  if(f.mesto!=='blok')f.el.parentNode.scrollTop=0;else{var r=f.el.getBoundingClientRect();if(r.top<90||r.top>innerHeight*.7)f.el.scrollIntoView({block:'center'})}
 };
 P.obratno=function(){this.itog.hidden=true;this.form.hidden=false;this.gotovo=false;this.id='';this.shapka(true);this.knopka()};
 P.shapka=function(){};
 P.zanovo=function(){this.form.reset();this.nachato=false;this.obratno()};
 
-/* ---------- окно ---------- */
+/* ---------- окно и карточка в углу ---------- */
+var blokViden=function(){},vUglu=function(){};
 if(okno){(function(){
-  var c=okno.querySelector('.zp-c'),h=c.querySelector('h2'),x=c.querySelector('.zp-x'),f=new Forma('okno',false),last=null,vv=window.visualViewport,p=d.createElement('p');
+  var c=okno.querySelector('.zp-c'),h=c.querySelector('h2'),x=c.querySelector('.zp-x'),f=new Forma('okno',false),last=null,vv=window.visualViewport,p=d.createElement('p'),R=d.documentElement;
   [].slice.call(c.children).forEach(function(e){if(e!==h&&e!==x)e.remove()});
-  c.appendChild(p);c.appendChild(f.el);
-  f.shapka=function(on){h.hidden=p.hidden=!on;if(on)okno.setAttribute('aria-labelledby',h.id);else{f.itog.querySelector('h3').id='zf-itog';okno.setAttribute('aria-labelledby','zf-itog')}};
+  c.appendChild(p);
+  var O={imya:'okno',k:okno,c:c,h:h,p:p},U=null,M=O;
+  f.shapka=function(on){M.h.hidden=M.p.hidden=!on;if(!on)f.itog.querySelector('h3').id='zf-itog';M.k.setAttribute('aria-labelledby',on?M.h.id:'zf-itog')};
+  /* поставить форму в окно или в карточку: введённое остаётся */
+  function v(m,tema,vopros){
+    M=m;f.mesto=m.imya;m.c.appendChild(f.el);f.nastroit(tema,vopros);var w=VRACHI[f.tema];
+    m.h.textContent=vopros?'Задать вопрос':w?'Запись к\u00a0'+w[1]:'Запись на\u00a0консультацию';
+    m.p.textContent=vopros?'Ответим по телефону':'Первая консультация бесплатная';
+    f.shapka(f.itog.hidden);
+  }
+  function kursor(){(f.form.hidden?f.itog.querySelector('h3'):f.form.elements.imya).focus({preventScroll:true})}
+  function ubrat(){if(f.gotovo)f.zanovo();else if(!f.itog.hidden)f.obratno()}
   function ekran(){ /* клавиатура телефона: окно встаёт над ней */
-    var kb=!okno.hidden&&vv&&vv.scale<1.05&&d.documentElement.clientHeight-vv.height>120&&innerWidth<=820;
+    var kb=!okno.hidden&&vv&&vv.scale<1.05&&R.clientHeight-vv.height>120&&innerWidth<=820;
     okno.classList.toggle('kb',!!kb);okno.style.top=kb?vv.offsetTop+'px':'';okno.style.height=kb?vv.height+'px':'';
     var a=d.activeElement;if(kb&&c.contains(a)&&c.scrollHeight>c.clientHeight+1)a.scrollIntoView({block:'nearest'});
   }
@@ -150,16 +162,13 @@ if(okno){(function(){
     return r;
   }
   function open(t){
-    var vopros=!!t.closest('.q19a-t'),v;last=t;f.nastroit(t.getAttribute('data-zapis')||ryadom(t),vopros);v=VRACHI[f.tema];
-    h.textContent=vopros?'Задать вопрос':v?'Запись к\u00a0'+v[1]:'Запись на\u00a0консультацию';
-    p.textContent=vopros?'Ответим по телефону':'Первая консультация бесплатная';
+    if(U)zakryt(false);last=t;v(O,t.getAttribute('data-zapis')||ryadom(t),!!t.closest('.q19a-t'));
     okno.hidden=false;d.body.style.overflow='hidden';c.scrollTop=0;sobytie('zapis_open',f);
     /* курсор сразу в поле: лишнего касания нет */
-    (f.form.hidden?f.itog.querySelector('h3'):f.form.elements.imya).focus({preventScroll:true});
+    kursor();
   }
   function close(){
-    if(okno.hidden)return;okno.hidden=true;ekran();d.body.style.overflow='';
-    if(f.gotovo)f.zanovo();else if(!f.itog.hidden)f.obratno();
+    if(okno.hidden)return;okno.hidden=true;ekran();d.body.style.overflow='';ubrat();
     var b=last&&last.getClientRects().length?last:[].filter.call(d.querySelectorAll('.js-menu,.hd-z'),function(e){return e.getClientRects().length})[0];if(b)b.focus({preventScroll:true});
   }
   d.addEventListener('click',function(e){var t=e.target.closest('.js-zapis');if(t&&!e.ctrlKey&&!e.metaKey){e.preventDefault();open(t)}});
@@ -171,12 +180,44 @@ if(okno){(function(){
     if(e.shiftKey&&(s===a||!okno.contains(s))){e.preventDefault();z.focus()}else if(!e.shiftKey&&(s===z||!okno.contains(s))){e.preventDefault();a.focus()}
   });
   if(vv){vv.addEventListener('resize',ekran);vv.addEventListener('scroll',function(){if(okno.classList.contains('kb'))okno.style.top=vv.offsetTop+'px'})}
+
+  /* Кнопка в углу, только компьютер. Узел #fl-tg прежний: скрипты страниц показывают его после первого экрана и прячут над текстом */
+  var kn=d.getElementById('fl-tg');
+  function zakryt(fokus){if(!U||U.k.hidden)return;U.k.hidden=true;R.classList.remove('fk-on');kn.classList.remove('on');kn.setAttribute('aria-expanded','false');ubrat();if(fokus)kn.focus({preventScroll:true})}
+  function knopkaVUglu(){
+    if(!kn)return;
+    kn.removeAttribute('href');kn.classList.add('fk');kn.tabIndex=0;
+    [['role','button'],['aria-expanded','false'],['aria-controls','fk-c'],['aria-label','Запись, 0 рублей: первая консультация бесплатная']].forEach(function(a){kn.setAttribute(a[0],a[1])});
+    kn.innerHTML='<span class="fk-t"><b>Запись</b><em>0 ₽</em></span><svg class="fk-x" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg>';
+    var k=d.createElement('div');k.className='fk-c';k.id='fk-c';k.hidden=true;k.setAttribute('role','dialog');
+    k.innerHTML='<button class="fk-z" type="button" aria-label="Закрыть"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button><h2 id="fk-h"></h2><p></p>';
+    kn.after(k);U={imya:'ugol',k:k,c:k,h:k.querySelector('h2'),p:k.querySelector('p')};
+    function nazhali(){
+      if(!k.hidden){zakryt(true);return}
+      v(U,'',false);k.hidden=false;k.scrollTop=0;R.classList.add('fk-on');kn.classList.add('on');kn.setAttribute('aria-expanded','true');sobytie('zapis_open',f);kursor();
+    }
+    kn.addEventListener('click',function(e){e.preventDefault();nazhali()});
+    kn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nazhali()}});
+    k.querySelector('.fk-z').addEventListener('click',function(){zakryt(true)});
+    d.addEventListener('keydown',function(e){var a=d.activeElement;if(e.key==='Escape'&&!k.hidden&&okno.hidden&&(a===d.body||a===kn||k.contains(a)))zakryt(true)});
+    /* не стоим на лице и на снимке работы; у блока записи кнопка не нужна */
+    var LICA=/\/(case-|dr-tiunova-elajnery3)/,viden=false,q=false;
+    function mesto(){q=false;if(innerWidth<=820)return;var r=kn.getBoundingClientRect();
+      kn.classList.toggle('net',viden||d.elementsFromPoint(r.left+r.width/2,r.top+r.height/2).some(function(e){return e.tagName==='IMG'&&LICA.test(e.currentSrc||e.src)}))}
+    function req(){if(!q){q=true;requestAnimationFrame(mesto)}}
+    addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+    blokViden=function(b){if(!('IntersectionObserver' in window))return;new IntersectionObserver(function(E){viden=E[E.length-1].isIntersecting;req();
+      if(viden&&!k.hidden&&!f.form.elements.imya.value&&!f.form.elements.telefon.value&&f.itog.hidden)zakryt(false)}).observe(b)};
+  }
+  c.appendChild(f.el);vUglu=knopkaVUglu;
 })()}
 
 /* ---------- такой же блок в контактах: на внутренних страницах вместо трёх кнопок, на главной под «Как нас найти» ---------- */
 css.onload=function(){
+  vUglu();
   var k=d.querySelector('#zapis-k-vrachu .dr-z-b'),n=d.querySelector('#kontakty .n19b'),f;
   if(k){f=new Forma('blok',true);k.replaceWith(f.el)}
   else if(n){f=new Forma('blok',true);var m=d.createElement('div');m.className='zf-m';m.innerHTML='<div><h2 class="h2">Запись на\u00a0консультацию</h2><p class="txt">Первая консультация бесплатная</p></div>';m.appendChild(f.el);n.after(m)}
+  if(f)blokViden(f.el);
 };
 })();

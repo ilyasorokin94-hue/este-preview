@@ -1,22 +1,6 @@
-/* Страница «О нас»: фотогалерея по темам и просмотр на весь экран */
+/* Страница «О нас»: любое фото открывается на весь экран, дальше листаются все фото страницы */
 (function(){
-var d=document,R=d.documentElement,box=d.querySelector('.on-g');if(!box)return;
-var A=[].slice.call(box.querySelectorAll('a')),T=[].slice.call(d.querySelectorAll('.on-tb button')),more=d.querySelector('.on-more'),FIRST=+box.getAttribute('data-first'),tema='',all=false,wid=0,
- calm=matchMedia('(prefers-reduced-motion:reduce)');
-function set(){return A.filter(function(a){return !tema||a.getAttribute('data-t')===tema})}
-/* Ряды одной высоты без дыр: подбираем, где закончить каждый ряд, чтобы высоты были ближе к нужной */
-function lay(){var W=box.getBoundingClientRect().width;if(!W)return;wid=W;
- var S=set(),V=tema||all?S:S.slice(0,FIRST),g=parseFloat(getComputedStyle(box).columnGap)||0,H=W*(W<=780?.64:W<1140?.36:.3),n=V.length,k=V.map(function(a){return +a.getAttribute('data-k')}),best=[0],from=[0],i,j,s,h,c;
- A.forEach(function(a){a.hidden=V.indexOf(a)<0});
- for(j=1;j<=n;j++){best[j]=1e9;s=0;for(i=j-1;i>=0&&j-i<12;i--){s+=k[i];h=(W-g*(j-i-1))/s;c=h/H;c=c>1?c-1:1/c-1;c=best[i]+c*c;if(c<best[j]){best[j]=c;from[j]=i}}}
- for(j=n;j>0;j=i){i=from[j];s=0;for(c=i;c<j;c++)s+=k[c];h=Math.min((W-g*(j-i-1))/s,H*1.9);for(c=i;c<j;c++){V[c].style.width=(Math.floor(k[c]*h*50)/50-.02)+'px';V[c].style.height=h.toFixed(2)+'px'}}
- more.hidden=!!tema||all}
-box.classList.add('js');(window.__bl||function(e,f){f()})(box,lay);
-if('ResizeObserver' in window)new ResizeObserver(function(){if(Math.abs(box.getBoundingClientRect().width-wid)>.4)lay()}).observe(box);else addEventListener('resize',lay);
-function fade(){box.classList.remove('in');box.offsetWidth;box.classList.add('in')}
-T.forEach(function(b){b.addEventListener('click',function(){tema=b.getAttribute('data-t');T.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});lay();fade();
- var p=b.parentNode;p.scrollTo({left:b.offsetLeft-(p.clientWidth-b.offsetWidth)/2,behavior:calm.matches?'auto':'smooth'})})});
-more.addEventListener('click',function(){all=true;lay();var n=A[FIRST];if(n)n.focus({preventScroll:true})});
+var d=document,A=[].slice.call(d.querySelectorAll('.on-f')),calm=matchMedia('(prefers-reduced-motion:reduce)');if(!A.length)return;
 
 /* Просмотр: v — место в бесконечной ленте, номер кадра — остаток от деления */
 var L,tr,st,num,cap,lnk,S=[],v=0,F={},last,drag=null,ignore=false;
@@ -52,8 +36,5 @@ function key(e){if(L.hidden)return;var k=e.key;
  else if(k==='Home')reset(0);else if(k==='End')reset(S.length-1);
  else if(k==='Tab'){var B=[].filter.call(L.querySelectorAll('button,a[href]'),function(b){return !b.hidden}),i=B.indexOf(d.activeElement);i=(i+(e.shiftKey?-1:1)+B.length)%B.length;B[i].focus()}else return;e.preventDefault()}
 function reset(n){for(var i in F)F[i].remove();F={};go(n,false)}
-d.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;var a=e.target.closest('.on-g a,.on-f');if(!a)return;e.preventDefault();
- if(a.parentNode===box)return open(set(),a,a);
- /* крупный кадр открывает ту же тему с этого места */
- var m=A.filter(function(x){return x.getAttribute('data-id')===a.getAttribute('data-f')})[0];if(!m)return;open(A.filter(function(x){return x.getAttribute('data-t')===m.getAttribute('data-t')}),m,a)})
+d.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;var a=e.target.closest('.on-f');if(a){e.preventDefault();open(A,a,a)}});
 })();
