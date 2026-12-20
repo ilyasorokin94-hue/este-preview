@@ -260,6 +260,8 @@ html{scroll-padding-top:84px}
 }
 @container mk (min-width:821px) and (max-width:1239px){.dr-w{grid-template-columns:minmax(0,.46fr) minmax(0,1fr)}.dr-w .dr-nav{top:calc((100cqi - 2*var(--pad) - clamp(28px,3cqi,58px))*.6849/2.4 + clamp(16px,1.6cqi,28px))}}
 @container mk (min-width:600px) and (max-width:820px){.dr-h-in{padding-top:max(64cqi,min(100svh - 470px,86cqi) + (170px - min(var(--fm,33cqi),170px))*.8)}}
+/* Планшет: отзывы в два столбца, нечётный последний во всю ширину */
+@container mk (min-width:701px) and (max-width:820px){.mk .dr-o-g{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}.mk .dr-o-c{width:auto;min-height:210px}.mk .dr-o-c:last-child:nth-child(odd){grid-column:1/-1;min-height:0}}
 @container mk (max-width:374px){.dr-facts b{font-size:19px}.dr-facts span{font-size:13.5px}.mk .dr-z-b .pill{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.ok-js .dr-e-l::before{transform:none;transition:none}.dr-r img{transition:none}}
 /* Телефон: внизу ничего липкого */
