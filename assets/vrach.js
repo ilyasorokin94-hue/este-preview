@@ -3,12 +3,7 @@
 var d=document,root=d.documentElement,$=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))};
 root.classList.add('ok-js');
 
-/* Окно записи */
-var zp=$('#zapis'),last=null;
-function zpClose(){if(zp.hidden)return;zp.hidden=true;d.body.style.overflow='';if(last&&last.focus)last.focus({preventScroll:true})}
-if(zp){d.addEventListener('click',function(e){var t=e.target.closest('.js-zapis');if(!t)return;e.preventDefault();last=t;zp.hidden=false;d.body.style.overflow='hidden';var x=$('.zp-x',zp);setTimeout(function(){x.focus({preventScroll:true})},30)});
-  zp.addEventListener('click',function(e){if(e.target===zp||e.target.closest('.zp-x'))zpClose();else if(e.target.closest('.zp-b a'))setTimeout(zpClose,400)});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape')zpClose()})}
+/* Окно записи и форма — assets/zapis.js */
 
 /* Случаи: лента листается пальцем, стрелками и списком слева */
 $$('.dr-w').forEach(function(w){var tr=$('.dr-tr',w),C=$$('.dr-c',tr),N=$('.dr-nav',w),B=$$('button',N),n=$('b',N),cur=0,q=0;
